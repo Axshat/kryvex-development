@@ -1,0 +1,801 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+
+/* ============================================================================
+   NWEB GLOBAL COLOR SYSTEM — Change colors here to re-theme the entire site
+   ============================================================================ */
+:root {
+  /* Core Surfaces */
+  --nw-bg-primary: #05070e;
+  --nw-bg-secondary: #090d1a;
+  --nw-bg-card: #0f1526;
+  --nw-bg-elevated: #161e35;
+  --nw-bg-glass: rgba(15, 21, 38, 0.72);
+
+  /* Brand & Crypto Accents (Electric Ice Cyan + Royal Indigo + Imperial Gold — Zero Green) */
+  --nw-accent-primary: #22d3ee;
+  --nw-accent-primary-rgb: 34, 211, 238;
+  --nw-accent-secondary: #6366f1;
+  --nw-accent-secondary-rgb: 99, 102, 241;
+  --nw-accent-tertiary: #f59e0b;
+  --nw-accent-tertiary-rgb: 245, 158, 11;
+  --nw-accent-danger: #f43f5e;
+
+  /* Typography */
+  --nw-text-primary: #f8fafc;
+  --nw-text-secondary: #94a3b8;
+  --nw-text-muted: #64748b;
+
+  /* Borders & Glows */
+  --nw-border: rgba(255, 255, 255, 0.08);
+  --nw-border-strong: rgba(255, 255, 255, 0.16);
+  --nw-border-glow: rgba(34, 211, 238, 0.45);
+  --nw-shadow-mint: 0 20px 60px -15px rgba(34, 211, 238, 0.28);
+  --nw-shadow-violet: 0 20px 60px -15px rgba(99, 102, 241, 0.32);
+  --nw-shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.78);
+}
+
+@theme {
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-display: "Syne", "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Mapped NWEB tokens for Tailwind utilities */
+  --color-nw-bg: var(--nw-bg-primary);
+  --color-nw-surface: var(--nw-bg-secondary);
+  --color-nw-card: var(--nw-bg-card);
+  --color-nw-elevated: var(--nw-bg-elevated);
+  --color-nw-mint: var(--nw-accent-primary);
+  --color-nw-violet: var(--nw-accent-secondary);
+  --color-nw-gold: var(--nw-accent-tertiary);
+  --color-nw-danger: var(--nw-accent-danger);
+  --color-nw-ink: var(--nw-text-primary);
+  --color-nw-slate: var(--nw-text-secondary);
+  --color-nw-muted: var(--nw-text-muted);
+
+  /* Legacy Palette (kept for existing dashboard/BWeb compatibility) */
+  --color-abyss: #04070d;
+  --color-navy: #070e18;
+  --color-navy-light: #0b1728;
+  --color-bull: #00b4ff;
+  --color-bull-light: #38d6ff;
+  --color-bear: #ed1c24;
+  --color-bear-light: #ff4d54;
+  --color-gold: #0055ff;
+  --color-ink: #f0f8ff;
+  --color-muted: #8899ac;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 16s linear infinite;
+  --animate-spin-slower: spin 28s linear infinite;
+  --animate-ticker: ticker 26s linear infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
+  --animate-blob: blob 13s ease-in-out infinite;
+  --animate-rise: rise 2.4s ease-in-out infinite;
+  --animate-candle: candle 4s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(3deg);
+  }
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px 2px rgba(0, 180, 255, 0.35), 0 0 60px 10px rgba(0, 85, 255, 0.14);
+  }
+
+  50% {
+    box-shadow: 0 0 40px 8px rgba(0, 180, 255, 0.55), 0 0 90px 20px rgba(237, 28, 36, 0.22);
+  }
+}
+
+@keyframes blob {
+
+  0%,
+  100% {
+    border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%;
+    transform: scale(1) rotate(0deg);
+  }
+
+  33% {
+    border-radius: 65% 35% 40% 60% / 60% 40% 60% 40%;
+    transform: scale(1.08) rotate(8deg);
+  }
+
+  66% {
+    border-radius: 35% 65% 55% 45% / 40% 60% 40% 60%;
+    transform: scale(0.95) rotate(-6deg);
+  }
+}
+
+@keyframes rise {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+@keyframes candle {
+
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(1.15);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-abyss);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--color-bull);
+  color: var(--color-abyss);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0055FF, #00B4FF, #ED1C24);
+  border-radius: 10px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #0055FF, #00B4FF, #ED1C24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hover-text-gradient {
+  transition: all 0.3s ease;
+}
+
+.hover-text-gradient:hover {
+  background: linear-gradient(90deg, #0055FF, #00B4FF, #ED1C24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 180, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 255, 0.08) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.surface {
+  background: var(--color-navy-light);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glow-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle, 0deg), var(--color-bull), var(--color-gold), var(--color-bear), var(--color-bull));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBorder 5s linear infinite;
+}
+
+@keyframes rotateBorder {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.perspective {
+  perspective: 1200px;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #0055FF;
+}
+
+/* ============================================================================
+   NWEB MOTION, BORDER ANIMATIONS, SHADOWS & BACKGROUNDS
+   All colors reference :root --nw-* variables above
+   ============================================================================ */
+.nweb-root {
+  background-color: var(--nw-bg-primary);
+  color: var(--nw-text-primary);
+  font-family: var(--font-body);
+  position: relative;
+  overflow-x: clip;
+}
+
+.nw-text-gradient {
+  background: linear-gradient(
+    115deg,
+    var(--nw-accent-primary) 0%,
+    #7dd3fc 32%,
+    var(--nw-accent-secondary) 68%,
+    var(--nw-accent-tertiary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nwGradientShift 7s ease infinite;
+}
+
+@keyframes nwGradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.nw-glass {
+  background: var(--nw-bg-glass);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--nw-border);
+  box-shadow: var(--nw-shadow-card);
+}
+
+.nw-glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--nw-border);
+  box-shadow: var(--nw-shadow-card);
+}
+
+/* Rotating Conic Border Beam */
+.nw-glow-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.nw-glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    var(--nw-accent-primary),
+    transparent 28%,
+    var(--nw-accent-secondary) 52%,
+    transparent 76%,
+    var(--nw-accent-tertiary) 92%,
+    var(--nw-accent-primary)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBorder 4.5s linear infinite;
+}
+
+/* Subtle Shimmer Sweep Border on Hover */
+.nw-beam-card {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.nw-beam-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--nw-border-glow);
+  box-shadow: var(--nw-shadow-mint), var(--nw-shadow-card);
+}
+
+/* Cybernetic Perspective Grid */
+.nw-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(var(--nw-accent-primary-rgb), 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--nw-accent-secondary-rgb), 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.nw-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes nwTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes nwTickerReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.nw-animate-ticker {
+  animation: nwTicker 32s linear infinite;
+}
+
+.nw-animate-ticker-reverse {
+  animation: nwTickerReverse 36s linear infinite;
+}
+
+.nw-animate-ticker:hover,
+.nw-animate-ticker-reverse:hover {
+  animation-play-state: paused;
+}
+
+@keyframes nwPulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.nw-pulse-ring {
+  animation: nwPulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* ============================================================================
+   NWEB USER SHELL THEME — Applies --nw-* palette across all user pages & modals
+   ============================================================================ */
+.nweb-user-shell {
+  background-color: var(--nw-bg-primary);
+  color: var(--nw-text-primary);
+}
+
+.nweb-user-shell .bg-white,
+.nweb-user-shell [class*="bg-white/"] {
+  background-color: var(--nw-bg-card) !important;
+  color: var(--nw-text-primary);
+}
+
+.nweb-user-shell .bg-slate-50,
+.nweb-user-shell .bg-slate-100,
+.nweb-user-shell .bg-slate-200,
+.nweb-user-shell .bg-slate-300,
+.nweb-user-shell .bg-gray-50,
+.nweb-user-shell .bg-gray-100,
+.nweb-user-shell .bg-gray-200,
+.nweb-user-shell .bg-gray-300,
+.nweb-user-shell [class*="bg-slate-50/"],
+.nweb-user-shell [class*="bg-slate-100/"],
+.nweb-user-shell [class*="bg-slate-200/"],
+.nweb-user-shell [class*="bg-gray-50/"],
+.nweb-user-shell [class*="bg-gray-100/"],
+.nweb-user-shell [class*="bg-gray-200/"],
+.nweb-user-shell .bg-\[\#f8fafc\],
+.nweb-user-shell .bg-\[\#F8FAFC\],
+.nweb-user-shell .bg-\[\#f1f5f9\],
+.nweb-user-shell .bg-\[\#f4f7fb\] {
+  background-color: var(--nw-bg-elevated) !important;
+}
+
+.nweb-user-shell .min-h-screen.bg-slate-50,
+.nweb-user-shell .min-h-screen.bg-gray-50,
+.nweb-user-shell .min-h-screen.bg-\[\#f1f5f9\],
+.nweb-user-shell .min-h-screen.bg-\[\#F8FAFC\],
+.nweb-user-shell .min-h-screen.bg-\[\#f8fafc\],
+.nweb-user-shell .min-h-screen.bg-\[\#f4f7fb\],
+.nweb-user-shell .min-h-screen.bg-\[\#060a14\],
+.nweb-user-shell .min-h-screen.bg-app-canvas {
+  background-color: transparent !important;
+  color: var(--nw-text-primary);
+}
+
+.nweb-user-shell .bg-app-surface,
+.nweb-user-shell .bg-app-card,
+.nweb-user-shell .bg-\[\#070b16\] {
+  background-color: var(--nw-bg-card) !important;
+  color: var(--nw-text-primary);
+}
+
+.nweb-user-shell .bg-app-elevated {
+  background-color: var(--nw-bg-elevated) !important;
+}
+
+.nweb-user-shell .text-ink,
+.nweb-user-shell .text-app-text {
+  color: var(--nw-text-primary) !important;
+}
+
+.nweb-user-shell .text-muted,
+.nweb-user-shell .text-app-text-muted {
+  color: var(--nw-text-secondary) !important;
+}
+
+.nweb-user-shell .border-app-border {
+  border-color: var(--nw-border-strong) !important;
+}
+
+.nweb-user-shell .bg-blue-50,
+.nweb-user-shell .bg-sky-50,
+.nweb-user-shell .bg-indigo-50,
+.nweb-user-shell .bg-purple-50,
+.nweb-user-shell .bg-emerald-50 {
+  background-color: rgba(var(--nw-accent-primary-rgb), 0.12) !important;
+}
+
+.nweb-user-shell .bg-amber-50,
+.nweb-user-shell .bg-yellow-50,
+.nweb-user-shell .bg-orange-50 {
+  background-color: rgba(var(--nw-accent-tertiary-rgb), 0.12) !important;
+}
+
+.nweb-user-shell .bg-red-50,
+.nweb-user-shell .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.12) !important;
+}
+
+.nweb-user-shell .text-\[\#0F172A\],
+.nweb-user-shell .text-slate-950,
+.nweb-user-shell .text-gray-950 {
+  color: var(--nw-text-primary) !important;
+}
+
+/* Override inline legacy #0055FF / #ED1C24 gradients in user pages */
+.nweb-user-shell [style*="#0055FF"],
+.nweb-user-shell [style*="#ED1C24"] {
+  background-image: linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary)) !important;
+}
+
+.nweb-user-shell [class*="from-blue-50"],
+.nweb-user-shell [class*="from-emerald-50"],
+.nweb-user-shell [class*="from-sky-50"],
+.nweb-user-shell [class*="from-amber-50"],
+.nweb-user-shell [class*="from-purple-50"],
+.nweb-user-shell [class*="from-indigo-50"],
+.nweb-user-shell [class*="from-slate-50"],
+.nweb-user-shell [class*="from-slate-100"],
+.nweb-user-shell [class*="from-slate-200"],
+.nweb-user-shell [class*="from-gray-50"],
+.nweb-user-shell [class*="from-gray-100"],
+.nweb-user-shell [class*="from-gray-200"],
+.nweb-user-shell [class*="from-white"],
+.nweb-user-shell [class*="from-[#EFF6FF]"],
+.nweb-user-shell [class*="from-[#FEF2F2]"] {
+  background-image: linear-gradient(160deg, rgba(16, 22, 42, 0.92), rgba(9, 13, 26, 0.96)) !important;
+}
+
+.nweb-user-shell .text-slate-900,
+.nweb-user-shell .text-slate-800,
+.nweb-user-shell .text-gray-900,
+.nweb-user-shell .text-gray-800,
+.nweb-user-shell .text-black {
+  color: var(--nw-text-primary) !important;
+}
+
+.nweb-user-shell .text-slate-700,
+.nweb-user-shell .text-slate-600,
+.nweb-user-shell .text-gray-700,
+.nweb-user-shell .text-gray-600 {
+  color: var(--nw-text-secondary) !important;
+}
+
+.nweb-user-shell .text-slate-500,
+.nweb-user-shell .text-slate-400,
+.nweb-user-shell .text-gray-500,
+.nweb-user-shell .text-gray-400 {
+  color: var(--nw-text-muted) !important;
+}
+
+.nweb-user-shell .border-slate-100,
+.nweb-user-shell .border-slate-200,
+.nweb-user-shell .border-slate-200\/60,
+.nweb-user-shell .border-slate-200\/80,
+.nweb-user-shell .border-gray-100,
+.nweb-user-shell .border-gray-200,
+.nweb-user-shell .border-gray-300 {
+  border-color: var(--nw-border-strong) !important;
+}
+
+.nweb-user-shell input:not([type="checkbox"]):not([type="radio"]),
+.nweb-user-shell select,
+.nweb-user-shell textarea {
+  background-color: rgba(5, 7, 14, 0.72) !important;
+  color: var(--nw-text-primary) !important;
+  border-color: var(--nw-border-strong) !important;
+}
+
+.nweb-user-shell input:focus,
+.nweb-user-shell select:focus,
+.nweb-user-shell textarea:focus {
+  border-color: var(--nw-accent-primary) !important;
+  outline: none !important;
+}
+
+.nweb-user-shell table thead {
+  background-color: rgba(15, 21, 38, 0.95) !important;
+}
+
+.nweb-user-shell table th {
+  color: var(--nw-accent-primary) !important;
+  border-color: var(--nw-border) !important;
+}
+
+.nweb-user-shell table td {
+  color: var(--nw-text-primary) !important;
+  border-color: var(--nw-border) !important;
+}
+
+.nweb-user-shell table tbody tr:hover {
+  background-color: rgba(var(--nw-accent-primary-rgb), 0.05) !important;
+}
+
+/* Re-theme legacy #0055FF / #ED1C24 inline accents inside user shell */
+.nweb-user-shell .text-\[\#0055FF\] {
+  color: var(--nw-accent-primary) !important;
+}
+
+.nweb-user-shell .text-\[\#ED1C24\] {
+  color: var(--nw-accent-tertiary) !important;
+}
+
+.nweb-user-shell .bg-\[\#EFF6FF\] {
+  background-color: rgba(var(--nw-accent-primary-rgb), 0.12) !important;
+}
+
+.nweb-user-shell .bg-\[\#FEF2F2\] {
+  background-color: rgba(var(--nw-accent-tertiary-rgb), 0.12) !important;
+}
+
+/* Override legacy blue/red gradients inside user/admin shell & HeadlessUI portal modals */
+.nweb-user-shell [class*="bg-[linear-gradient(90deg,#0055FF"]:not(.text-transparent):not(.bg-clip-text),
+.nweb-user-shell [class*="bg-[linear-gradient(135deg,#0055FF"]:not(.text-transparent):not(.bg-clip-text),
+#headlessui-portal-root [class*="bg-[linear-gradient(90deg,#0055FF"]:not(.text-transparent):not(.bg-clip-text),
+#headlessui-portal-root [class*="bg-[linear-gradient(135deg,#0055FF"]:not(.text-transparent):not(.bg-clip-text) {
+  background-image: linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary)) !important;
+  color: var(--nw-bg-primary) !important;
+}
+
+.nweb-user-shell .bg-clip-text[class*="bg-[linear-gradient(90deg,#0055FF"],
+.nweb-user-shell .text-transparent[class*="bg-[linear-gradient(90deg,#0055FF"],
+#headlessui-portal-root .bg-clip-text[class*="bg-[linear-gradient(90deg,#0055FF"],
+#headlessui-portal-root .text-transparent[class*="bg-[linear-gradient(90deg,#0055FF"] {
+  background-image: linear-gradient(115deg, var(--nw-accent-primary), var(--nw-accent-secondary), var(--nw-accent-tertiary)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Apply dark crypto modal surface to ALL HeadlessUI portal & dialog modals */
+#headlessui-portal-root [role="dialog"] > div > div > div,
+#headlessui-portal-root .bg-white,
+#headlessui-portal-root .bg-white\/95,
+#headlessui-portal-root .bg-white\/90,
+#headlessui-portal-root .bg-app-surface,
+#headlessui-portal-root .bg-app-card,
+.nweb-user-shell [role="dialog"] {
+  background: linear-gradient(160deg, rgba(16, 22, 42, 0.97), rgba(9, 13, 26, 0.99)) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+  color: var(--nw-text-primary) !important;
+  border-color: var(--nw-border-strong) !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 36px rgba(var(--nw-accent-primary-rgb), 0.14) !important;
+}
+
+#headlessui-portal-root .bg-slate-50,
+#headlessui-portal-root .bg-slate-100,
+#headlessui-portal-root .bg-slate-200,
+#headlessui-portal-root .bg-gray-50,
+#headlessui-portal-root .bg-gray-100,
+#headlessui-portal-root .bg-gray-200,
+#headlessui-portal-root [class*="bg-slate-50/"],
+#headlessui-portal-root [class*="bg-gray-50/"],
+#headlessui-portal-root .bg-\[\#f8fafc\],
+#headlessui-portal-root .bg-\[\#f1f5f9\] {
+  background-color: var(--nw-bg-elevated) !important;
+}
+
+#headlessui-portal-root .bg-blue-50,
+#headlessui-portal-root .bg-sky-50,
+#headlessui-portal-root .bg-indigo-50,
+#headlessui-portal-root .bg-emerald-50 {
+  background-color: rgba(var(--nw-accent-primary-rgb), 0.12) !important;
+}
+
+#headlessui-portal-root .bg-amber-50,
+#headlessui-portal-root .bg-yellow-50,
+#headlessui-portal-root .bg-app-gold-subtle {
+  background-color: rgba(var(--nw-accent-tertiary-rgb), 0.14) !important;
+}
+
+#headlessui-portal-root .bg-red-50,
+#headlessui-portal-root .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+
+#headlessui-portal-root .text-slate-900,
+#headlessui-portal-root .text-slate-800,
+#headlessui-portal-root .text-gray-900,
+#headlessui-portal-root .text-gray-800,
+#headlessui-portal-root .text-black,
+#headlessui-portal-root .text-app-text {
+  color: var(--nw-text-primary) !important;
+}
+
+#headlessui-portal-root .text-slate-700,
+#headlessui-portal-root .text-slate-600,
+#headlessui-portal-root .text-slate-500,
+#headlessui-portal-root .text-slate-400,
+#headlessui-portal-root .text-gray-700,
+#headlessui-portal-root .text-gray-600,
+#headlessui-portal-root .text-gray-500,
+#headlessui-portal-root .text-gray-400,
+#headlessui-portal-root .text-app-text-muted {
+  color: var(--nw-text-secondary) !important;
+}
+
+#headlessui-portal-root .text-app-gold {
+  color: var(--nw-accent-tertiary) !important;
+}
+
+#headlessui-portal-root .text-\[\#0055FF\] {
+  color: var(--nw-accent-primary) !important;
+}
+
+#headlessui-portal-root .text-\[\#ED1C24\] {
+  color: var(--nw-accent-tertiary) !important;
+}
+
+#headlessui-portal-root [style*="#0055FF"],
+#headlessui-portal-root [style*="#ED1C24"] {
+  background-image: linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary)) !important;
+  color: var(--nw-bg-primary) !important;
+}
+
+#headlessui-portal-root .border-slate-100,
+#headlessui-portal-root .border-slate-200,
+#headlessui-portal-root .border-gray-100,
+#headlessui-portal-root .border-gray-200,
+#headlessui-portal-root .border-app-border {
+  border-color: var(--nw-border-strong) !important;
+}
+
+#headlessui-portal-root input:not([type="checkbox"]):not([type="radio"]),
+#headlessui-portal-root select,
+#headlessui-portal-root textarea {
+  background-color: rgba(5, 7, 14, 0.78) !important;
+  color: var(--nw-text-primary) !important;
+  border-color: var(--nw-border-strong) !important;
+}
+
+#headlessui-portal-root input:focus,
+#headlessui-portal-root select:focus,
+#headlessui-portal-root textarea:focus {
+  border-color: var(--nw-accent-primary) !important;
+  outline: none !important;
+}
