@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { Navigate} from "react-router-dom";
-import { Layout } from "../../features/admin/layout/Layout";
-import { selectAdmin } from "../../redux/authSlice";
+import { Layout } from "../../../features/admin/layout/Layout";
+import { selectAdmin } from "../../../redux/authSlice";
 
 export default function AdminPrivateRoute() {
   const admin = useSelector(selectAdmin);

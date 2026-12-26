@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { Navigate, Outlet } from "react-router-dom";
-import { selectUser } from "../../redux/authSlice";
-import UserLayout from "../../features/user/layout/UserLayout";
+import { selectUser } from "../../../redux/authSlice";
+import UserLayout from "../../../features/user/layout/UserLayout";
 
 export default function PrivateRoute() {
   const user = useSelector(selectUser);

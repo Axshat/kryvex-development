@@ -36,6 +36,10 @@ const AddQuery = React.lazy(() => import("../../features/user/query/AddQuery"));
 
 export const userRoutes = (
   <Route element={<PrivateRoute />}>
+    {/* USer Dashboard */}
+
+
+
     <Route path="/user/principle-withdrawal" element={<PrincipleWithdrawal />} />
     <Route path="/user/profile/:id" element={<Profile />} />
     <Route path="/user/profile" element={<Profile />} />

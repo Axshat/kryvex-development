@@ -1,7 +1,6 @@
 import React, { Suspense } from "react";
 import { BrowserRouter as Router } from "react-router-dom";
 import { ErrorBoundary } from "react-error-boundary";
-import { Toaster } from "react-hot-toast";
 const LoaderModal = React.lazy(() => import("../components/common/LoaderModal"));
 const ErrorFallback = React.lazy(() =>
   import("../components/common/ErrorFallback")
@@ -32,7 +31,6 @@ function App() {
         console.error("Application Error:", error, errorInfo);
       }}
     >
-      <Toaster position="top-right" reverseOrder={false} />
       <Router>
         <div className="App">
           <Suspense fallback={<LoadingFallback />}>

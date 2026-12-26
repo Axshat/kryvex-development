@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { WagmiProvider } from "wagmi";
 import { persistor, store } from "../../redux/store";
 import { config, queryClient } from "../../utils/wagmi.config";
+import { ToastProvider } from "./ToastProvider";
 
 export function AppProviders({ children }) {
   return (
@@ -11,7 +12,7 @@ export function AppProviders({ children }) {
       <QueryClientProvider client={queryClient}>
         <Provider store={store}>
           <PersistGate loading={null} persistor={persistor}>
-            {children}
+            <ToastProvider>{children}</ToastProvider>
           </PersistGate>
         </Provider>
       </QueryClientProvider>
