@@ -3,7 +3,7 @@
 // import { Link, useNavigate } from "react-router-dom";
 // import { getMyProfile, selectMyProfile } from "../../../../redux/userSlice";
 // import { getTreeData } from "../../../../redux/referralSlice";
-// import { getAllDepositeByid } from "../../../../redux/depositeSlice";
+// import { getAllDepositeByid } from "../../../../redux/depositSlice";
 // import { getAllWithdrawalByid } from "../../../../redux/withdrawalSlice";
 // import ReferralCard from "./components/ReferralCard";
 // import { CryptoAdvancedChart } from "../../../../public/components/TradingViewWidgets";
@@ -941,7 +941,7 @@
 // import { Link, useNavigate } from "react-router-dom";
 // import { getMyProfile, selectMyProfile } from "../../../../redux/userSlice";
 // import { getTreeData } from "../../../../redux/referralSlice";
-// import { getAllDepositeByid } from "../../../../redux/depositeSlice";
+// import { getAllDepositeByid } from "../../../../redux/depositSlice";
 // import { getAllWithdrawalByid } from "../../../../redux/withdrawalSlice";
 // import ReferralCard from "./components/ReferralCard";
 // import { CryptoAdvancedChart } from "../../../../public/components/TradingViewWidgets";
@@ -1926,7 +1926,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { getMyProfile, selectMyProfile } from "../../../../redux/userSlice";
 import { getTreeData } from "../../../../redux/referralSlice";
-import { getAllDepositeByid } from "../../../../redux/depositeSlice";
+import { getAllDepositeByid } from "../../../../redux/depositSlice";
 import { getAllWithdrawalByid, getUplineTransactions } from "../../../../redux/withdrawalSlice";
 import ReferralCard from "./components/ReferralCard";
 import { CryptoAdvancedChart } from "../../../../public/components/TradingViewWidgets";

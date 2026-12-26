@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useMemo } from "react";
-import { getAllDepositeByid } from "../../../../../redux/depositeSlice";
+import { getAllDepositeByid } from "../../../../../redux/depositSlice";
 import { getAllWithdrawalByid } from "../../../../../redux/withdrawalSlice";
 import { selectUser } from "../../../../../redux/authSlice";
 import { motion } from "framer-motion";

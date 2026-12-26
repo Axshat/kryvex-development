@@ -3,7 +3,7 @@
 // import { AiFillDelete } from 'react-icons/ai';
 // import { GrView } from 'react-icons/gr';
 // import { RiLoginCircleFill } from 'react-icons/ri';
-// import StatusIndicator from './StatusIndecator';
+// import StatusIndicator from './StatusIndicator';
 // import WalletActions from './WalletActions';
 
 // const UserTableRow = ({ 
@@ -203,7 +203,7 @@ import { Link } from 'react-router-dom';
 import { AiFillDelete, AiOutlinePlusCircle } from 'react-icons/ai'; // ✅ NEW: AiOutlinePlusCircle
 import { GrView } from 'react-icons/gr';
 import { RiLoginCircleFill } from 'react-icons/ri';
-import StatusIndicator from './StatusIndecator';
+import StatusIndicator from './StatusIndicator';
 import WalletActions from './WalletActions';
 
 const UserTableRow = ({ 

@@ -110,7 +110,7 @@ const initialState = {
 // SLICE
 // ========================================
 
-const depositeSlice = createSlice({
+const depositSlice = createSlice({
   name: "alldeposite",
   initialState,
   reducers: {
@@ -203,6 +203,6 @@ const depositeSlice = createSlice({
   },
 });
 
-export const { clearErrors, clearMessage } = depositeSlice.actions;
+export const { clearErrors, clearMessage } = depositSlice.actions;
 
-export default depositeSlice.reducer;
+export default depositSlice.reducer;

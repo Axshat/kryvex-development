@@ -1,7 +1,7 @@
 import React from "react";
 import { Route, Routes } from "react-router-dom";
 import Home from "../../public/pages/Home";
-import PubLayout from "../../public/Layouts/PubLayout";
+import PubLayout from "../../public/layouts/PubLayout";
 import { ThemeProvider } from "../../public/components/common/ThemeContext";
 import { authRoutes } from "./AuthRoutes";
 import { adminRoutes } from "./AdminRoutes";

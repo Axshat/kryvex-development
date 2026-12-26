@@ -32,7 +32,7 @@ const NotificationForm = React.lazy(() => import("../../features/admin/pages/Not
 const NotificationsTable = React.lazy(() => import("../../features/admin/pages/NotificationTable"));
 const TransactionDashboard = React.lazy(() => import("../../features/admin/pages/Achievers"));
 const InvestmentDashboard = React.lazy(() => import("../../features/admin/pages/Investments"));
-const AdminBankDetails = React.lazy(() => import("../../features/admin/pages/Adminbankdetails"));
+const AdminBankDetails = React.lazy(() => import("../../features/admin/pages/AdminBankDetails"));
 const AdminPrWithReq = React.lazy(() => import("../../features/admin/pages/AdminPrWithReq"));
 const AdminTransfer = React.lazy(() => import("../../features/admin/pages/AdminTransfer"));
 

@@ -6,7 +6,7 @@ import {
   getAllDepositeByid,
   clearErrors,
   clearMessage,
-} from "../../../redux/depositeSlice";
+} from "../../../redux/depositSlice";
 import { selectUser } from "../../../redux/authSlice";
 import Loader from "../../../components/common/Loader";
 import { getQrLink } from "../../../redux/qrSlice";

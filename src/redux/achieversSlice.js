@@ -1,4 +1,4 @@
-// achiversSlice.js
+// achieversSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 
@@ -72,7 +72,7 @@ const initialState = {
   message: null,
 };
 
-const achiversSlice = createSlice({
+const achieversSlice = createSlice({
   name: "achivers",
   initialState,
   reducers: {
@@ -131,7 +131,7 @@ const achiversSlice = createSlice({
   },
 });
 
-export const { clearErrors, clearMessage } = achiversSlice.actions;
+export const { clearErrors, clearMessage } = achieversSlice.actions;
 
-export default achiversSlice.reducer;
+export default achieversSlice.reducer;
 

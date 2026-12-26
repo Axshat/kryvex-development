@@ -9,7 +9,7 @@ import {
   useReadContract,
 } from "wagmi";
 import { useDispatch, useSelector } from "react-redux";
-import { addDeposite } from "../../redux/depositeSlice";
+import { addDeposite } from "../../redux/depositSlice";
 import { parseUnits, formatUnits, isAddress } from "viem";
 import {
   Wallet,
@@ -816,7 +816,7 @@ export default WagmiCryptoComponent;
 //   useReadContract,
 // } from "wagmi";
 // import { useDispatch, useSelector } from 'react-redux';
-// import { addDeposite } from '../../redux/depositeSlice';
+// import { addDeposite } from '../../redux/depositSlice';
 // import { parseUnits, formatUnits } from "viem";
 // import {
 //   Wallet,

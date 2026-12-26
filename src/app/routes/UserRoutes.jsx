@@ -4,7 +4,7 @@ import { Route } from "react-router-dom";
 const PrivateRoute = React.lazy(() => import("./guards/PrivateRoutes"));
 const PrincipleWithdrawal = React.lazy(() => import("../../components/modals/PrincipleWithdrawal"));
 const Profile = React.lazy(() => import("../../features/user/pages/Profile"));
-const UserDashboard = React.lazy(() => import("../../features/user/pages/DashboardPage/DashboardPage"));
+const UserDashboard = React.lazy(() => import("../../features/user/pages/dashboard-page/DashboardPage"));
 const Deposit = React.lazy(() => import("../../features/user/pages/Deposit"));
 const MyBankDetails = React.lazy(() => import("../../features/user/pages/MyBankDetails"));
 const Notifications = React.lazy(() => import("../../features/user/pages/Notifications"));

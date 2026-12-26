@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllDeposite } from "../../../redux/depositeSlice";
+import { getAllDeposite } from "../../../redux/depositSlice";
 import { getAllUsers } from "../../../redux/userSlice";
 import { getAllWithdrawal } from "../../../redux/withdrawalSlice";
 import Loader from "../../../components/common/Loader";

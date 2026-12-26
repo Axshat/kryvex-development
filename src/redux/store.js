@@ -11,7 +11,7 @@ import actplanReducer from "./actplanSlice";
 import supportReducer from "./supportSlice";
 import withdrawalReducer from "./withdrawalSlice";
 import referralReducer from "./referralSlice";
-import depositeReducer from "./depositeSlice";
+import depositReducer from "./depositSlice";
 import newsReducer from "./newsSlice";
 import topupReducer from "./topupSlice";
 import settingsReducer from "../features/admin/redux/settingsSlice";
@@ -21,7 +21,7 @@ import leadershipReducer from "./leadershipSlice";
 import transferReducer from "./transferSlice";
 import notificationReducer from "./notificationSlice";
 import otpReducer from "./otpSlice";
-import achivesReducer from "./achiversSlice";
+import achieversReducer from "./achieversSlice";
 import forgotReducer from "../features/auth/store/forgotSlice";
 import ctoReducer from "./ctoSlice";
 import codeReducer from "./codes";
@@ -55,7 +55,7 @@ const rootReducer = combineReducers({
   allsupport: supportReducer,
   allwithdrawal: withdrawalReducer,
   referralTree: referralReducer,
-  alldeposite: depositeReducer,
+  alldeposite: depositReducer,
   allnews: newsReducer,
   alltopup: topupReducer,
   settings: settingsReducer,
@@ -65,7 +65,7 @@ const rootReducer = combineReducers({
   transfer: transferReducer,
   notifications: notificationReducer,
   otp: otpReducer,
-  achivers: achivesReducer,
+  achivers: achieversReducer,
   forgot: forgotReducer,
   cto: ctoReducer,
   codes: codeReducer,

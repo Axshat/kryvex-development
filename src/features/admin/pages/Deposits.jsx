@@ -12,7 +12,7 @@ import {
   clearErrors,
   clearMessage,
   updateDeposite,
-} from "../../../redux/depositeSlice";
+} from "../../../redux/depositSlice";
 import Confirmation from "../../../components/modals/Confirmation";
 import { getAllUsers } from "../../../redux/userSlice";
 import { Check, Edit, Eye, TimerReset, Trash, RefreshCw, Filter, Search, DollarSign, Clock, AlertCircle, CheckCircle, XCircle, User, Sparkles, Layers } from "lucide-react";

@@ -14,7 +14,7 @@ import SuccessAlert from "../../../components/common/SuccessAlert";
 import ErrorAlert from "../../../components/common/ErrorAlert";
 import { getAllPlans } from "../../../redux/planSlice";
 import { getMyProfile } from "../../../redux/userSlice";
-import { clearErrors, clearMessage } from "../../../redux/depositeSlice";
+import { clearErrors, clearMessage } from "../../../redux/depositSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { selectUser } from "../../../redux/authSlice";
 
