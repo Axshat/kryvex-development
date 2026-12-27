@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useId } from "react";
 import { createPortal } from "react-dom";
 import FogCloudBackdrop from "./FogCloudBackdrop";
