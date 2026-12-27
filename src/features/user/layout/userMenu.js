@@ -76,89 +76,45 @@ export const income = [
   },
 ];
 
-export const userMenus = [
+export const userMenuSections = [
   {
-    name: "Dashboard",
-    to: "/user/dashboard",
-    icon: LayoutDashboard,
-    submenu: [],
-  },
-  {
-    name: "Crypto Deposit",
-    to: "/user/web3-deposit",  
-    icon: ArrowDownToLine,
-    submenu: [],
-  },
-  {
-    name: "Referral",
-    to: "/user/referral-tree",
-    icon: TreePalm,
-    submenu: [
-      {
-        name: "Referral Tree",
-        to: "/user/referral-tree",
-        icon: Blocks,
-        submenu: [],
-      },
-      {
-        name: "Referral History",
-        to: "/user/direct-members",
-        icon: List,
-        submenu: [],
-      },
+    name: "Overview",
+    menus: [
+      { name: "Dashboard", to: "/user/dashboard", icon: LayoutDashboard },
+      { name: "Alerts", to: "/user/notifications", icon: Bell },
     ],
   },
   {
-    name: "Income",
-    to: "/user/income",
-    icon: HandCoins,
-    submenu: income,
+    name: "Wallet",
+    menus: [
+      { name: "Crypto Deposit", to: "/user/web3-deposit", icon: ArrowDownToLine },
+      { name: "Withdrawal", to: "/user/withdrawal", icon: Layers },
+      { name: "Fund Transfer", to: "/user/transfer-fund", icon: ArrowRightLeft },
+    ],
   },
   {
-
-    name: "Withdrawal",
-    to: "/user/withdrawal",
-    icon: Layers,
-    submenu: []
-
+    name: "Investments",
+    menus: [
+      { name: "Subscription", to: "/user/subscription", icon: Users },
+      { name: "Upgrade", to: "/user/topup", icon: ArrowUp },
+      { name: "Activity", to: "/user/rewards", icon: Trophy },
+    ],
   },
   {
-    name: "Activity",
-    to: "/user/rewards",
-    icon: Trophy,
-    submenu: [],
+    name: "Network",
+    menus: [
+      {
+        name: "Referral",
+        to: "/user/referral-tree",
+        icon: TreePalm,
+        submenu: [
+          { name: "Referral Tree", to: "/user/referral-tree", icon: Blocks },
+          { name: "Referral History", to: "/user/direct-members", icon: List },
+        ],
+      },
+      { name: "Income", to: "/user/income", icon: HandCoins, submenu: income },
+    ],
   },
-
-  {
-    name: "Fund Transfer",
-    to: "/user/transfer-fund",
-    icon: ArrowRightLeft,
-    submenu: [],
-  },
-  {
-    name: "Upgrade",
-    to: "/user/topup",
-    icon: ArrowUp,
-    submenu: [],
-  },
-
-  {
-    name: "Alerts",
-    to: "/user/notifications",
-    icon: Bell,
-    submenu: [],
-  },
-  {
-    name: "Subscription",
-    to: "/user/subscription",
-    icon: Users,
-    submenu: [],
-  },
-
-  // {
-  //   name: "Support",
-  //   to: "/user/queries",
-  //   icon: Ticket,
-  //   submenu: [],
-  // },
 ];
+
+export const userMenus = userMenuSections.flatMap((section) => section.menus);

@@ -1,106 +1,132 @@
-import { Disclosure } from "@headlessui/react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { ChevronLeft, ChevronDown, LogOut, X } from "lucide-react";
-import { userMenus } from "./userMenu";
+import { userMenuSections } from "./userMenu";
 import { signoutuser } from "../../../redux/authSlice";
 
-const tile = "bg-gradient-to-r from-[#4fd8ff] to-[#2f8bff] text-[#02040a] font-semibold shadow-[0_0_20px_rgba(79,216,255,0.25)]";
-const idle = "text-[#9db4d0] hover:bg-[#0e1d3d] hover:text-[#eaf6ff]";
+const activeRow = "bg-gradient-to-r from-[#4fd8ff] to-[#2f8bff] text-[#02040a] font-semibold shadow-[0_0_18px_rgba(79,216,255,0.2)]";
+const idleRow = "text-[#a6bad2] hover:bg-white/5 hover:text-[#eaf6ff]";
+const subRow = "flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs transition-colors";
+
+function isCurrentPage(pathname, to) {
+  return pathname === to || (to === "/user/profile" && pathname.startsWith("/user/profile/"));
+}
 
 export default function Sidebar({ isSidebarOpen, setIsSidebarOpen, isMobileMenuOpen, setIsMobileMenuOpen }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const expanded = isSidebarOpen || isMobileMenuOpen;
+  const currentGroup = userMenuSections.flatMap((section) => section.menus)
+    .find((menu) => menu.submenu?.some((item) => isCurrentPage(pathname, item.to)))?.name;
+  const [groupState, setGroupState] = useState({ pathname, name: currentGroup });
+  const openGroup = groupState.pathname === pathname ? groupState.name : currentGroup;
   const close = () => setIsMobileMenuOpen(false);
-  const row = `flex items-center gap-3 h-11 w-full rounded-2xl text-[13px] cursor-pointer transition-colors ${
-    expanded ? "px-3" : "justify-center"
-  }`;
+  const row = `flex min-h-11 w-full items-center gap-3 rounded-xl text-[13px] transition-colors ${expanded ? "px-3" : "justify-center"}`;
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen, setIsMobileMenuOpen]);
 
   const handleLogout = () => {
     dispatch(signoutuser());
+    close();
     navigate("/");
+  };
+
+  const handleGroup = (name) => {
+    if (!expanded) setIsSidebarOpen(true);
+    setGroupState({ pathname, name: expanded && openGroup === name ? null : name });
   };
 
   return (
     <aside
-      className={`fixed left-3 top-3 bottom-3 z-50 flex flex-col rounded-[28px] bg-[#09132a] border border-[rgba(0,140,255,0.2)] transition-all duration-300 md:translate-x-0 ${
-        isMobileMenuOpen ? "translate-x-0 w-64" : "-translate-x-[110%] w-64"
+      aria-label="User sidebar"
+      className={`fixed bottom-3 left-3 top-3 z-50 flex flex-col rounded-[26px] border border-[#173153] bg-[#09132a] shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-[width,transform] duration-300 md:visible md:translate-x-0 ${
+        isMobileMenuOpen ? "visible w-64 translate-x-0" : "invisible w-64 -translate-x-[110%]"
       } ${isSidebarOpen ? "md:w-64" : "md:w-[72px]"}`}
     >
-      <button
-        type="button"
-        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-        aria-label="Toggle sidebar"
-        className="hidden md:flex absolute top-7 -right-3.5 w-6 h-6 items-center justify-center rounded-full bg-[#0e1d3d] border border-[rgba(79,216,255,0.35)] text-[#4fd8ff] shadow cursor-pointer hover:bg-[#4fd8ff] hover:text-[#02040a] transition-colors"
-      >
-        <ChevronLeft className={`w-3.5 h-3.5 ${isSidebarOpen ? "" : "rotate-180"}`} />
+      <button type="button" onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+        aria-label={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"} aria-expanded={isSidebarOpen}
+        className="absolute -right-3 top-7 hidden h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#285477] bg-[#0e1d3d] text-[#4fd8ff] shadow transition-colors hover:bg-[#4fd8ff] hover:text-[#02040a] md:flex">
+        <ChevronLeft className={`h-3.5 w-3.5 transition-transform ${isSidebarOpen ? "" : "rotate-180"}`} />
       </button>
 
-      <div className="h-20 shrink-0 flex items-center justify-center relative px-2">
-        <img src="/logo.png" alt="Kryvex" className="max-h-10 max-w-full object-contain" />
+      <div className="relative flex h-20 shrink-0 items-center justify-center border-b border-white/5 px-3">
+        <Link to="/user/dashboard" onClick={close} aria-label="Kryvex dashboard" className="flex min-w-0 items-center justify-center">
+          <img src="/logo.png" alt="Kryvex" className="max-h-10 max-w-full object-contain" />
+        </Link>
         {isMobileMenuOpen && (
-          <button type="button" onClick={close} aria-label="Close menu" className="md:hidden absolute right-3 text-[#9db4d0] hover:text-[#eaf6ff]">
-            <X className="w-5 h-5" />
+          <button type="button" onClick={close} aria-label="Close menu"
+            className="absolute right-3 text-[#9db4d0] hover:text-white md:hidden">
+            <X className="h-5 w-5" />
           </button>
         )}
       </div>
 
-      <nav className="flex-1 overflow-y-auto scrollbar-hide px-3 space-y-1.5">
-        {userMenus.map((menu) => {
-          const Icon = menu.icon;
-          const subs = menu.submenu || [];
-          const label = expanded && <span className="truncate">{menu.name}</span>;
-
-          if (!subs.length) {
-            return (
-              <Link key={menu.name} to={menu.to} onClick={close} title={menu.name} aria-label={menu.name}
-                className={`${row} ${pathname === menu.to ? `${tile} font-semibold` : idle}`}>
-                <Icon className="w-[18px] h-[18px] shrink-0" />
-                {label}
-              </Link>
-            );
-          }
-
-          const inside = subs.some((s) => pathname === s.to) || pathname === menu.to;
-          return (
-            <Disclosure key={menu.name} defaultOpen={inside}>
-              {({ open }) => (
-                <div>
-                  <Disclosure.Button title={menu.name} aria-label={menu.name}
-                    onClick={() => !expanded && setIsSidebarOpen(true)}
-                    className={`${row} ${inside ? `${tile} font-semibold` : idle}`}>
-                    <Icon className="w-[18px] h-[18px] shrink-0" />
-                    {label}
-                    {expanded && <ChevronDown className={`ml-auto w-4 h-4 ${open ? "rotate-180" : ""}`} />}
-                  </Disclosure.Button>
-                  {expanded && (
-                    <Disclosure.Panel className="mt-1 ml-5 pl-3 border-l border-white/15 space-y-0.5">
-                      {subs.map((s) => {
-                        const SubIcon = s.icon;
+      <nav aria-label="User navigation" className="min-h-0 flex-1 overflow-y-auto sidebar-menu-scrollbar px-3 py-3">
+        {userMenuSections.map((section, index) => (
+          <div key={section.name} className={`space-y-1 ${index ? "mt-4" : ""}`}>
+            {expanded ? (
+              <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#718aa8]">{section.name}</p>
+            ) : index > 0 && <div className="mx-2 mb-2 border-t border-white/10" />}
+            {section.menus.map((menu) => {
+              const Icon = menu.icon;
+              const subs = menu.submenu || [];
+              const inside = subs.some((item) => isCurrentPage(pathname, item.to));
+              if (!subs.length) {
+                const active = isCurrentPage(pathname, menu.to);
+                return (
+                  <Link key={menu.name} to={menu.to} onClick={close} title={menu.name}
+                    aria-label={menu.name} aria-current={active ? "page" : undefined}
+                    className={`${row} ${active ? activeRow : idleRow}`}>
+                    <Icon className="h-[18px] w-[18px] shrink-0" />
+                    {expanded && <span className="truncate">{menu.name}</span>}
+                  </Link>
+                );
+              }
+              const open = openGroup === menu.name;
+              return (
+                <div key={menu.name}>
+                  <button type="button" title={menu.name} aria-label={menu.name} aria-expanded={expanded && open}
+                    onClick={() => handleGroup(menu.name)}
+                    className={`${row} cursor-pointer ${inside ? "bg-[#4fd8ff]/10 font-semibold text-[#4fd8ff]" : idleRow}`}>
+                    <Icon className="h-[18px] w-[18px] shrink-0" />
+                    {expanded && <><span className="truncate">{menu.name}</span>
+                      <ChevronDown className={`ml-auto h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} /></>}
+                  </button>
+                  {expanded && open && (
+                    <div className="ml-5 mt-1 space-y-0.5 border-l border-[#244362] pl-3">
+                      {subs.map((item) => {
+                        const SubIcon = item.icon;
+                        const active = isCurrentPage(pathname, item.to);
                         return (
-                          <Link key={s.name} to={s.to} onClick={close}
-                            className={`flex items-center gap-2.5 truncate rounded-xl px-3 py-2 text-xs ${
-                              pathname === s.to ? "bg-[#0e1d3d] text-[#4fd8ff] border border-[rgba(79,216,255,0.28)] font-semibold" : idle
-                            }`}>
-                            {SubIcon && <SubIcon className="w-3.5 h-3.5 shrink-0" />}
-                            <span className="truncate">{s.name}</span>
+                          <Link key={item.name} to={item.to} onClick={close} aria-current={active ? "page" : undefined}
+                            className={`${subRow} ${active ? "bg-[#4fd8ff]/10 font-semibold text-[#4fd8ff]" : idleRow}`}>
+                            {SubIcon && <SubIcon className="h-3.5 w-3.5 shrink-0" />}
+                            <span className="truncate">{item.name}</span>
                           </Link>
- );
+                        );
                       })}
-                    </Disclosure.Panel>
+                    </div>
                   )}
                 </div>
-              )}
-            </Disclosure>
-          );
-        })}
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
-      <div className="p-3">
-        <button type="button" onClick={handleLogout} title="Logout" aria-label="Logout" className={`${row} ${idle}`}>
-          <LogOut className="w-[18px] h-[18px] shrink-0" />
+      <div className="shrink-0 border-t border-white/5 p-3">
+        <button type="button" onClick={handleLogout} title="Logout" aria-label="Logout"
+          className={`${row} cursor-pointer border border-red-500/30 bg-red-500/10 font-semibold text-red-400 hover:bg-red-500 hover:text-white`}>
+          <LogOut className="h-[18px] w-[18px] shrink-0" />
           {expanded && <span>Logout</span>}
         </button>
       </div>

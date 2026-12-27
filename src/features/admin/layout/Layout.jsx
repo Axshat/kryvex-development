@@ -16,7 +16,6 @@ export const Layout = ({ PageName }) => {
   const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("Dashboard");
   const [profileOpen, setProfileOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
   const notificationRef = useRef(null);
@@ -81,8 +80,7 @@ export const Layout = ({ PageName }) => {
         setIsSidebarOpen={setIsSidebarOpen}
         isMobileMenuOpen={isMobileMenuOpen}
         setIsMobileMenuOpen={setIsMobileMenuOpen}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        onLogout={handleLogout}
       />
 
       {/* Main Content Area */}

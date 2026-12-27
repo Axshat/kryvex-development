@@ -82,7 +82,7 @@ function Booster({ directs, activationDate }) {
 }
 
 export default function UserLayout() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const dispatch = useDispatch();
   const { pathname } = useLocation();
@@ -119,7 +119,7 @@ export default function UserLayout() {
       <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen}
         isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-black/40 md:hidden" onClick={() => setIsMobileMenuOpen(false)} />
+        <button type="button" aria-label="Close navigation overlay" className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setIsMobileMenuOpen(false)} />
       )}
 
       <div className={`relative z-10 min-w-0 px-3 sm:px-5 py-3 transition-all duration-300 ${isSidebarOpen ? "md:ml-[17.5rem]" : "md:ml-24"}`}>

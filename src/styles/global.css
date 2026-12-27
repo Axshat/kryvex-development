@@ -311,6 +311,31 @@ h6 {
   display: none;
 }
 
+/* Keep the sidebar navigation scrollbars visible when their menus overflow. */
+.sidebar-menu-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #285477 #09132a;
+  scrollbar-gutter: stable;
+}
+
+.sidebar-menu-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-menu-scrollbar::-webkit-scrollbar-track {
+  background: #09132a;
+  border-radius: 999px;
+}
+
+.sidebar-menu-scrollbar::-webkit-scrollbar-thumb {
+  background: #285477;
+  border-radius: 999px;
+}
+
+.sidebar-menu-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #4fd8ff;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 5px;
 }
