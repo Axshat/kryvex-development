@@ -122,12 +122,194 @@ const CountUp = ({ value, formatter = formatCurrency, duration = 1.5, delay = 0 
   return <>{display}</>;
 };
 
+// ── Illustrative SVG Decorations ──
+const HeroEngineIllustration = () => (
+  <svg
+    viewBox="0 0 320 220"
+    fill="none"
+    aria-hidden="true"
+    className="pointer-events-none absolute right-0 top-0 h-full w-auto opacity-25 select-none"
+  >
+    <defs>
+      <linearGradient id="heroOrbGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.6" />
+        <stop offset="100%" stopColor="#818cf8" stopOpacity="0.1" />
+      </linearGradient>
+    </defs>
+    {/* Concentric orbital rings */}
+    <circle cx="230" cy="110" r="88" stroke="url(#heroOrbGrad)" strokeWidth="1" strokeDasharray="4 6" />
+    <circle cx="230" cy="110" r="62" stroke="#22d3ee" strokeOpacity="0.28" strokeWidth="1" />
+    <circle cx="230" cy="110" r="36" stroke="#818cf8" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="2 4" />
+    {/* Rising signal bars */}
+    <rect x="130" y="148" width="8" height="28" rx="4" fill="#22d3ee" fillOpacity="0.25" />
+    <rect x="146" y="132" width="8" height="44" rx="4" fill="#22d3ee" fillOpacity="0.35" />
+    <rect x="162" y="114" width="8" height="62" rx="4" fill="#818cf8" fillOpacity="0.35" />
+    <rect x="178" y="96" width="8" height="80" rx="4" fill="#22d3ee" fillOpacity="0.45" />
+    {/* Nodes */}
+    <circle cx="230" cy="22" r="3.5" fill="#22d3ee" fillOpacity="0.8" />
+    <circle cx="292" cy="110" r="3" fill="#f59e0b" fillOpacity="0.8" />
+    <circle cx="176" cy="142" r="2.5" fill="#818cf8" fillOpacity="0.8" />
+  </svg>
+);
+
+const TeamConstellationIllustration = () => (
+  <svg
+    viewBox="0 0 180 70"
+    fill="none"
+    aria-hidden="true"
+    className="pointer-events-none absolute right-3 top-3 w-36 h-14 opacity-30 select-none"
+  >
+    <path
+      d="M20 48 L62 22 L108 38 L156 14"
+      stroke="#22d3ee"
+      strokeWidth="1.2"
+      strokeDasharray="3 3"
+    />
+    <path d="M62 22 L88 56 L132 48" stroke="#818cf8" strokeWidth="1" strokeOpacity="0.7" />
+    <circle cx="20" cy="48" r="4" fill="#22d3ee" />
+    <circle cx="62" cy="22" r="5" fill="#818cf8" />
+    <circle cx="108" cy="38" r="4" fill="#22d3ee" />
+    <circle cx="156" cy="14" r="4.5" fill="#f59e0b" />
+    <circle cx="88" cy="56" r="3.5" fill="#818cf8" />
+    <circle cx="132" cy="48" r="3" fill="#22d3ee" />
+  </svg>
+);
+
+const CardWaveIllustration = ({ hex }) => (
+  <svg
+    viewBox="0 0 160 50"
+    fill="none"
+    aria-hidden="true"
+    className="pointer-events-none absolute bottom-0 right-0 w-36 h-12 opacity-15 group-hover:opacity-30 transition-opacity duration-500 select-none"
+  >
+    <path
+      d="M0 42 Q 35 16, 70 30 T 160 12 L 160 50 L 0 50 Z"
+      fill={hex}
+      fillOpacity="0.35"
+    />
+    <path
+      d="M0 42 Q 35 16, 70 30 T 160 12"
+      stroke={hex}
+      strokeWidth="1.5"
+      fill="none"
+    />
+  </svg>
+);
+
+// ── Animated SVG Donut Chart for Income Share ──
+const IncomeDonutChart = ({ cards, total, shareOf }) => {
+  const radius = 50;
+  const circumference = 2 * Math.PI * radius;
+  let cumulativePercent = 0;
+
+  const activeSegments = cards
+    .map((c) => ({ ...c, share: shareOf(c.value) }))
+    .filter((c) => c.share > 0);
+
+  return (
+    <div className="relative flex items-center justify-center py-2 shrink-0">
+      <div className="relative w-36 h-36 flex items-center justify-center">
+        <svg viewBox="0 0 130 130" className="w-full h-full -rotate-90">
+          {/* Background track */}
+          <circle
+            cx="65"
+            cy="65"
+            r={radius}
+            fill="none"
+            stroke="rgba(255,255,255,0.08)"
+            strokeWidth="12"
+          />
+          {activeSegments.map((seg, idx) => {
+            const dashLength = (seg.share / 100) * circumference;
+            const dashOffset = -(cumulativePercent / 100) * circumference;
+            cumulativePercent += seg.share;
+
+            return (
+              <motion.circle
+                key={seg.name}
+                cx="65"
+                cy="65"
+                r={radius}
+                fill="none"
+                stroke={seg.hex}
+                strokeWidth="12"
+                strokeLinecap="butt"
+                strokeDasharray={`${dashLength} ${circumference}`}
+                strokeDashoffset={dashOffset}
+                initial={{ opacity: 0, pathLength: 0 }}
+                animate={{ opacity: 0.95, pathLength: 1 }}
+                transition={{ duration: 0.9, delay: 0.4 + idx * 0.1, ease: "easeOut" }}
+              />
+            );
+          })}
+        </svg>
+
+        {/* Center Label */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+          <span className="text-[9px] font-mono uppercase tracking-widest text-slate-400 font-bold">
+            Total
+          </span>
+          <span className="text-xs font-black font-mono text-slate-100 mt-0.5 truncate max-w-[90px]">
+            <CountUp value={total} formatter={formatCurrency2} duration={1.4} />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── Circular Radial Ring for LimitGauge ──
+const RadialProgressRing = ({ percent, delay = 0 }) => {
+  const radius = 26;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (percent / 100) * circumference;
+
+  return (
+    <div className="relative w-16 h-16 flex items-center justify-center shrink-0">
+      <svg viewBox="0 0 64 64" className="w-full h-full -rotate-90">
+        <circle
+          cx="32"
+          cy="32"
+          r={radius}
+          fill="none"
+          stroke="rgba(255,255,255,0.08)"
+          strokeWidth="5"
+        />
+        <motion.circle
+          cx="32"
+          cy="32"
+          r={radius}
+          fill="none"
+          stroke="url(#limitRingGrad)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          initial={{ strokeDashoffset: circumference }}
+          whileInView={{ strokeDashoffset }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, ease: "easeOut", delay: delay + 0.2 }}
+        />
+        <defs>
+          <linearGradient id="limitRingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#22d3ee" />
+            <stop offset="50%" stopColor="#818cf8" />
+            <stop offset="100%" stopColor="#f59e0b" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span className="absolute text-[11px] font-black font-mono text-slate-100">
+        {Math.round(percent)}%
+      </span>
+    </div>
+  );
+};
+
 // ── Reusable pieces ──
 const GradientIcon = ({ children, className = "w-10 h-10" }) => (
   <motion.div
     whileHover={{ rotate: [0, -8, 8, 0], scale: 1.08 }}
     transition={{ duration: 0.5 }}
-    className={`${className} rounded-2xl flex items-center justify-center shrink-0`}
+    className={`${className} rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-cyan-500/10`}
     style={{
       background:
         "linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
@@ -142,7 +324,7 @@ const StatBox = ({ label, value, formatter, accent, delay = 0 }) => (
   <motion.div
     whileHover={{ y: -3, scale: 1.03 }}
     transition={{ type: "spring", stiffness: 300, damping: 18 }}
-    className="border border-white/10 hover:border-cyan-400/40 rounded-xl px-3 py-3 text-center min-w-0 transition-colors"
+    className="bg-white/[0.02] border border-white/10 hover:border-cyan-400/40 rounded-xl px-3 py-3 text-center min-w-0 transition-colors"
   >
     <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-bold mb-1.5">
       {label}
@@ -157,32 +339,35 @@ const StatBox = ({ label, value, formatter, accent, delay = 0 }) => (
   </motion.div>
 );
 
-// Horizontal limit strip: [title] [progress] [earned | limit | left]
+// Horizontal limit strip: [ring + title] [progress] [earned | limit | left]
 const LimitGauge = ({ title, caption, percent, earned, limit, left, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, x: -40 }}
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true, amount: 0.3 }}
     transition={{ type: "spring", stiffness: 90, damping: 16, delay }}
-    className="border border-white/10 rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
+    className="bg-white/[0.02] border border-white/10 hover:border-white/20 transition-colors rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
   >
-    {/* Title */}
-    <div className="lg:col-span-3 min-w-0">
-      <h4 className="text-sm font-black text-slate-100 uppercase tracking-wide">
-        {title}
-      </h4>
-      <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mt-1 leading-relaxed">
-        {caption}
-      </p>
+    {/* Ring + Title */}
+    <div className="lg:col-span-4 min-w-0 flex items-center gap-4">
+      <RadialProgressRing percent={percent} delay={delay} />
+      <div className="min-w-0">
+        <h4 className="text-sm font-black text-slate-100 uppercase tracking-wide">
+          {title}
+        </h4>
+        <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mt-1 leading-relaxed">
+          {caption}
+        </p>
+      </div>
     </div>
 
     {/* Progress */}
     <div className="lg:col-span-3 min-w-0">
       <div className="flex items-end justify-between mb-2">
         <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider font-bold">
-          Used
+          Capacity Used
         </span>
-        <span className="text-2xl font-black font-mono nw-text-gradient leading-none">
+        <span className="text-xl font-black font-mono nw-text-gradient leading-none">
           <CountUp value={percent} formatter={formatPercent} delay={delay + 0.2} />
         </span>
       </div>
@@ -208,7 +393,7 @@ const LimitGauge = ({ title, caption, percent, earned, limit, left, delay = 0 })
     </div>
 
     {/* Stats */}
-    <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+    <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
       <StatBox label="Earned" value={earned} delay={delay + 0.3} />
       <StatBox label="Limit" value={limit} formatter={formatCurrency2} delay={delay + 0.4} />
       <StatBox label="Left" value={left} accent delay={delay + 0.5} />
@@ -311,85 +496,69 @@ export default function UserIncome() {
     },
   ];
 
+  const activeMemberRatio =
+    totalMembers > 0 ? Math.min(Math.round((activeMembers / totalMembers) * 100), 100) : 0;
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-transparent p-4 md:p-6 font-sans relative overflow-x-hidden pb-16">
         <div className="max-w-[1600px] mx-auto relative z-10 space-y-6">
           {/* ── HEADER ── */}
           <motion.div
-            initial={{ opacity: 0, y: -24 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 100, damping: 16 }}
-            className="nw-glow-border rounded-3xl p-5 sm:p-6 nw-glass flex flex-col md:flex-row md:items-center justify-between gap-5 relative overflow-hidden"
+            transition={{ duration: 0.4 }}
+            className="nw-glow-border rounded-3xl p-5 sm:p-6 nw-glass flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden"
           >
-            {/* drifting light behind header */}
-            <motion.div
-              animate={{ x: ["-10%", "10%", "-10%"] }}
-              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-              className="pointer-events-none absolute -top-16 left-1/3 w-72 h-40 rounded-full blur-3xl opacity-20"
-              style={{ background: "var(--nw-accent-secondary)" }}
+            {/* subtle decorative grid pattern */}
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.04]"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)",
+                backgroundSize: "20px 20px",
+              }}
             />
 
             <div className="flex items-center gap-4 relative z-10">
-              <div className="relative shrink-0">
-                {/* pulsing ring */}
-                <motion.span
-                  animate={{ scale: [1, 1.5], opacity: [0.55, 0] }}
-                  transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
-                  className="absolute inset-0 rounded-2xl border-2 border-cyan-400/60"
-                />
-                <motion.div
-                  animate={{ y: [0, -3, 0] }}
-                  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center"
-                  style={{
-                    background:
-                      "linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
-                    color: "var(--nw-bg-primary)",
-                    boxShadow: "0 0 24px rgba(34,211,238,0.28)",
-                  }}
-                >
-                  <Activity size={26} />
-                </motion.div>
+              <div
+                className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+                style={{
+                  background:
+                    "linear-gradient(135deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
+                  color: "var(--nw-bg-primary)",
+                  boxShadow: "0 0 24px rgba(34,211,238,0.25)",
+                }}
+              >
+                <Activity size={24} />
               </div>
 
               <div className="min-w-0">
-                <motion.p
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.2, duration: 0.5 }}
-                  className="text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[2px] sm:tracking-[3px]"
+                <p
+                  className="text-[10px] font-mono font-bold uppercase tracking-widest"
                   style={{ color: "var(--nw-accent-tertiary)" }}
                 >
                   Real-Time Revenue Engine Overview
-                </motion.p>
-                <motion.h1
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
-                  className="text-2xl sm:text-3xl font-extrabold tracking-tight uppercase"
+                </p>
+                <h1
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight uppercase mt-0.5"
                   style={{
                     fontFamily: "var(--font-display)",
                     color: "var(--nw-text-primary)",
                   }}
                 >
                   Income <span className="nw-text-gradient">Analytics</span>
-                </motion.h1>
+                </h1>
               </div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5, type: "spring", stiffness: 200, damping: 14 }}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-cyan-300 text-xs font-mono font-bold uppercase tracking-wider self-start md:self-auto relative z-10"
-            >
-              <span className="relative flex w-2 h-2">
-                <span className="absolute inline-flex w-full h-full rounded-full bg-cyan-400 opacity-75 animate-ping" />
-                <span className="relative inline-flex w-2 h-2 rounded-full bg-cyan-400" />
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-[11px] font-mono font-bold uppercase tracking-wider self-start md:self-auto relative z-10 shadow-inner shadow-cyan-500/10">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
               </span>
               Live Sync Operational
-            </motion.div>
+            </div>
           </motion.div>
 
           {loading ? (
@@ -416,6 +585,9 @@ export default function UserIncome() {
                     transition={{ type: "spring", stiffness: 90, damping: 15, delay: 0.1 }}
                     className="nw-glow-border rounded-3xl p-6 sm:p-8 nw-glass relative overflow-hidden"
                   >
+                    {/* Illustrative orbital/bar-graph vector */}
+                    <HeroEngineIllustration />
+
                     {/* breathing orb (top right) */}
                     <motion.div
                       animate={{ scale: [1, 1.2, 1], opacity: [0.14, 0.28, 0.14] }}
@@ -462,11 +634,20 @@ export default function UserIncome() {
                           <CountUp value={mainCard.value} duration={2} delay={0.3} />
                         </p>
 
-                        <div className="mt-5 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-[2px] text-slate-400">
-                            {activeStreams > 0 ? "Streams generating income" : "No income yet"}
-                          </span>
+                        <div className="mt-5 flex flex-wrap items-center gap-3">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">
+                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300">
+                              {activeStreams > 0 ? "Streams generating income" : "No income yet"}
+                            </span>
+                          </div>
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-[11px] font-mono text-slate-400">
+                            <span>ROI:</span>
+                            <span className="text-cyan-300 font-bold">{formatCurrency2(roiEarned)}</span>
+                            <span className="text-white/20">|</span>
+                            <span>Working:</span>
+                            <span className="text-indigo-300 font-bold">{formatCurrency2(workingEarned)}</span>
+                          </div>
                         </div>
                       </div>
 
@@ -475,7 +656,7 @@ export default function UserIncome() {
                         animate={{ opacity: 1, scale: 1, rotate: 0 }}
                         transition={{ type: "spring", stiffness: 150, damping: 12, delay: 0.5 }}
                         whileHover={{ scale: 1.06, y: -4 }}
-                        className="rounded-2xl border border-white/10 p-5 text-center w-full sm:w-auto sm:min-w-[150px]"
+                        className="rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 p-5 text-center w-full sm:w-auto sm:min-w-[155px] shadow-xl"
                       >
                         <motion.div
                           animate={{ scale: [1, 1.25, 1], rotate: [0, -10, 10, 0] }}
@@ -507,14 +688,18 @@ export default function UserIncome() {
                     {incomeCards.map((card, i) => {
                       const Icon = card.icon;
                       const share = shareOf(card.value);
+                      const isActive = card.value > 0;
                       return (
                         <motion.div
                           key={card.name}
                           variants={gridItem}
                           whileHover={{ y: -6, scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
-                          className="nw-glass-card rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden group border border-transparent hover:border-white/20 transition-colors sm:[&:last-child:nth-child(odd)]:col-span-2"
+                          className="nw-glass-card rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden group border border-white/10 hover:border-white/25 transition-colors sm:[&:last-child:nth-child(odd)]:col-span-2"
                         >
+                          {/* Illustrative wave */}
+                          <CardWaveIllustration hex={card.hex} />
+
                           {/* soft glow */}
                           <div
                             className="pointer-events-none absolute -bottom-8 -right-8 w-24 h-24 rounded-full blur-2xl opacity-15 group-hover:opacity-50 group-hover:scale-150 transition-all duration-500"
@@ -523,15 +708,27 @@ export default function UserIncome() {
                           {/* shine sweep on hover */}
                           <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12" />
 
-                          <div className="flex items-center gap-3 relative z-10">
-                            <div
-                              className="w-10 h-10 rounded-xl flex items-center justify-center border border-white/10 bg-white/[0.04] shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
-                              style={{ color: card.hex }}
-                            >
-                              <Icon size={17} />
+                          <div className="flex items-center justify-between gap-3 relative z-10">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div
+                                className="w-10 h-10 rounded-xl flex items-center justify-center border border-white/10 bg-white/[0.04] shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+                                style={{ color: card.hex }}
+                              >
+                                <Icon size={17} />
+                              </div>
+                              <span className="text-xs font-mono font-extrabold uppercase tracking-wider text-slate-300 leading-snug truncate">
+                                {card.name}
+                              </span>
                             </div>
-                            <span className="text-xs font-mono font-extrabold uppercase tracking-wider text-slate-300 leading-snug">
-                              {card.name}
+
+                            <span
+                              className={`text-[9px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border shrink-0 ${
+                                isActive
+                                  ? "bg-white/[0.05] border-white/15 text-slate-200"
+                                  : "bg-white/[0.02] border-white/5 text-slate-500"
+                              }`}
+                            >
+                              {isActive ? "Active" : "Standby"}
                             </span>
                           </div>
 
@@ -582,9 +779,11 @@ export default function UserIncome() {
                     initial={{ opacity: 0, x: 50 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ type: "spring", stiffness: 90, damping: 16, delay: 0.2 }}
-                    className="nw-glass-card rounded-3xl p-6 border border-white/10 shrink-0"
+                    className="nw-glass-card rounded-3xl p-6 border border-white/10 shrink-0 relative overflow-hidden"
                   >
-                    <div className="flex items-center gap-3 mb-5">
+                    <TeamConstellationIllustration />
+
+                    <div className="flex items-center gap-3 mb-5 relative z-10">
                       <GradientIcon>
                         <Activity size={18} />
                       </GradientIcon>
@@ -598,7 +797,7 @@ export default function UserIncome() {
                       </div>
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-3 relative z-10">
                       {teamStats.map((item, idx) => (
                         <motion.div
                           key={item.name}
@@ -606,7 +805,7 @@ export default function UserIncome() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.4 + idx * 0.1, type: "spring", stiffness: 120, damping: 16 }}
                           whileHover={{ x: -5, scale: 1.02 }}
-                          className="flex items-center justify-between gap-3 p-4 rounded-2xl border border-white/10 hover:border-cyan-400/40 transition-colors"
+                          className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-cyan-400/40 transition-colors"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="w-8 h-8 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-cyan-400 shrink-0">
@@ -627,13 +826,29 @@ export default function UserIncome() {
                         </motion.div>
                       ))}
                     </div>
+
+                    {/* Visual Active Member Ratio Bar */}
+                    <div className="mt-4 pt-4 border-t border-white/10 relative z-10">
+                      <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider mb-1.5">
+                        <span className="text-slate-400 font-bold">Active Network Ratio</span>
+                        <span className="text-cyan-300 font-black">{activeMemberRatio}%</span>
+                      </div>
+                      <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${activeMemberRatio}%` }}
+                          transition={{ duration: 1.1, ease: "easeOut", delay: 0.6 }}
+                          className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400"
+                        />
+                      </div>
+                    </div>
                   </motion.div>
 
                   {/* Income Share wrapper:
                       - mobile/tablet: normal card with a min height
                       - xl: wrapper takes the leftover height, card is absolutely
                         filled inside it, so the LEFT column decides the height */}
-                  <div className="relative flex-1 min-h-[480px] xl:min-h-0">
+                  <div className="relative flex-1 min-h-[540px] xl:min-h-0">
                     <motion.div
                       initial={{ opacity: 0, x: 50 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -641,7 +856,7 @@ export default function UserIncome() {
                       className="nw-glass-card rounded-3xl p-5 border border-white/10 flex flex-col overflow-hidden h-full xl:absolute xl:inset-0"
                     >
                       {/* header */}
-                      <div className="flex items-center gap-3 mb-4 shrink-0">
+                      <div className="flex items-center gap-3 mb-2 shrink-0">
                         <GradientIcon>
                           <PieChart size={18} />
                         </GradientIcon>
@@ -655,8 +870,15 @@ export default function UserIncome() {
                         </div>
                       </div>
 
+                      {/* Illustrative Donut Chart */}
+                      <IncomeDonutChart
+                        cards={incomeCards}
+                        total={streamsTotal}
+                        shareOf={shareOf}
+                      />
+
                       {/* stacked bar: segments grow one after another */}
-                      <div className="flex w-full h-3 rounded-full overflow-hidden bg-white/10 mb-4 shrink-0">
+                      <div className="flex w-full h-2.5 rounded-full overflow-hidden bg-white/10 mb-3 shrink-0">
                         {incomeCards.map((c, i) => {
                           const s = shareOf(c.value);
                           return s > 0 ? (
@@ -674,7 +896,7 @@ export default function UserIncome() {
                       </div>
 
                       {/* rows: share the available height equally, never overflow */}
-                      <div className="flex-1 min-h-0 flex flex-col gap-2">
+                      <div className="flex-1 min-h-0 flex flex-col gap-1.5">
                         {incomeCards.map((c, i) => {
                           const s = shareOf(c.value);
                           return (
@@ -689,7 +911,7 @@ export default function UserIncome() {
                                 damping: 16,
                               }}
                               whileHover={{ x: -4 }}
-                              className="flex-1 min-h-0 flex flex-col justify-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-white/[0.06] border border-white/10 transition-colors"
+                              className="flex-1 min-h-0 flex flex-col justify-center gap-1 px-3 py-1.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/10 transition-colors"
                             >
                               <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-2 min-w-0">

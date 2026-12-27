@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import {
   Menu,
@@ -14,6 +14,21 @@ import { signoutadmin } from "../../../redux/authSlice";
 
 export const Layout = ({ PageName }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const getPageNameFromPath = (pathname) => {
+    const cleanPath = pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "");
+    if (!cleanPath) return "Dashboard";
+    if (cleanPath.startsWith("check/profile")) return "User Details";
+    if (cleanPath.startsWith("user")) return "Users";
+    const segments = cleanPath.split("/").filter(Boolean);
+    const lastSegment = [...segments].reverse().find((seg) => !/^\d+$/.test(seg)) || segments[0];
+    return lastSegment
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+  };
+
+  const resolvedPageName = PageName || getPageNameFromPath(location.pathname);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -105,10 +120,12 @@ export const Layout = ({ PageName }) => {
             {/* Title / Breadcrumb */}
             <div className="mr-auto min-w-0 flex-1 lg:flex-none">
               <h1 className="text-xl sm:text-2xl font-semibold text-[#eaf6ff] truncate">
-                {PageName || "Dashboard"}
+                {resolvedPageName}
               </h1>
-              <p className="text-xs text-[#9db4d0]">
-                Admin / {PageName || "Dashboard"}
+              <p className="text-xs font-mono text-[#9db4d0] flex items-center gap-1.5 mt-0.5">
+                <span className="text-slate-400">Admin</span>
+                <span className="text-slate-600">/</span>
+                <span className="text-cyan-300 font-semibold">{resolvedPageName}</span>
               </p>
             </div>
 

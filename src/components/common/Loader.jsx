@@ -1,79 +1,81 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useId } from "react";
+import { createPortal } from "react-dom";
+import FogCloudBackdrop from "./FogCloudBackdrop";
 
 export default function Loader({
   isLoading = true,
-  logoSrc = "/logo.jpg", // Point to your transparent logo or logo.jpg
+  logoSrc = "/logo.png",
   statusText = "INITIALIZING",
 }) {
-  return (
-    <AnimatePresence>
+  const instanceId = useId().replaceAll(":", "");
+
+  return createPortal(
+    <AnimatePresence initial={false}>
       {isLoading && (
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#02050c]/95 backdrop-blur-xl"
+          transition={{ duration: 0.15 }}
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#02050c]/95 backdrop-blur-xl"
         >
-          {/* Ambient Electric-Blue Cosmic Nebula Glow */}
-          <div className="pointer-events-none absolute inset-0">
-            <motion.div
-              animate={{ opacity: [0.35, 0.6, 0.35], scale: [1, 1.08, 1] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/15 blur-[100px]"
-            />
-            <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sky-600/20 blur-[120px]" />
-            <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-blue-600/20 blur-[120px]" />
-          </div>
+          {/* 3D Volumetric Fog & Cloud Illustration Backdrop */}
+          <FogCloudBackdrop />
 
           {/* Main Emblem & Orbital Ring Assembly */}
           <div className="relative flex flex-col items-center">
-            <div className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52">
-              {/* Outer Segmented Neon Cyan Arc */}
+            <div
+              className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52"
+              style={{ perspective: "700px" }}
+            >
+              {/* Outer Segmented Telemetry Ring */}
               <motion.svg
                 viewBox="0 0 200 200"
                 animate={{ rotate: 360 }}
-                transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-0 h-full w-full drop-shadow-[0_0_14px_rgba(34,211,238,0.85)]"
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-0 h-full w-full drop-shadow-[0_0_12px_rgba(34,211,238,0.65)]"
               >
                 <defs>
-                  <linearGradient id="kryvexArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <linearGradient id={`kryvexRingOuter-${instanceId}`} x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#00e5ff" />
-                    <stop offset="50%" stopColor="#e2e8f0" />
-                    <stop offset="100%" stopColor="#0284c7" stopOpacity="0.1" />
+                    <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#e2e8f0" />
                   </linearGradient>
                 </defs>
-                {/* Upper Main Arc */}
-                <path
-                  d="M 28 70 A 78 78 0 0 1 174 78"
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="90"
                   fill="none"
-                  stroke="url(#kryvexArcGrad)"
-                  strokeWidth="3.5"
+                  stroke={`url(#kryvexRingOuter-${instanceId})`}
+                  strokeWidth="2"
+                  strokeDasharray="16 10 4 10"
                   strokeLinecap="round"
-                />
-                {/* Lower Counter Arc */}
-                <path
-                  d="M 168 135 A 78 78 0 0 1 32 132"
-                  fill="none"
-                  stroke="#38bdf8"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeDasharray="110 300"
                 />
               </motion.svg>
 
-              {/* Inner Counter-Rotating Electron Orbit */}
+              {/* 3D Tilted Gyroscope Orbit */}
               <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-3.5 rounded-full border border-cyan-400/35"
+                animate={{ rotateZ: 360 }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+                style={{ transform: "rotateX(64deg) rotateY(-18deg)" }}
+                className="absolute inset-2 rounded-full border-2 border-cyan-300/60 shadow-[0_0_18px_rgba(34,211,238,0.45)]"
               >
-                {/* Glowing Orbiting Node (matching the sphere in your logo) */}
-                <span className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-cyan-300 shadow-[0_0_14px_4px_rgba(34,211,238,0.9)]" />
+                <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-white shadow-[0_0_14px_4px_rgba(0,229,255,0.95)]" />
               </motion.div>
 
-              {/* Subtle Inner Brushed Ring */}
-              <div className="absolute inset-6 rounded-full border border-slate-400/20 bg-gradient-to-b from-cyan-500/5 to-transparent shadow-[inset_0_0_24px_rgba(14,165,233,0.18)]" />
+              {/* Counter-Rotating Inner Precision Ring */}
+              <motion.div
+                animate={{ rotate: -360 }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-5 rounded-full border border-dashed border-sky-400/50"
+              >
+                <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-cyan-300 shadow-[0_0_10px_3px_rgba(34,211,238,0.9)]" />
+              </motion.div>
+
+              {/* Subtle Inner Brushed Halo */}
+              <div className="absolute inset-7 rounded-full border border-slate-300/20 bg-gradient-to-b from-cyan-500/10 to-transparent shadow-[inset_0_0_24px_rgba(14,165,233,0.22)]" />
 
               {/* Center Logo Image */}
               <motion.img
@@ -82,7 +84,7 @@ export default function Loader({
                 initial={{ scale: 0.92, opacity: 0.85 }}
                 animate={{ scale: [0.96, 1.03, 0.96], opacity: [0.9, 1, 0.9] }}
                 transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="relative z-10 h-28 w-28 rounded-full object-contain drop-shadow-[0_0_22px_rgba(0,229,255,0.45)] sm:h-32 sm:w-32"
+                className="relative z-10 h-24 w-24 rounded-full object-contain drop-shadow-[0_0_22px_rgba(0,229,255,0.5)] sm:h-28 sm:w-28"
               />
             </div>
 
@@ -118,7 +120,8 @@ export default function Loader({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 

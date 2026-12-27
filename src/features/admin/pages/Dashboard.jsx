@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import api from "../../../services/api/axiosInstance";
 import Loader from "../../../components/common/Loader";
+import DashboardAnalytics from "../components/DashboardAnalytics";
 
 const Dashboard = () => {
   const [data, setData] = useState(null);
@@ -274,47 +275,63 @@ const Dashboard = () => {
 
         {/* ── 2. ASYMMETRIC HERO BENTO: 2x2 TELEMETRY VAULT (7) + QUICK INSIGHTS & PLANS (5) ── */}
         <div className="grid grid-cols-12 gap-5 items-stretch">
-          {/* Left 7: Unified 2x2 Telemetry Vault */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.05 }}
-            className="col-span-12 xl:col-span-7 nw-glow-border rounded-3xl nw-glass p-1 overflow-hidden flex"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 w-full divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06] bg-[#070b16]/80 rounded-[22px]">
-              {mainStats.map((stat, i) => {
-                const Icon = stat.icon;
-                return (
+          {/* Left 7: 4 Individual Telemetry Cards */}
+          <div className="col-span-12 xl:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {mainStats.map((stat, i) => {
+              const Icon = stat.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.05 * (i + 1) }}
+                  className="group relative rounded-3xl p-5 sm:p-6 bg-[#070b16]/85 border border-white/[0.08] hover:border-white/20 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden flex flex-col justify-between gap-5 nw-glass-card"
+                >
+                  {/* Top Accent Line */}
                   <div
-                    key={i}
-                    className={`p-6 flex flex-col justify-between gap-5 relative overflow-hidden hover:bg-white/[0.02] transition-colors ${i >= 2 ? "sm:border-t sm:border-white/[0.06]" : ""
-                      }`}
-                  >
-                    <div
-                      className="pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full blur-2xl opacity-15"
-                      style={{ background: stat.accent }}
-                    />
-                    <div className="flex items-center justify-between gap-3 relative z-10">
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                    className="absolute top-0 left-6 right-6 h-[2px] rounded-full opacity-70 group-hover:opacity-100 transition-opacity"
+                    style={{
+                      background: `linear-gradient(90deg, transparent, ${stat.accent}, transparent)`,
+                    }}
+                  />
+                  {/* Ambient Corner Glow */}
+                  <div
+                    className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full blur-3xl opacity-15 group-hover:opacity-25 transition-opacity"
+                    style={{ background: stat.accent }}
+                  />
+
+                  <div className="flex items-center justify-between gap-3 relative z-10">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="w-2 h-2 rounded-full"
+                        style={{
+                          backgroundColor: stat.accent,
+                          boxShadow: `0 0 8px ${stat.accent}`,
+                        }}
+                      />
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-300">
                         {stat.title}
                       </span>
-                      <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center border shrink-0"
-                        style={{
-                          backgroundColor: `${stat.accent}15`,
-                          borderColor: `${stat.accent}40`,
-                          color: stat.accent,
-                        }}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </div>
                     </div>
-                    <div className="relative z-10 flex flex-wrap items-baseline justify-between gap-2">
+                    <div
+                      className="w-10 h-10 rounded-2xl flex items-center justify-center border shrink-0 transition-transform duration-300 group-hover:scale-105"
+                      style={{
+                        backgroundColor: `${stat.accent}15`,
+                        borderColor: `${stat.accent}35`,
+                        color: stat.accent,
+                      }}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 flex items-end justify-between gap-3">
+                    <div>
                       <p className="text-2xl sm:text-3xl font-black font-mono tracking-tight text-slate-100 break-words">
                         {stat.value}
                       </p>
                       <span
-                        className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold shrink-0 border"
+                        className="inline-flex items-center mt-2 px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-bold border"
                         style={{
                           color: stat.accent,
                           backgroundColor: `${stat.accent}12`,
@@ -324,11 +341,27 @@ const Dashboard = () => {
                         {stat.subtitle}
                       </span>
                     </div>
+
+                    {/* Decorative Mini Sparkline */}
+                    <svg
+                      width="64"
+                      height="28"
+                      viewBox="0 0 64 28"
+                      fill="none"
+                      className="opacity-40 group-hover:opacity-75 transition-opacity shrink-0"
+                    >
+                      <path
+                        d="M2 22 C 12 20, 16 10, 26 14 C 36 18, 42 6, 52 9 C 57 10, 60 4, 62 3"
+                        stroke={stat.accent}
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
                   </div>
-                );
-              })}
-            </div>
-          </motion.div>
+                </motion.div>
+              );
+            })}
+          </div>
 
           {/* Right 5: Quick Insights (2x2) + Plan Distribution */}
           <div className="col-span-12 xl:col-span-5 flex flex-col gap-5">
@@ -430,6 +463,9 @@ const Dashboard = () => {
             </motion.div>
           </div>
         </div>
+
+        {/* ── 2.5. ILLUSTRATIVE FLOW & ANALYTICS CHARTS ── */}
+        <DashboardAnalytics data={data} />
 
         {/* ── 3. MIDDLE ROW: FINANCIAL OVERVIEW STRIP (8) + TODAY'S ACTIVITY FEED (4) ── */}
         <div className="grid grid-cols-12 gap-5 items-stretch">

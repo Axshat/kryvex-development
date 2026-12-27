@@ -1067,18 +1067,36 @@ export default function Profile() {
     <div className="min-h-screen bg-transparent p-4 md:p-6 font-sans relative overflow-x-hidden pb-16">
       <div className="mx-auto max-w-[1600px] relative z-10 space-y-6">
         {/* ── 1. TOP IDENTITY STRIP ── */}
-        <div className="nw-glow-border rounded-3xl p-6 nw-glass flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="nw-glow-border rounded-3xl p-6 nw-glass flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
+          {/* Subtle Lunar & Orbital Identity Illustration */}
+          <svg
+            viewBox="0 0 220 160"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-4 -top-4 w-48 h-36 opacity-20 select-none"
+          >
+            <circle cx="150" cy="70" r="52" stroke="#22d3ee" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="4 5" />
+            <circle cx="150" cy="70" r="32" stroke="#818cf8" strokeOpacity="0.35" strokeWidth="1" />
+            <path
+              d="M158 46C144 46 132 58 132 72C132 86 144 98 158 98C164 98 169 96 174 93C164 91 157 82 157 72C157 62 164 53 174 51C169 48 164 46 158 46Z"
+              fill="#22d3ee"
+              fillOpacity="0.55"
+            />
+            <circle cx="92" cy="40" r="1.5" fill="#22d3ee" />
+            <circle cx="195" cy="112" r="1.8" fill="#f59e0b" />
+          </svg>
           <div className="flex items-center gap-4">
             <div className="relative shrink-0">
               <div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center border"
+                className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
                 style={{
-                  backgroundColor: "rgba(var(--nw-accent-primary-rgb), 0.12)",
-                  borderColor: "rgba(var(--nw-accent-primary-rgb), 0.35)",
-                  color: "var(--nw-accent-primary)",
+                  background:
+                    "linear-gradient(135deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
+                  color: "var(--nw-bg-primary)",
+                  boxShadow: "0 0 24px rgba(34,211,238,0.25)",
                 }}
               >
-                <User className="w-8 h-8" />
+                <User className="w-7 h-7" />
               </div>
               <span
                 className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#05070e]"
@@ -1203,7 +1221,7 @@ export default function Profile() {
         </div>
 
         {/* ── 2. WALLET SUMMARY ── */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <InfoTile label="Live Wallet" value={formatMoney(singleuser?.business)} icon={Wallet} accent="#22d3ee" />
           <InfoTile label="ROI Wallet" value={formatMoney(singleuser?.non_working)} icon={TrendingUp} accent="#6366f1" />
           <InfoTile label="Income Wallet" value={formatMoney(singleuser?.working)} icon={Layers} accent="#10b981" />
@@ -1212,7 +1230,8 @@ export default function Profile() {
         {/* ── 3. TWO-COLUMN BENTO WORKSPACE ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left: Security & Account Details Form */}
-          <div className="lg:col-span-7 nw-glass-card rounded-3xl p-6 sm:p-7 space-y-6">
+          <div className="lg:col-span-7 nw-glass-card rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-2xl rounded-bl-2xl p-6 sm:p-7 space-y-6 relative overflow-hidden">
+            <div className="pointer-events-none absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-3">
                 <div
@@ -1266,74 +1285,110 @@ export default function Profile() {
             )}
 
             {/* Read-only identity fields */}
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <label
-                  className="text-[11px] font-mono uppercase tracking-wider flex items-center gap-2"
-                  style={{ color: "var(--nw-text-muted)" }}
-                >
-                  <User className="w-3.5 h-3.5 text-[#22d3ee]" /> Full Name
-                </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl bg-[#05070e]/70 border border-white/10 p-3.5 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label
+                    className="text-[10px] font-mono font-bold uppercase tracking-widest flex items-center gap-2"
+                    style={{ color: "var(--nw-text-muted)" }}
+                  >
+                    <User className="w-3.5 h-3.5 text-[#22d3ee]" /> Full Name
+                  </label>
+                  <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-400">
+                    Locked
+                  </span>
+                </div>
                 <input
                   value={singleuser?.fullname || ""}
                   readOnly
                   disabled
-                  className="h-12 w-full rounded-xl border px-4 text-sm font-medium outline-none opacity-75 cursor-not-allowed"
+                  className="w-full bg-transparent text-sm font-bold text-slate-200 outline-none cursor-not-allowed"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label
-                  className="text-[11px] font-mono uppercase tracking-wider flex items-center gap-2"
-                  style={{ color: "var(--nw-text-muted)" }}
-                >
-                  <User className="w-3.5 h-3.5 text-[#6366f1]" /> Username
-                </label>
+              <div className="rounded-2xl bg-[#05070e]/70 border border-white/10 p-3.5 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label
+                    className="text-[10px] font-mono font-bold uppercase tracking-widest flex items-center gap-2"
+                    style={{ color: "var(--nw-text-muted)" }}
+                  >
+                    <User className="w-3.5 h-3.5 text-[#6366f1]" /> Username
+                  </label>
+                  <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-400">
+                    Locked
+                  </span>
+                </div>
                 <input
                   value={singleuser?.username || ""}
                   readOnly
                   disabled
-                  className="h-12 w-full rounded-xl border px-4 text-sm font-medium outline-none opacity-75 cursor-not-allowed"
+                  className="w-full bg-transparent text-sm font-bold font-mono text-slate-200 outline-none cursor-not-allowed"
                 />
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <label
-                  className="text-[11px] font-mono uppercase tracking-wider flex items-center gap-2"
-                  style={{ color: "var(--nw-text-muted)" }}
-                >
-                  <Mail className="w-3.5 h-3.5 text-[#22d3ee]" /> Registered
-                  Email
-                </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div
+                className={`rounded-2xl bg-[#05070e]/70 border p-3.5 space-y-1.5 transition-all ${
+                  isEditing
+                    ? "border-cyan-400/40 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-400/15"
+                    : "border-white/10"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <label
+                    className="text-[10px] font-mono font-bold uppercase tracking-widest flex items-center gap-2"
+                    style={{ color: "var(--nw-text-muted)" }}
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#22d3ee]" /> Registered
+                    Email
+                  </label>
+                  {isEditing && (
+                    <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">
+                      Editable
+                    </span>
+                  )}
+                </div>
                 <input
                   name="email"
                   type="email"
                   value={editUser.email || ""}
                   onChange={handleChange}
                   disabled={!isEditing}
-                  className={`h-12 w-full rounded-xl border px-4 text-sm font-medium outline-none ${
+                  className={`w-full bg-transparent text-sm font-bold text-slate-100 outline-none ${
                     !isEditing && "opacity-75 cursor-not-allowed"
                   }`}
                 />
               </div>
 
-              <div className="space-y-2">
-                <label
-                  className="text-[11px] font-mono uppercase tracking-wider flex items-center gap-2"
-                  style={{ color: "var(--nw-text-muted)" }}
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#6366f1]" /> Phone
-                  Number
-                </label>
+              <div
+                className={`rounded-2xl bg-[#05070e]/70 border p-3.5 space-y-1.5 transition-all ${
+                  isEditing
+                    ? "border-cyan-400/40 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-400/15"
+                    : "border-white/10"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <label
+                    className="text-[10px] font-mono font-bold uppercase tracking-widest flex items-center gap-2"
+                    style={{ color: "var(--nw-text-muted)" }}
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#6366f1]" /> Phone
+                    Number
+                  </label>
+                  {isEditing && (
+                    <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">
+                      Editable
+                    </span>
+                  )}
+                </div>
                 <input
                   name="phone"
                   type="tel"
                   value={editUser.phone || ""}
                   onChange={handleChange}
                   disabled={!isEditing}
-                  className={`h-12 w-full rounded-xl border px-4 text-sm font-medium outline-none ${
+                  className={`w-full bg-transparent text-sm font-bold font-mono text-slate-100 outline-none ${
                     !isEditing && "opacity-75 cursor-not-allowed"
                   }`}
                 />

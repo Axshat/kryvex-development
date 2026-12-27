@@ -271,12 +271,11 @@ export default function ROIWithdrawalConfirmation({ openModel, modelClose }) {
                     onChange={(e) => setBep20Address(e.target.value)}
                     disabled={true}
                     placeholder="0x..."
-                    className="w-full px-4 py-3.5 text-sm font-mono font-bold text-slate-500 rounded-xl bg-slate-100/50 border border-slate-200 outline-none transition-all cursor-not-allowed opacity-80"
+                    className="w-full px-4 py-3.5 text-sm font-mono font-bold text-slate-300 rounded-xl bg-[#070b16] border border-white/10 outline-none transition-all cursor-not-allowed opacity-80"
                   />
-                  <div className="absolute top-[28px] bottom-0 left-0 w-1 bg-slate-200 rounded-l-xl transition-colors" />
                   <div className="text-[10px] text-slate-400 px-1 pt-1 space-y-0.5 flex justify-between">
-                    <span>Min: <strong className="text-slate-600">$10</strong></span>
-                    <span>Fee: <strong className="text-[#ED1C24]">10%</strong></span>
+                    <span>Min: <strong className="text-slate-200">$10</strong></span>
+                    <span>Fee: <strong className="text-rose-400">10%</strong></span>
                   </div>
                 </div>
 
@@ -294,9 +293,8 @@ export default function ROIWithdrawalConfirmation({ openModel, modelClose }) {
                     min={10}
                     max={maxAmount}
                     disabled={hasPendingWithdrawal || maxAmount <= 0 || isActivationLocked}
-                    className="w-full px-4 py-3.5 text-sm font-mono font-black text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/50 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all disabled:opacity-50"
+                    className="w-full px-4 py-3.5 text-sm font-mono font-black text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/50 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all disabled:opacity-50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
-                  <div className="absolute top-[28px] bottom-0 left-0 w-1 bg-white/10 group-focus-within:bg-cyan-400 rounded-l-xl transition-colors" />
                   <div className="text-[10px] text-slate-400 px-1 pt-1">
                     Instant email OTP verification required.
                   </div>

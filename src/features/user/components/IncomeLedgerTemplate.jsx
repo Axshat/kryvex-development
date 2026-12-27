@@ -1,4 +1,11 @@
-import { Search, Receipt, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useMemo } from "react";
+import {
+  Search,
+  Receipt,
+  ChevronLeft,
+  ChevronRight,
+  SlidersHorizontal,
+} from "lucide-react";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import Loader from "../../../components/common/Loader";
@@ -19,6 +26,17 @@ export default function IncomeLedgerTemplate({
   pagination = null,
 }) {
   const HeroIcon = hero?.icon;
+  const [sortOrder, setSortOrder] = useState("default");
+
+  const displayedRows = useMemo(() => {
+    if (sortOrder === "default" || !rows?.length) return rows;
+    const getAmount = (r) => Number(r?.amount ?? r?.paid_amount ?? 0);
+    return [...rows].sort((a, b) =>
+      sortOrder === "amount_desc"
+        ? getAmount(b) - getAmount(a)
+        : getAmount(a) - getAmount(b)
+    );
+  }, [rows, sortOrder]);
 
   const pageBtnClass =
     "w-9 h-9 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 flex items-center justify-center hover:border-cyan-400/50 hover:text-cyan-300 transition-colors disabled:opacity-40";
@@ -150,36 +168,72 @@ export default function IncomeLedgerTemplate({
           </motion.div>
         )}
 
-        {/* ── 2.5 FILTER PILLS ── */}
-        {filters && filters.options?.length > 1 && (
+        {/* ── 2.5 TABLE FILTER TOOLBAR ── */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            {filters.options.map((opt) => {
-              const active = filters.value === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => filters.onChange(opt.value)}
-                  className={`px-4 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                    active
-                      ? "text-slate-950 shadow-[0_0_18px_rgba(34,211,238,0.28)]"
-                      : "bg-white/[0.04] text-slate-300 border border-white/10 hover:border-cyan-400/40 hover:text-cyan-200"
-                  }`}
-                  style={
-                    active
-                      ? {
-                          background:
-                            "linear-gradient(135deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
-                        }
-                      : undefined
-                  }
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
+            {filters &&
+              filters.options?.length > 1 &&
+              filters.options.map((opt) => {
+                const active = filters.value === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => filters.onChange(opt.value)}
+                    className={`px-4 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                      active
+                        ? "text-slate-950 shadow-[0_0_18px_rgba(34,211,238,0.28)]"
+                        : "bg-white/[0.04] text-slate-300 border border-white/10 hover:border-cyan-400/40 hover:text-cyan-200"
+                    }`}
+                    style={
+                      active
+                        ? {
+                            background:
+                              "linear-gradient(135deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
+                          }
+                        : undefined
+                    }
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
           </div>
-        )}
+
+          <div className="flex flex-wrap items-center gap-2.5 ml-auto">
+            <span className="text-[11px] font-mono text-slate-400">
+              {displayedRows.length}{" "}
+              {displayedRows.length === 1 ? "record" : "records"}
+            </span>
+            <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
+              <SlidersHorizontal
+                size={13}
+                className="text-cyan-400 ml-2 mr-1 shrink-0"
+              />
+              {[
+                { label: "Default", value: "default" },
+                { label: "High → Low", value: "amount_desc" },
+                { label: "Low → High", value: "amount_asc" },
+              ].map((opt) => {
+                const active = sortOrder === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setSortOrder(opt.value)}
+                    className={`px-3 py-1 rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+                      active
+                        ? "bg-cyan-500/20 text-cyan-300 border border-cyan-400/30"
+                        : "text-slate-400 hover:text-slate-200 border border-transparent"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
 
         {/* ── 3. SPACED ROW-CARD TABLE (IMAGE 2 LAYOUT) ── */}
         <div>
@@ -192,8 +246,18 @@ export default function IncomeLedgerTemplate({
               {error}
             </div>
           ) : rows.length === 0 ? (
-            <div className="nw-glass-card rounded-3xl border border-white/10 py-16 text-center text-slate-400">
-              <Receipt size={28} className="mx-auto mb-3 text-cyan-400" />
+            <div className="nw-glass-card rounded-3xl border border-white/10 py-16 px-4 text-center text-slate-400 flex flex-col items-center">
+              <svg
+                aria-hidden="true"
+                className="w-20 h-20 mb-3 opacity-85"
+                viewBox="0 0 80 80"
+                fill="none"
+              >
+                <rect x="14" y="18" width="52" height="44" rx="12" stroke="#22d3ee" strokeOpacity="0.35" strokeWidth="1.5" fill="#22d3ee" fillOpacity="0.05" />
+                <path d="M26 36 H54 M26 46 H44" stroke="#818cf8" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="56" cy="52" r="10" fill="#0f172a" stroke="#22d3ee" strokeWidth="1.5" />
+                <path d="M56 48 V56 M52 52 H60" stroke="#22d3ee" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
               <p className="text-sm font-mono">{emptyMessage}</p>
             </div>
           ) : (
@@ -212,7 +276,7 @@ export default function IncomeLedgerTemplate({
                   </tr>
                 </thead>
                 <tbody className="font-mono text-xs [&>tr]:bg-white/[0.03] [&>tr]:hover:bg-white/[0.06] [&>tr]:transition-colors [&>tr>td:first-child]:rounded-l-2xl [&>tr>td:last-child]:rounded-r-2xl [&>tr>td]:border-y [&>tr>td]:border-white/[0.07] [&>tr>td:first-child]:border-l [&>tr>td:last-child]:border-r">
-                  {rows.map((row, idx) => renderRow(row, idx))}
+                  {displayedRows.map((row, idx) => renderRow(row, idx))}
                 </tbody>
               </table>
             </div>

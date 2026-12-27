@@ -185,61 +185,60 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
             <div className="px-6 sm:px-8 py-6 space-y-6 relative z-10">
               {/* Alerts */}
               {message && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-600">
+                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-sm font-bold text-emerald-300">
                   {message}
                 </div>
               )}
               {withdrawalMessage && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-600">
+                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-sm font-bold text-emerald-300">
                   {withdrawalMessage}
                 </div>
               )}
               {error && (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm font-bold text-rose-600">
+                <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/30 text-sm font-bold text-rose-300">
                   {error}
                 </div>
               )}
               {withdrawalError && (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm font-bold text-rose-600 space-y-1">
+                <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/30 text-sm font-bold text-rose-300 space-y-1">
                   <p className="font-black uppercase tracking-wider">Withdrawal Error</p>
                   <p>{withdrawalError}</p>
                 </div>
               )}
               {hasPendingWithdrawal && (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 shrink-0 text-amber-500 mt-0.5" />
+                <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 text-sm flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 shrink-0 text-amber-400 mt-0.5" />
                   <div>
-                    <p className="font-black text-amber-700 uppercase tracking-wider">Pending Withdrawal</p>
-                    <p className="text-amber-600/80 mt-0.5">Please wait for your existing request to be processed.</p>
+                    <p className="font-black text-amber-300 uppercase tracking-wider">Pending Withdrawal</p>
+                    <p className="text-amber-200/80 mt-0.5">Please wait for your existing request to be processed.</p>
                   </div>
                 </div>
               )}
 
-              {/* 2-COLUMN BOXES */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Left Box */}
-                <div className="space-y-2 relative group">
+              {/* INPUT FIELDS */}
+              <div className="space-y-5">
+                {/* BEP-20 USDT Address (full width so address isn't truncated) */}
+                <div className="space-y-2">
                   <label className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-slate-400">
-                    <Info className="w-3.5 h-3.5" /> BEP-20 USDT Address
+                    <Info className="w-3.5 h-3.5 text-cyan-400" /> BEP-20 USDT Address
                   </label>
                   <input
                     type="text"
                     value={bep20Address}
                     onChange={(e) => setBep20Address(e.target.value)}
                     placeholder="0x..."
-                    className="w-full px-4 py-3.5 text-sm font-mono font-bold text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/50 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all"
+                    className="w-full px-4 py-3.5 text-sm font-mono font-bold text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/60 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all placeholder:text-slate-600"
                   />
-                  <div className="absolute top-[28px] bottom-0 left-0 w-1 bg-white/10 group-focus-within:bg-cyan-400 rounded-l-xl transition-colors" />
-                  <div className="text-[10px] text-slate-400 px-1 pt-1 space-y-0.5 flex justify-between">
+                  <div className="text-[11px] font-mono text-slate-400 px-1 flex justify-between">
                     <span>Min: <strong className="text-slate-200">$10</strong></span>
                     <span>Fee: <strong className="text-rose-400">10%</strong></span>
                   </div>
                 </div>
 
-                {/* Right Box */}
-                <div className="space-y-2 relative group">
+                {/* Withdrawal Amount */}
+                <div className="space-y-2">
                   <label className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-slate-400">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Withdrawal Amount ($)
+                    <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Withdrawal Amount ($)
                   </label>
                   <input
                     type="number"
@@ -249,10 +248,9 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
                     placeholder="Enter amount"
                     min={10}
                     max={maxAmount}
-                    className="w-full px-4 py-3.5 text-sm font-mono font-black text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/50 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all"
+                    className="w-full px-4 py-3.5 text-sm font-mono font-black text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/60 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all placeholder:text-slate-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
-                  <div className="absolute top-[28px] bottom-0 left-0 w-1 bg-white/10 group-focus-within:bg-cyan-400 rounded-l-xl transition-colors" />
-                  <div className="text-[10px] text-slate-400 px-1 pt-1">
+                  <div className="text-[11px] font-mono text-slate-400 px-1">
                     Instant email OTP verification required.
                   </div>
                 </div>

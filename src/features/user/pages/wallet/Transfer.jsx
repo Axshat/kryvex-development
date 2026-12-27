@@ -12,6 +12,7 @@ import {
   Send,
   Sparkles,
   RefreshCw,
+  ArrowDown,
 } from "lucide-react";
 import {
   transferToBusiness,
@@ -177,6 +178,79 @@ const Transfer = () => {
           </div>
         </motion.div>
 
+        {/* ── 1.5 WALLET BALANCE OVERVIEW ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.03 }}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+        >
+          {WALLET_OPTIONS.map((w) => {
+            const Icon = w.icon;
+            const active = walletType === w.value;
+            return (
+              <button
+                type="button"
+                key={`overview-${w.value}`}
+                onClick={() => setWalletType(w.value)}
+                className="nw-glass-card rounded-2xl p-4 border text-left transition-all cursor-pointer flex items-center justify-between gap-3"
+                style={{
+                  borderColor: active
+                    ? `${w.accent}60`
+                    : "rgba(255,255,255,0.08)",
+                  backgroundColor: active ? `${w.accent}10` : undefined,
+                }}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center border shrink-0"
+                    style={{
+                      backgroundColor: `${w.accent}15`,
+                      borderColor: `${w.accent}40`,
+                      color: w.accent,
+                    }}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-mono font-bold text-slate-100 truncate">
+                      {w.label}
+                    </p>
+                    <p className="text-[10px] font-mono text-slate-400 truncate">
+                      {active ? "Selected source" : w.hint}
+                    </p>
+                  </div>
+                </div>
+                <p
+                  className="text-base font-mono font-black shrink-0"
+                  style={{ color: w.accent }}
+                >
+                  ${formatAmount(balanceOf(w.value))}
+                </p>
+              </button>
+            );
+          })}
+
+          <div className="nw-glass-card rounded-2xl p-4 border border-amber-400/25 bg-amber-500/[0.04] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center border shrink-0 bg-amber-500/15 border-amber-400/35 text-amber-400">
+                <Briefcase className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-mono font-bold text-slate-100 truncate">
+                  Business Wallet
+                </p>
+                <p className="text-[10px] font-mono text-amber-300/70 truncate">
+                  Destination wallet
+                </p>
+              </div>
+            </div>
+            <p className="text-base font-mono font-black text-amber-400 shrink-0">
+              ${formatAmount(balanceOf("business"))}
+            </p>
+          </div>
+        </motion.div>
+
         <div className="grid grid-cols-12 gap-5 items-stretch">
           {/* ── 2. TRANSFER FORM ── */}
           <motion.div
@@ -266,6 +340,14 @@ const Transfer = () => {
                 </div>
               </div>
 
+              {/* Visual route connector */}
+              <div className="relative flex items-center justify-center -my-1">
+                <div className="w-full h-px bg-white/10" />
+                <div className="absolute w-7 h-7 rounded-full bg-[#0b1120] border border-cyan-400/30 flex items-center justify-center text-cyan-300 shadow-sm">
+                  <ArrowDown className="w-3.5 h-3.5" />
+                </div>
+              </div>
+
               {/* To wallet (fixed) */}
               <div className="space-y-2.5">
                 <label className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
@@ -298,14 +380,30 @@ const Transfer = () => {
                   >
                     Amount ($)
                   </label>
-                  <button
-                    type="button"
-                    onClick={() => setAmount(String(selectedBalance))}
-                    disabled={selectedBalance <= 0}
-                    className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-extrabold uppercase tracking-wider bg-cyan-500/10 text-cyan-300 border border-cyan-400/25 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    Max
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {[
+                      { label: "25%", pct: 0.25 },
+                      { label: "50%", pct: 0.5 },
+                      { label: "75%", pct: 0.75 },
+                      { label: "Max", pct: 1 },
+                    ].map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() =>
+                          setAmount(
+                            preset.pct === 1
+                              ? String(selectedBalance)
+                              : (selectedBalance * preset.pct).toFixed(2)
+                          )
+                        }
+                        disabled={selectedBalance <= 0}
+                        className="px-2 py-1 rounded-lg text-[10px] font-mono font-extrabold uppercase tracking-wider bg-cyan-500/10 text-cyan-300 border border-cyan-400/25 hover:bg-cyan-500/20 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 <input
                   id="transfer-amount"
@@ -318,6 +416,22 @@ const Transfer = () => {
                   placeholder="0.00"
                   className="w-full px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/10 text-slate-100 font-mono font-bold text-lg outline-none focus:border-cyan-400/60 transition-colors placeholder:text-slate-600"
                 />
+                {Number(amount) > 0 && Number.isFinite(Number(amount)) && (
+                  <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-[10px] font-mono text-slate-400">
+                    <span>
+                      Remaining:{" "}
+                      <strong className="text-slate-200">
+                        ${formatAmount(Math.max(0, selectedBalance - Number(amount)))}
+                      </strong>
+                    </span>
+                    <span>
+                      New Business:{" "}
+                      <strong className="text-amber-400">
+                        ${formatAmount(balanceOf("business") + Number(amount))}
+                      </strong>
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Messages */}
@@ -369,6 +483,11 @@ const Transfer = () => {
                 <h3 className="font-extrabold text-xs uppercase tracking-widest text-slate-100">
                   Transfer History
                 </h3>
+                {transfer && (
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
+                    {transfer.length}
+                  </span>
+                )}
               </div>
               <button
                 onClick={handleRefresh}

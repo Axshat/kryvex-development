@@ -65,6 +65,7 @@ export default function Withdrawals() {
   const auth = useSelector(selectUser);
 
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedType, setSelectedType] = useState("income");
   const [bebModal, setBebModal] = useState(false);
   const [openModel, setOpenModel] = useState(false);
   const [withdrawalROIModel, setWithdrawalROIModel] = useState(false);
@@ -130,9 +131,56 @@ export default function Withdrawals() {
       <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-6 space-y-6 relative z-10">
         {/* ── TOP BENTO SPLIT: WITHDRAWAL COMMAND + SUMMARY ── */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
-          {/* Left: Command Header & Wallet Selectors */}
-          <div className="xl:col-span-7 nw-glow-border rounded-3xl p-6 sm:p-7 nw-glass flex flex-col justify-between gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          {/* Left: Command Header & Radio Wallet Selector */}
+          <div className="xl:col-span-7 nw-glow-border rounded-3xl p-6 sm:p-7 nw-glass flex flex-col justify-between gap-6 relative overflow-hidden">
+            {/* Moon & Lunar Orbit Illustration */}
+            <svg
+              viewBox="0 0 260 220"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 -top-4 w-56 h-48 opacity-30 select-none"
+            >
+              <defs>
+                <radialGradient id="lunarMoonGrad" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0.95" />
+                  <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#818cf8" stopOpacity="0.15" />
+                </radialGradient>
+              </defs>
+              {/* Orbital rings */}
+              <ellipse
+                cx="175"
+                cy="95"
+                rx="78"
+                ry="32"
+                transform="rotate(-18 175 95)"
+                stroke="#38bdf8"
+                strokeOpacity="0.35"
+                strokeWidth="1"
+                strokeDasharray="4 5"
+              />
+              <circle
+                cx="175"
+                cy="95"
+                r="58"
+                stroke="#818cf8"
+                strokeOpacity="0.2"
+                strokeWidth="1"
+              />
+              {/* Moon body */}
+              <circle cx="175" cy="95" r="40" fill="url(#lunarMoonGrad)" />
+              {/* Subtle lunar craters */}
+              <circle cx="160" cy="82" r="6" fill="#0f172a" fillOpacity="0.2" />
+              <circle cx="188" cy="108" r="8" fill="#0f172a" fillOpacity="0.16" />
+              <circle cx="184" cy="78" r="3.5" fill="#0f172a" fillOpacity="0.18" />
+              {/* Twinkling stars */}
+              <circle cx="95" cy="48" r="1.8" fill="#22d3ee" fillOpacity="0.8" />
+              <circle cx="118" cy="130" r="1.5" fill="#818cf8" fillOpacity="0.7" />
+              <circle cx="225" cy="42" r="2" fill="#f59e0b" fillOpacity="0.75" />
+              <circle cx="238" cy="145" r="1.5" fill="#22d3ee" fillOpacity="0.6" />
+            </svg>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 relative z-10">
               <div>
                 <div
                   className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[10px] font-mono font-bold uppercase tracking-widest mb-2"
@@ -157,7 +205,7 @@ export default function Withdrawals() {
               </div>
 
               <span
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-mono font-bold"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-mono font-bold backdrop-blur-md"
                 style={{
                   backgroundColor: "rgba(5,7,14,0.6)",
                   borderColor: "var(--nw-border-strong)",
@@ -169,130 +217,197 @@ export default function Withdrawals() {
               </span>
             </div>
 
-            {/* Two Sleek Wallet Action Pods */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div
-                onClick={() => openWithdrawalModal("income")}
-                className="group rounded-2xl p-5 border transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between gap-4"
-                style={{
-                  backgroundColor: "rgba(5,7,14,0.65)",
-                  borderColor: "var(--nw-border-strong)",
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center border"
-                    style={{
-                      backgroundColor: "rgba(var(--nw-accent-primary-rgb), 0.12)",
-                      borderColor: "rgba(var(--nw-accent-primary-rgb), 0.35)",
-                      color: "var(--nw-accent-primary)",
-                    }}
-                  >
-                    <Banknote className="w-5 h-5" />
-                  </div>
-                  <span
-                    className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border"
-                    style={{
-                      borderColor: "rgba(var(--nw-accent-primary-rgb), 0.3)",
-                      color: "var(--nw-accent-primary)",
-                    }}
-                  >
-                    PRIMARY
-                  </span>
-                </div>
+            {/* Radio Button Withdrawal Type Selector */}
+            <div className="space-y-4 relative z-10">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                Select Withdrawal Source
+              </p>
 
-                <div>
-                  <h3
-                    className="text-base font-bold"
-                    style={{ color: "var(--nw-text-primary)" }}
-                  >
-                    Income Wallet
-                  </h3>
-                  <p
-                    className="text-xs mt-1"
-                    style={{ color: "var(--nw-text-secondary)" }}
-                  >
-                    Withdraw referral commission &amp; direct team earnings.
-                  </p>
-                </div>
-
-                <div
-                  className="w-full py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-transform group-hover:scale-[1.02]"
-                  style={{
-                    background:
-                      "linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
-                    color: "var(--nw-bg-primary)",
-                  }}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Radio Option 1: Income Wallet */}
+                <label
+                  className={`group rounded-2xl p-5 border transition-all duration-300 cursor-pointer flex flex-col justify-between gap-4 ${
+                    selectedType === "income"
+                      ? "bg-cyan-500/10 border-cyan-400/60 shadow-[0_0_24px_rgba(34,211,238,0.12)]"
+                      : "bg-[#05070e]/65 border-white/10 hover:border-white/25"
+                  }`}
                 >
-                  <span>Withdraw Income</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </div>
+                  <input
+                    type="radio"
+                    name="withdrawalType"
+                    value="income"
+                    checked={selectedType === "income"}
+                    onChange={() => setSelectedType("income")}
+                    className="sr-only"
+                  />
+                  <div className="flex items-center justify-between">
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center border"
+                      style={{
+                        backgroundColor: "rgba(var(--nw-accent-primary-rgb), 0.12)",
+                        borderColor: "rgba(var(--nw-accent-primary-rgb), 0.35)",
+                        color: "var(--nw-accent-primary)",
+                      }}
+                    >
+                      <Banknote className="w-5 h-5" />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border"
+                        style={{
+                          borderColor: "rgba(var(--nw-accent-primary-rgb), 0.3)",
+                          color: "var(--nw-accent-primary)",
+                        }}
+                      >
+                        PRIMARY
+                      </span>
+                      <span
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+                          selectedType === "income"
+                            ? "border-cyan-400 bg-cyan-400/20"
+                            : "border-slate-600"
+                        }`}
+                      >
+                        {selectedType === "income" && (
+                          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3
+                      className="text-base font-bold"
+                      style={{ color: "var(--nw-text-primary)" }}
+                    >
+                      Income Wallet
+                    </h3>
+                    <p
+                      className="text-xs mt-1"
+                      style={{ color: "var(--nw-text-secondary)" }}
+                    >
+                      Withdraw referral commission &amp; direct team earnings.
+                    </p>
+                  </div>
+                </label>
+
+                {/* Radio Option 2: ROI Income Wallet */}
+                <label
+                  className={`group rounded-2xl p-5 border transition-all duration-300 cursor-pointer flex flex-col justify-between gap-4 ${
+                    selectedType === "roi"
+                      ? "bg-amber-500/10 border-amber-400/60 shadow-[0_0_24px_rgba(245,158,11,0.12)]"
+                      : "bg-[#05070e]/65 border-white/10 hover:border-white/25"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="withdrawalType"
+                    value="roi"
+                    checked={selectedType === "roi"}
+                    onChange={() => setSelectedType("roi")}
+                    className="sr-only"
+                  />
+                  <div className="flex items-center justify-between">
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center border"
+                      style={{
+                        backgroundColor:
+                          "rgba(var(--nw-accent-tertiary-rgb), 0.12)",
+                        borderColor: "rgba(var(--nw-accent-tertiary-rgb), 0.35)",
+                        color: "var(--nw-accent-tertiary)",
+                      }}
+                    >
+                      <TrendingUp className="w-5 h-5" />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border"
+                        style={{
+                          borderColor: "rgba(var(--nw-accent-tertiary-rgb), 0.3)",
+                          color: "var(--nw-accent-tertiary)",
+                        }}
+                      >
+                        YIELD
+                      </span>
+                      <span
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+                          selectedType === "roi"
+                            ? "border-amber-400 bg-amber-400/20"
+                            : "border-slate-600"
+                        }`}
+                      >
+                        {selectedType === "roi" && (
+                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3
+                      className="text-base font-bold"
+                      style={{ color: "var(--nw-text-primary)" }}
+                    >
+                      ROI Income Wallet
+                    </h3>
+                    <p
+                      className="text-xs mt-1"
+                      style={{ color: "var(--nw-text-secondary)" }}
+                    >
+                      Withdraw daily trading returns &amp; investment yield.
+                    </p>
+                  </div>
+                </label>
               </div>
 
-              <div
-                onClick={() => openWithdrawalModal("roi")}
-                className="group rounded-2xl p-5 border transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between gap-4"
+              {/* Proceed Button */}
+              <button
+                type="button"
+                onClick={() => openWithdrawalModal(selectedType)}
+                className="w-full py-3.5 rounded-2xl text-xs font-mono font-black uppercase tracking-widest flex items-center justify-center gap-2 transition-all hover:opacity-95 hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer shadow-lg"
                 style={{
-                  backgroundColor: "rgba(5,7,14,0.65)",
-                  borderColor: "var(--nw-border-strong)",
+                  background:
+                    selectedType === "roi"
+                      ? "linear-gradient(100deg, var(--nw-accent-tertiary), var(--nw-accent-secondary))"
+                      : "linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
+                  color: "var(--nw-bg-primary)",
                 }}
               >
-                <div className="flex items-center justify-between">
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center border"
-                    style={{
-                      backgroundColor:
-                        "rgba(var(--nw-accent-tertiary-rgb), 0.12)",
-                      borderColor: "rgba(var(--nw-accent-tertiary-rgb), 0.35)",
-                      color: "var(--nw-accent-tertiary)",
-                    }}
-                  >
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
-                  <span
-                    className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border"
-                    style={{
-                      borderColor: "rgba(var(--nw-accent-tertiary-rgb), 0.3)",
-                      color: "var(--nw-accent-tertiary)",
-                    }}
-                  >
-                    YIELD
-                  </span>
-                </div>
-
-                <div>
-                  <h3
-                    className="text-base font-bold"
-                    style={{ color: "var(--nw-text-primary)" }}
-                  >
-                    ROI Income Wallet
-                  </h3>
-                  <p
-                    className="text-xs mt-1"
-                    style={{ color: "var(--nw-text-secondary)" }}
-                  >
-                    Withdraw daily trading returns &amp; investment yield.
-                  </p>
-                </div>
-
-                <div
-                  className="w-full py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-transform group-hover:scale-[1.02]"
-                  style={{
-                    background:
-                      "linear-gradient(100deg, var(--nw-accent-tertiary), var(--nw-accent-secondary))",
-                    color: "var(--nw-bg-primary)",
-                  }}
-                >
-                  <span>Withdraw ROI</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </div>
-              </div>
+                <span>
+                  {selectedType === "roi" ? "Withdraw ROI" : "Withdraw Income"}
+                </span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
           {/* Right: Payout Metrics Summary */}
-          <div className="xl:col-span-5 nw-glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
-            <div className="flex items-center justify-between">
+          <div className="xl:col-span-5 nw-glow-border nw-glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden">
+            {/* Subtle Crescent Moon & Starlight Accent */}
+            <svg
+              viewBox="0 0 140 140"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 -top-4 w-36 h-36 opacity-20 select-none"
+            >
+              <path
+                d="M88 26C66 26 48 44 48 66C48 88 66 106 88 106C97 106 105 103 112 98C98 96 86 83 86 66C86 49 98 36 112 34C105 29 97 26 88 26Z"
+                fill="url(#summaryMoonGrad)"
+              />
+              <circle cx="38" cy="40" r="1.5" fill="#22d3ee" />
+              <circle cx="28" cy="88" r="1.2" fill="#818cf8" />
+              <circle cx="116" cy="24" r="1.8" fill="#f59e0b" />
+              <defs>
+                <linearGradient id="summaryMoonGrad" x1="48" y1="26" x2="112" y2="106" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#22d3ee" />
+                  <stop offset="1" stopColor="#818cf8" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div className="flex items-center justify-between relative z-10">
               <div>
                 <p
                   className="text-[11px] font-mono uppercase tracking-widest"
@@ -310,86 +425,110 @@ export default function Withdrawals() {
                   Payout Telemetry
                 </h2>
               </div>
-              <Wallet
-                className="w-5 h-5"
-                style={{ color: "var(--nw-accent-primary)" }}
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-3.5">
-              <div
-                className="col-span-2 p-4 rounded-2xl border"
-                style={{
-                  backgroundColor: "rgba(5,7,14,0.55)",
-                  borderColor: "var(--nw-border)",
-                }}
-              >
-                <p
-                  className="text-[11px] font-mono uppercase"
-                  style={{ color: "var(--nw-text-muted)" }}
-                >
-                  Total Settled Volume
-                </p>
-                <p className="text-3xl font-black font-mono nw-text-gradient mt-1">
-                  ${totalSettled.toLocaleString("en-US", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}
-                </p>
-              </div>
-
-              <div
-                className="p-4 rounded-2xl border"
-                style={{
-                  backgroundColor: "rgba(5,7,14,0.55)",
-                  borderColor: "var(--nw-border)",
-                }}
-              >
-                <p
-                  className="text-[11px] font-mono uppercase"
-                  style={{ color: "var(--nw-text-muted)" }}
-                >
-                  Approved
-                </p>
-                <p
-                  className="text-2xl font-black font-mono mt-1"
+              <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center">
+                <Wallet
+                  className="w-5 h-5"
                   style={{ color: "var(--nw-accent-primary)" }}
-                >
-                  {approvedCount}
-                </p>
-              </div>
-
-              <div
-                className="p-4 rounded-2xl border"
-                style={{
-                  backgroundColor: "rgba(5,7,14,0.55)",
-                  borderColor: "var(--nw-border)",
-                }}
-              >
-                <p
-                  className="text-[11px] font-mono uppercase"
-                  style={{ color: "var(--nw-text-muted)" }}
-                >
-                  Pending
-                </p>
-                <p
-                  className="text-2xl font-black font-mono mt-1"
-                  style={{ color: "var(--nw-accent-tertiary)" }}
-                >
-                  {pendingCount}
-                </p>
+                />
               </div>
             </div>
 
-            <div
-              className="p-3.5 rounded-xl border flex items-center justify-between text-xs font-mono"
-              style={{
-                backgroundColor: "rgba(var(--nw-accent-secondary-rgb), 0.08)",
-                borderColor: "rgba(var(--nw-accent-secondary-rgb), 0.25)",
-                color: "var(--nw-text-secondary)",
-              }}
-            >
-              <span>BEP-20 Payout Address</span>
+            {/* Featured Volume Banner with Wave */}
+            <div className="relative rounded-2xl p-5 bg-[#05070e]/70 border border-white/10 overflow-hidden z-10">
+              <svg
+                viewBox="0 0 240 60"
+                fill="none"
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 right-0 w-44 h-14 opacity-25 select-none"
+              >
+                <path
+                  d="M0 48 Q 40 18, 85 34 T 165 20 T 240 10 L 240 60 L 0 60 Z"
+                  fill="#22d3ee"
+                  fillOpacity="0.25"
+                />
+                <path
+                  d="M0 48 Q 40 18, 85 34 T 165 20 T 240 10"
+                  stroke="#22d3ee"
+                  strokeWidth="1.5"
+                />
+              </svg>
+
+              <div className="relative z-10 flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                    Total Settled Volume
+                  </p>
+                  <p className="text-3xl sm:text-4xl font-black font-mono nw-text-gradient mt-1.5 leading-none">
+                    ${totalSettled.toLocaleString("en-US", {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
+                  </p>
+                </div>
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 shrink-0">
+                  {approvedCount + pendingCount} Total
+                </span>
+              </div>
+            </div>
+
+            {/* Approved vs Pending Visual Ratio */}
+            <div className="space-y-3 relative z-10">
+              <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
+                {approvedCount + pendingCount > 0 && (
+                  <>
+                    <div
+                      className="h-full bg-cyan-400 transition-all duration-500"
+                      style={{
+                        width: `${(approvedCount / (approvedCount + pendingCount)) * 100}%`,
+                      }}
+                    />
+                    <div
+                      className="h-full bg-amber-400 transition-all duration-500"
+                      style={{
+                        width: `${(pendingCount / (approvedCount + pendingCount)) * 100}%`,
+                      }}
+                    />
+                  </>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-2xl bg-[#05070e]/60 border border-white/10 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                    <span className="text-[11px] font-mono uppercase text-slate-400 font-bold">
+                      Approved
+                    </span>
+                  </div>
+                  <span className="text-lg font-black font-mono text-cyan-300">
+                    {approvedCount}
+                  </span>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-[#05070e]/60 border border-white/10 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-amber-400" />
+                    <span className="text-[11px] font-mono uppercase text-slate-400 font-bold">
+                      Pending
+                    </span>
+                  </div>
+                  <span className="text-lg font-black font-mono text-amber-400">
+                    {pendingCount}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* BEP-20 Payout Address Strip */}
+            <div className="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-400/25 flex items-center justify-between text-xs font-mono relative z-10">
+              <div className="flex items-center gap-2 text-slate-300">
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    myprofile?.bep20_address ? "bg-emerald-400" : "bg-rose-400"
+                  }`}
+                />
+                <span>BEP-20 Payout</span>
+              </div>
               <span
                 className="font-bold"
                 style={{ color: "var(--nw-accent-primary)" }}

@@ -291,6 +291,11 @@ const Users = () => {
     });
   }, []);
 
+  const totalUsersCount = filteredUsers?.length || 0;
+  const activeUsersCount = filteredUsers?.filter((u) => u?.is_active === "active")?.length || 0;
+  const blockedUsersCount = filteredUsers?.filter((u) => u?.status === "block")?.length || 0;
+  const totalBusinessSum = filteredUsers?.reduce((sum, u) => sum + (Number(u?.business) || 0), 0) || 0;
+
   return (
     <div className="min-h-screen bg-none p-4 sm:p-6 lg:p-8 text-slate-200 font-sans antialiased">
       <div className="max-w-[1600px] mx-auto space-y-5">
@@ -309,17 +314,22 @@ const Users = () => {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pl-2 relative z-10">
             <div className="flex items-center gap-3.5">
               <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-slate-950"
+                className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.25)]"
                 style={{ background: "linear-gradient(135deg, var(--nw-accent-primary), var(--nw-accent-secondary))" }}
               >
                 <UsersIcon className="w-5 h-5" />
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight nw-text-gradient">
-                  Users Management
-                </h2>
-                <span className="px-3 py-1 text-xs font-mono font-bold rounded-lg bg-cyan-500/10 border border-cyan-400/30 text-cyan-300">
-                  {filteredUsers?.length || 0} users
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight nw-text-gradient">
+                    Users Management
+                  </h2>
+                  <p className="text-[11px] font-mono text-slate-400">
+                    Manage accounts, wallets, sessions &amp; status
+                  </p>
+                </div>
+                <span className="px-3 py-1 text-xs font-mono font-bold rounded-lg bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 tabular-nums">
+                  {totalUsersCount} users
                 </span>
               </div>
             </div>
@@ -328,6 +338,48 @@ const Users = () => {
             </div>
           </div>
         </motion.div>
+
+        {/* Compact KPI Summary Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono">
+          <div className="nw-glass rounded-2xl border border-white/10 p-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Total Users</p>
+              <p className="text-xl font-black text-slate-100 tabular-nums mt-0.5">{totalUsersCount}</p>
+            </div>
+            <div className="w-16 opacity-80">
+              <MiniSparkline color="#22d3ee" />
+            </div>
+          </div>
+          <div className="nw-glass rounded-2xl border border-white/10 p-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Activated</p>
+              <p className="text-xl font-black text-emerald-400 tabular-nums mt-0.5">{activeUsersCount}</p>
+            </div>
+            <div className="w-16 opacity-80">
+              <MiniSparkline color="#34d399" />
+            </div>
+          </div>
+          <div className="nw-glass rounded-2xl border border-white/10 p-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Blocked</p>
+              <p className="text-xl font-black text-rose-400 tabular-nums mt-0.5">{blockedUsersCount}</p>
+            </div>
+            <div className="w-16 opacity-80">
+              <MiniSparkline color="#fb7185" />
+            </div>
+          </div>
+          <div className="nw-glass rounded-2xl border border-white/10 p-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Total Wallet</p>
+              <p className="text-xl font-black text-amber-400 tabular-nums mt-0.5">
+                ${totalBusinessSum.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+              </p>
+            </div>
+            <div className="w-16 opacity-80">
+              <MiniSparkline color="#fbbf24" />
+            </div>
+          </div>
+        </div>
 
         {/* Dynamic System Notifications */}
         {message && <div className="rounded-2xl overflow-hidden"><SuccessAlert message={message} /></div>}

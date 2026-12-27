@@ -225,111 +225,158 @@ export default function UserDetails() {
 
   return (
     <div
-      className={`${loading ? "h-[560px] items-center justify-center flex" : "min-h-screen"} bg-[#060a14] text-ink p-3 sm:p-5 md:p-6 font-sans`}
+      className={`${loading ? "h-[560px] items-center justify-center flex" : "min-h-screen"} bg-[#060a14] text-ink p-3 sm:p-5 md:p-8 font-sans antialiased`}
     >
       {loading ? (
         <div className="flex flex-col justify-center items-center py-16 space-y-4">
-          <div className="w-12 h-12 border-4 border-bull/20 border-t-bull-light rounded-full animate-spin"></div>
+          <div className="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin"></div>
           <span className="text-muted text-xs font-mono uppercase tracking-widest font-bold">
             Loading user details...
           </span>
         </div>
       ) : (
-        <div className="max-w-6xl mx-auto space-y-5">
-          {/* Header Alerts */}
-          <div className="flex flex-col gap-3">
-            {message && (
-              <SuccessAlert
-                message={message}
-                onClose={() => dispatch(clearMessage())}
-              />
-            )}
-            {error && <ErrorAlert error={error} />}
+        <div className="max-w-7xl mx-auto space-y-6">
+          {/* Top Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => window.history.back()}
+              className="px-3.5 py-2 rounded-xl bg-[#0b101d] border border-white/10 hover:border-cyan-400/40 text-xs font-mono font-bold text-slate-300 hover:text-cyan-300 transition-all cursor-pointer flex items-center gap-2"
+            >
+              <span>←</span>
+              <span>Back to Users</span>
+            </button>
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <span className="px-3 py-1.5 rounded-xl bg-[#0b101d] border border-white/10 text-slate-400">
+                ID: <span className="text-slate-100 font-bold">#{id}</span>
+              </span>
+              <span
+                className={`px-3 py-1.5 rounded-xl border font-bold uppercase text-[10px] tracking-wider ${
+                  singleuser?.status === "unblock"
+                    ? "bg-emerald-500/10 border-emerald-400/30 text-emerald-400"
+                    : "bg-rose-500/10 border-rose-400/30 text-rose-400"
+                }`}
+              >
+                {singleuser?.status === "unblock" ? "Unblocked" : "Blocked"}
+              </span>
+            </div>
           </div>
 
-          {/* Profile Hero Header */}
+          {/* Header Alerts */}
+          {(message || error) && (
+            <div className="flex flex-col gap-3">
+              {message && (
+                <SuccessAlert
+                  message={message}
+                  onClose={() => dispatch(clearMessage())}
+                />
+              )}
+              {error && <ErrorAlert error={error} />}
+            </div>
+          )}
+
+          {/* Reborn Profile Hero Header */}
           <div className="relative rounded-3xl bg-[#070b16] border border-white/10 shadow-2xl overflow-hidden">
-            {/* Top Accent Bar */}
-            <div className="h-20 sm:h-28 w-full bg-gradient-to-r from-bull/20 via-gold/20 to-bull-light/20" />
+            {/* Atmospheric Banner */}
+            <div className="h-28 sm:h-36 w-full relative overflow-hidden bg-gradient-to-r from-cyan-500/20 via-indigo-500/20 to-amber-500/15">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.25),transparent_55%)]" />
+              <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+            </div>
 
-            <div className="px-5 pb-5 sm:px-8 sm:pb-8 relative">
-              <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4 -mt-10 sm:-mt-14">
-                {/* Avatar */}
-                <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-[#070b16] p-1.5 shadow-2xl border border-white/10 flex-shrink-0 relative">
-                  <div className="w-full h-full rounded-full bg-[#060a14] flex items-center justify-center border border-white/10 overflow-hidden text-bull-light">
-                    <User className="w-10 h-10 sm:w-12 sm:h-12" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 relative">
+              <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 -mt-12 sm:-mt-16">
+                <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4">
+                  {/* Avatar */}
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-[#070b16] p-1.5 shadow-2xl border border-white/15 flex-shrink-0 relative">
+                    <div className="w-full h-full rounded-2xl bg-gradient-to-br from-cyan-500/15 to-indigo-500/15 flex items-center justify-center border border-white/10 overflow-hidden text-cyan-300">
+                      <User className="w-10 h-10 sm:w-12 sm:h-12" />
+                    </div>
+                    <div
+                      className={`absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-[3px] border-[#070b16] shadow-lg ${
+                        singleuser?.is_active === "active"
+                          ? "bg-emerald-400"
+                          : "bg-slate-500"
+                      }`}
+                      title={singleuser?.is_active === "active" ? "Active" : "Inactive"}
+                    />
                   </div>
-                  {/* Status Badge */}
-                  <div
-                    className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-400 border-[3px] border-[#070b16] shadow-lg"
-                    title="Active"
-                  />
-                </div>
 
-                {/* Identity */}
-                <div className="flex-1 pb-1">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
-                    <h1 className="text-2xl sm:text-3xl font-heading font-black text-ink tracking-tight capitalize">
-                      {singleuser?.username || "Unknown User"}
-                    </h1>
-                    <span className="px-3 py-1 bg-bull/15 text-bull-light border border-bull/30 rounded-full text-[10px] font-mono font-black uppercase tracking-widest w-fit">
-                      {singleuser?.role || "User"}
-                    </span>
+                  {/* Identity */}
+                  <div className="pb-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h1 className="text-2xl sm:text-3xl font-heading font-black text-ink tracking-tight capitalize">
+                        {singleuser?.username || "Unknown User"}
+                      </h1>
+                      <span className="px-3 py-1 bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 rounded-full text-[10px] font-mono font-black uppercase tracking-widest">
+                        {singleuser?.role || "User"}
+                      </span>
+                      <span
+                        className={`px-3 py-1 rounded-full text-[10px] font-mono font-black uppercase tracking-widest border ${
+                          singleuser?.is_active === "active"
+                            ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
+                            : "bg-slate-500/15 text-slate-300 border-white/10"
+                        }`}
+                      >
+                        {singleuser?.is_active || "inactive"}
+                      </span>
+                    </div>
+                    <p className="text-muted text-xs font-mono flex items-center gap-2">
+                      <Mail className="w-3.5 h-3.5 text-cyan-400" />
+                      <span className="select-all">{singleuser?.email || "No email provided"}</span>
+                    </p>
                   </div>
-                  <p className="text-muted text-xs font-mono flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-bull-light" />{" "}
-                    {singleuser?.email || "No email provided"}
-                  </p>
                 </div>
               </div>
 
-              {/* Quick Stats Bar */}
-              <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10 font-mono">
-                <div className="flex flex-col gap-0.5">
+              {/* 4-Card KPI Strip */}
+              <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 pt-5 border-t border-white/10 font-mono">
+                <div className="p-3.5 rounded-2xl bg-black/35 border border-white/[0.08] flex flex-col gap-1">
                   <span className="text-[10px] text-muted uppercase tracking-wider font-extrabold">
                     Total Team
                   </span>
-                  <span className="text-lg sm:text-xl font-black text-bull-light flex items-center gap-1.5">
-                    <Network className="w-4 h-4 text-bull-light" />
+                  <span className="text-lg sm:text-xl font-black text-cyan-300 flex items-center gap-1.5 tabular-nums">
+                    <Network className="w-4 h-4 text-cyan-400" />
                     {singleuser?.total_team || "0"}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5">
+                <div className="p-3.5 rounded-2xl bg-black/35 border border-white/[0.08] flex flex-col gap-1">
                   <span className="text-[10px] text-muted uppercase tracking-wider font-extrabold">
                     ROI / Day
                   </span>
-                  <span className="text-lg sm:text-xl font-black text-[#4fd8ff] flex items-center gap-1.5">
-                    <DollarSign className="w-4 h-4 text-[#4fd8ff]" />
+                  <span className="text-lg sm:text-xl font-black text-emerald-400 flex items-center gap-1.5 tabular-nums">
+                    <DollarSign className="w-4 h-4 text-emerald-400" />
                     {singleuser?.roi_day || "0.00"}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5">
+                <div className="p-3.5 rounded-2xl bg-black/35 border border-white/[0.08] flex flex-col gap-1">
                   <span className="text-[10px] text-muted uppercase tracking-wider font-extrabold">
                     Paid Member
                   </span>
-                  <span className="text-lg sm:text-xl font-black text-ink flex items-center gap-1.5">
+                  <span className="text-lg sm:text-xl font-black text-ink flex items-center gap-1.5 capitalize">
                     <Shield
                       className={`w-4 h-4 ${singleuser?.paid_member === "yes" ? "text-emerald-400" : "text-muted"}`}
                     />
                     {singleuser?.paid_member || "No"}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5">
+                <div className="p-3.5 rounded-2xl bg-black/35 border border-white/[0.08] flex flex-col gap-1">
                   <span className="text-[10px] text-muted uppercase tracking-wider font-extrabold">
                     Referral Code
                   </span>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-base sm:text-lg font-black text-[#4fd8ff] tracking-wider">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-base sm:text-lg font-black text-amber-400 tracking-wider truncate">
                       {singleuser?.refferal_code || "N/A"}
                     </span>
                     <button
-                      className="p-1 hover:bg-white/5 rounded-lg transition-colors text-muted hover:text-ink border-none bg-transparent cursor-pointer"
+                      type="button"
+                      className="p-1.5 hover:bg-white/10 rounded-lg transition-colors text-muted hover:text-ink border border-white/10 bg-white/[0.03] cursor-pointer shrink-0"
                       onClick={() => {
                         navigator.clipboard.writeText(
                           singleuser?.refferal_code || "",
                         );
                         alert("Copied!");
                       }}
+                      title="Copy Referral Code"
                     >
                       <Copy className="w-3.5 h-3.5" />
                     </button>
@@ -339,72 +386,83 @@ export default function UserDetails() {
             </div>
           </div>
 
-          {/* Read-Only Info Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-            {/* Card 1: Dates & Activity */}
-            <div className="rounded-3xl bg-[#070b16] border border-white/10 p-5 shadow-xl">
-              <div className="flex items-center gap-2.5 mb-4 border-b border-white/10 pb-3">
-                <div className="p-2 bg-bull/15 rounded-2xl text-bull-light border border-bull/30">
-                  <Calendar className="w-4 h-4" />
+          {/* Asymmetric 12-Col Workspace */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Sidebar: Activity & Network (4 cols) */}
+            <div className="lg:col-span-4 space-y-5 font-mono text-xs">
+              {/* Card 1: Dates & Activity */}
+              <div className="rounded-3xl bg-[#070b16] border border-white/10 p-5 shadow-xl">
+                <div className="flex items-center gap-2.5 mb-4 border-b border-white/10 pb-3">
+                  <div className="p-2 bg-cyan-500/15 rounded-xl text-cyan-300 border border-cyan-400/30">
+                    <Calendar className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-sm font-heading font-black text-ink uppercase tracking-tight">
+                    Activity Log
+                  </h3>
                 </div>
-                <h3 className="text-sm font-heading font-black text-ink uppercase tracking-tight">
-                  Activity Log
-                </h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.05]">
+                    <span className="text-muted font-bold">Last Login</span>
+                    <span className="font-bold text-ink tabular-nums">
+                      {singleuser?.last_login || " - "}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.05]">
+                    <span className="text-muted font-bold">Created At</span>
+                    <span className="font-bold text-ink tabular-nums">
+                      {singleuser?.created_at || " - "}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.05]">
+                    <span className="text-muted font-bold">Verified At</span>
+                    <span className="font-bold text-ink tabular-nums">
+                      {singleuser?.verify_at || " - "}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.05]">
+                    <span className="text-muted font-bold">Updated At</span>
+                    <span className="font-bold text-ink tabular-nums">
+                      {singleuser?.updated_at || " - "}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-1.5">
+                    <span className="text-muted font-bold">Activation Date</span>
+                    <span className="font-bold text-ink tabular-nums">
+                      {singleuser?.activation_date || " - "}
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-muted font-bold">Last Login</span>
-                  <span className="font-bold text-ink">
-                    {singleuser?.last_login || " - "}
-                  </span>
+
+              {/* Card 2: Network & Affiliation */}
+              <div className="rounded-3xl bg-[#070b16] border border-white/10 p-5 shadow-xl">
+                <div className="flex items-center gap-2.5 mb-4 border-b border-white/10 pb-3">
+                  <div className="p-2 bg-indigo-500/15 rounded-xl text-indigo-300 border border-indigo-400/30">
+                    <LinkIcon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-sm font-heading font-black text-ink uppercase tracking-tight">
+                    Network &amp; Affiliation
+                  </h3>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-muted font-bold">Created At</span>
-                  <span className="font-bold text-ink">
-                    {singleuser?.created_at || " - "}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-muted font-bold">Verified At</span>
-                  <span className="font-bold text-ink">
-                    {singleuser?.verify_at || " - "}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-muted font-bold">Updated At</span>
-                  <span className="font-bold text-ink">
-                    {singleuser?.updated_at || " - "}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-muted font-bold">Activation Date</span>
-                  <span className="font-bold text-ink">
-                    {singleuser?.activation_date || " - "}
-                  </span>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.05]">
+                    <span className="text-muted font-bold">Referred By</span>
+                    <span className="font-bold text-cyan-300">
+                      {singleuser?.reffer_by || " - "}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-1.5">
+                    <span className="text-muted font-bold">Business Balance</span>
+                    <span className="font-black text-amber-400 tabular-nums">
+                      ${singleuser?.business || "0"}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Card 2: Network & Affiliation */}
-            <div className="rounded-3xl bg-[#070b16] border border-white/10 p-5 shadow-xl">
-              <div className="flex items-center gap-2.5 mb-4 border-b border-white/10 pb-3">
-                <div className="p-2 bg-[#4fd8ff]/10 rounded-2xl text-[#4fd8ff] border border-[#4fd8ff]/30">
-                  <LinkIcon className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-heading font-black text-ink uppercase tracking-tight">
-                  Network & Affiliation
-                </h3>
-              </div>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-muted font-bold">Referred By</span>
-                  <span className="font-bold text-[#4fd8ff]">
-                    {singleuser?.reffer_by || " - "}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+            {/* Right Main Panel: Settings or OTP (8 cols) */}
+            <div className="lg:col-span-8">
 
           {/* Editable Section / Settings Panel */}
           {!showOtpSection && (
@@ -786,6 +844,8 @@ export default function UserDetails() {
               </div>
             </div>
           )}
+            </div>
+          </div>
         </div>
       )}
     </div>

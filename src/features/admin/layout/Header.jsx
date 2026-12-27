@@ -82,16 +82,29 @@ export const Header = ({ setSidebarOpen, PageName }) => {
       </Disclosure>
 
       {/* Breadcrumb Header */}
-      <header className="bg-[#060a14] border-b border-white/10 font-sans">
-        <div className="px-4 py-3 sm:px-6 lg:px-8">
+      <header className="relative bg-[#060a14]/95 backdrop-blur-md border-b border-white/10 font-sans">
+        <div className="px-4 py-3 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <nav aria-label="Breadcrumb" className="flex items-center text-xs font-mono">
-            <div className="flex items-center gap-2 text-muted">
-              <Home className="w-4 h-4 text-bull-light" />
-              <span>Admin</span>
-              <ChevronRight className="w-3 h-3 text-muted" />
-              <span className="text-bull-light font-bold uppercase">{PageName}</span>
-            </div>
+            <ol className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b101d] border border-white/10">
+              <li className="flex items-center gap-1.5 text-slate-400">
+                <Home className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="font-semibold">Admin</span>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+              </li>
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
+                <span className="text-cyan-300 font-black uppercase tracking-wider">
+                  {PageName}
+                </span>
+              </li>
+            </ol>
           </nav>
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-slate-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            System Online
+          </span>
         </div>
       </header>
     </>
@@ -133,13 +146,23 @@ export const HeaderSimple = ({ setSidebarOpen, PageName }) => {
         </div>
       </Disclosure>
 
-      <header className="bg-[#060a14] border-b border-white/10 font-sans">
-        <div className="px-4 py-2 sm:px-6">
-          <div className="flex items-center gap-2 text-xs font-mono text-muted">
-            <span>Admin</span>
-            <ChevronRight className="w-3 h-3 text-muted" />
-            <span className="text-bull-light font-bold uppercase">{PageName}</span>
-          </div>
+      <header className="relative bg-[#060a14]/95 backdrop-blur-md border-b border-white/10 font-sans">
+        <div className="px-4 py-2.5 sm:px-6">
+          <nav aria-label="Breadcrumb" className="flex items-center text-xs font-mono">
+            <ol className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#0b101d] border border-white/10">
+              <li className="flex items-center gap-1.5 text-slate-400">
+                <Home className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="font-semibold">Admin</span>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+              </li>
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                <span className="text-cyan-300 font-black uppercase tracking-wider">{PageName}</span>
+              </li>
+            </ol>
+          </nav>
         </div>
       </header>
     </>
