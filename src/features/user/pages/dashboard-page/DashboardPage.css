@@ -1,0 +1,158 @@
+.dashboard-page .dashboard-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #07172d 0%, #07172d 35%, rgba(7, 23, 45, 0.72) 52%, transparent 78%);
+}
+
+.dashboard-page .dashboard-action,
+.dashboard-page .dashboard-row,
+.dashboard-page .dashboard-text-link {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.dashboard-page .dashboard-row:hover {
+  background-color: #152d49;
+  border-color: #3983a7;
+  box-shadow: 0 4px 16px rgba(38, 170, 225, 0.1);
+}
+
+.dashboard-page .dashboard-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(79, 216, 255, 0.2);
+}
+
+.dashboard-page .dashboard-icon {
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.2, 0.7, 0.3, 1), filter 200ms ease;
+  animation: dashboard-icon-appear 380ms ease-out;
+}
+
+@keyframes dashboard-icon-appear {
+  from { opacity: 0.45; transform: translateY(3px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dashboard-page :is(.dashboard-row, .dashboard-action, .dashboard-text-link):hover .dashboard-icon,
+  .dashboard-page .dashboard-icon:hover {
+    transform: translateY(-2px) scale(1.08);
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+
+  .dashboard-page :is(.dashboard-row, .dashboard-action):hover .dashboard-icon-forward {
+    transform: translateX(3px);
+  }
+
+  .dashboard-page .dashboard-action:hover .dashboard-icon-rotate {
+    transform: rotate(35deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-page :is(.dashboard-row, .dashboard-action, .dashboard-text-link):focus-visible .dashboard-icon {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+
+.dashboard-page :is(a, button, input):focus-visible {
+  outline: 2px solid #65ddff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .dashboard-page .dashboard-hero-shade {
+    background: linear-gradient(90deg, rgba(7, 23, 45, 0.96), rgba(7, 23, 45, 0.72) 60%, rgba(7, 23, 45, 0.28));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page .dashboard-icon {
+    animation: none;
+    transform: none;
+    filter: none;
+  }
+
+  .dashboard-page *, .dashboard-page *::before, .dashboard-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .dashboard-page .dashboard-action:hover {
+    transform: none;
+  }
+}
+
+.dashboard-page .income-limit-card {
+  background:
+    linear-gradient(rgba(81, 150, 190, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(81, 150, 190, 0.075) 1px, transparent 1px),
+    radial-gradient(ellipse at 65% 35%, #1a3447 0%, transparent 58%),
+    linear-gradient(145deg, #182530, #101b29 75%);
+  background-size: 26px 26px, 26px 26px, auto, auto;
+  box-shadow: 0 8px 30px rgba(2, 4, 10, 0.35), inset 0 1px 0 rgba(160, 215, 255, 0.05);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.dashboard-page .income-limit-card:hover {
+  border-color: #477796;
+  box-shadow: 0 8px 30px rgba(2, 4, 10, 0.35), 0 0 20px rgba(79, 216, 255, 0.09);
+}
+
+.dashboard-page .income-limit-wave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: 110px;
+  margin: 0 -24px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dashboard-page .income-limit-wave img {
+  width: 100%;
+  height: clamp(110px, 12vw, 165px);
+  object-fit: fill;
+  transition: opacity 220ms ease;
+}
+
+.dashboard-page .income-limit-card:hover .income-limit-wave img {
+  opacity: 0.85;
+}
+
+.dashboard-page .income-limit-panel {
+  background: linear-gradient(140deg, rgba(33, 47, 64, 0.94), rgba(23, 34, 49, 0.96));
+  box-shadow: inset 0 1px 0 rgba(175, 214, 255, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page .income-limit-card,
+  .dashboard-page .income-limit-wave img {
+    transition: none;
+  }
+}
+
+.dashboard-page .dashboard-market-card {
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(42, 114, 161, 0.16), transparent 42%),
+    linear-gradient(145deg, #142338, #0b1729);
+  box-shadow: 0 8px 30px rgba(2, 4, 10, 0.35);
+}
+
+.dashboard-page .dashboard-market-frame {
+  background: #0b1526;
+  box-shadow: inset 0 1px 0 rgba(175, 214, 255, 0.05);
+}
+
+.dashboard-page .dashboard-market-widget {
+  border-radius: 0;
+}
+
+@media (max-width: 639px) {
+  .dashboard-page .dashboard-market-widget,
+  .dashboard-page .dashboard-market-widget > div {
+    height: 360px !important;
+  }
+}

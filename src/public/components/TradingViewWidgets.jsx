@@ -112,12 +112,14 @@ export function CryptoAdvancedChart({
   symbol = "BINANCE:BTCUSDT",
   height = 500,
   className = "",
+  showHeader = true,
 }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
-    containerRef.current.innerHTML = "";
+    const container = containerRef.current;
+    if (!container) return;
+    container.innerHTML = "";
 
     const script = document.createElement("script");
     script.src =
@@ -132,8 +134,22 @@ export function CryptoAdvancedChart({
       theme: "dark",
       style: "1",
       locale: "en",
-      backgroundColor: "rgba(5, 7, 14, 0.0)",
+      backgroundColor: showHeader ? "rgba(5, 7, 14, 0.0)" : "#0b1526",
       gridColor: "rgba(255, 255, 255, 0.04)",
+      ...(!showHeader && {
+        overrides: {
+          "paneProperties.background": "#0b1526",
+          "paneProperties.backgroundType": "solid",
+          "paneProperties.vertGridProperties.color": "#192b42",
+          "paneProperties.horzGridProperties.color": "#192b42",
+          "mainSeriesProperties.candleStyle.upColor": "#35c9c3",
+          "mainSeriesProperties.candleStyle.downColor": "#f36b83",
+          "mainSeriesProperties.candleStyle.borderUpColor": "#35c9c3",
+          "mainSeriesProperties.candleStyle.borderDownColor": "#f36b83",
+          "mainSeriesProperties.candleStyle.wickUpColor": "#35c9c3",
+          "mainSeriesProperties.candleStyle.wickDownColor": "#f36b83",
+        },
+      }),
       hide_top_toolbar: false,
       hide_legend: false,
       allow_symbol_change: true,
@@ -143,22 +159,22 @@ export function CryptoAdvancedChart({
       support_host: "https://www.tradingview.com",
     });
 
-    containerRef.current.appendChild(script);
+    container.appendChild(script);
 
     return () => {
-      if (containerRef.current) containerRef.current.innerHTML = "";
+      container.innerHTML = "";
     };
-  }, [symbol]);
+  }, [symbol, showHeader]);
 
   return (
     <div
-      className={`tradingview-widget-container nw-glow-border rounded-3xl overflow-hidden ${className}`}
+      className={`tradingview-widget-container overflow-hidden ${showHeader ? "nw-glow-border rounded-3xl" : ""} ${className}`}
       style={{
         height: `${height}px`,
         backgroundColor: "var(--nw-bg-card)",
       }}
     >
-      <div
+      {showHeader && <div
         className="flex items-center justify-between px-5 py-3 border-b"
         style={{
           borderColor: "var(--nw-border)",
@@ -181,11 +197,11 @@ export function CryptoAdvancedChart({
         >
           LIVE STREAM
         </span>
-      </div>
+      </div>}
       <div
         ref={containerRef}
         className="w-full"
-        style={{ height: `${height - 44}px` }}
+        style={{ height: `${height - (showHeader ? 44 : 0)}px` }}
       />
     </div>
   );

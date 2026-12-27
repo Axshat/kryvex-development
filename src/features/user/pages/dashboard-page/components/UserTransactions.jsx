@@ -3,17 +3,17 @@ import { useEffect, useMemo } from "react";
 import { getAllDepositeByid } from "../../../../../redux/depositSlice";
 import { getAllWithdrawalByid } from "../../../../../redux/withdrawalSlice";
 import { selectUser } from "../../../../../redux/authSlice";
-import { motion } from "framer-motion";
+import { motion as Motion, useReducedMotion } from "framer-motion";
 
 import {
   ArrowUpRight,
   ArrowDownLeft,
   History,
-  ChevronRight,
 } from "lucide-react";
 
 export default function UserTransactions() {
   const dispatch = useDispatch();
+  const reduceMotion = useReducedMotion();
   const { singleDeposite } = useSelector((state) => state.alldeposite);
   const { singleWithdrawal } = useSelector((state) => state.allwithdrawal);
   const auth = useSelector(selectUser);
@@ -64,8 +64,8 @@ export default function UserTransactions() {
   return (
     <div className="w-full my-2 font-sans bg-transparent">
       {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
+      <Motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
         className="flex items-center gap-3 mb-5 px-1"
@@ -87,15 +87,15 @@ export default function UserTransactions() {
             Recent deposits & withdrawals
           </p>
         </div>
-        <span className="ml-auto text-[11px] font-mono font-bold text-amber-300 bg-amber-500/10 border border-amber-400/25 px-3 py-1 rounded-full">
-          Last {transactions.length} records
+        <span className="ml-auto text-[11px] font-mono font-bold text-[#9fdcf0] bg-[#14314a] border border-[#294762] px-3 py-1 rounded-full">
+          {transactions.length} records
         </span>
-      </motion.div>
+      </Motion.div>
 
       {/* Transaction List */}
       {transactions.length > 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
+        <Motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
           className="nw-glass-card rounded-3xl border border-white/10 overflow-hidden"
@@ -124,7 +124,7 @@ export default function UserTransactions() {
             return (
               <div
                 key={tx.id || index}
-                className="group grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-4 items-center px-6 py-4 border-b border-white/[0.06] last:border-0 hover:bg-white/[0.03] transition-colors duration-200 cursor-pointer"
+                className="group grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr] gap-3 md:gap-4 items-center px-6 py-4 border-b border-white/[0.06] last:border-0 hover:bg-white/[0.03] transition-colors duration-200"
               >
                 {/* Type + Icon */}
                 <div className="flex items-center gap-4">
@@ -186,43 +186,38 @@ export default function UserTransactions() {
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] font-mono font-extrabold uppercase tracking-wider ${status.bg} ${status.text} ${status.border}`}
                   >
                     <div
-                      className={`w-1.5 h-1.5 rounded-full animate-pulse ${status.dot}`}
+                      className={`w-1.5 h-1.5 rounded-full ${status.dot}`}
                     />
                     {tx.status === "complete" || tx.status === "TRN-ADM002"
                       ? "Success"
                       : tx.status}
                   </div>
-                  <ChevronRight
-                    size={16}
-                    className="shrink-0 text-slate-500 group-hover:text-cyan-300 group-hover:translate-x-1 transition-all hidden md:block"
-                  />
+
                 </div>
               </div>
             );
           })}
-        </motion.div>
+        </Motion.div>
       ) : (
         /* Dark Crypto Empty State (no white illustration) */
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
+        <Motion.div
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.4 }}
           className="nw-glass-card rounded-3xl border border-white/10 py-14 px-6 text-center relative overflow-hidden"
         >
-          <motion.div
-            animate={{ y: [-4, 4, -4] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+          <div
             className="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center border border-cyan-400/25 bg-cyan-500/10 text-cyan-300 shadow-[0_0_24px_rgba(34,211,238,0.18)]"
           >
             <History size={24} />
-          </motion.div>
+          </div>
           <h3 className="text-base font-extrabold text-slate-100 mb-1">
-            No Transactions Yet
+            No recent transactions
           </h3>
           <p className="text-xs font-mono text-slate-400">
-            Your recent activity will appear here once you start.
+            Your deposits and withdrawals will appear here.
           </p>
-        </motion.div>
+        </Motion.div>
       )}
     </div>
   );
