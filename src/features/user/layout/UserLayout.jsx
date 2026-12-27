@@ -24,16 +24,16 @@ function MenuSearch() {
 
   return (
     <div className="relative w-full">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7089a8]" />
       <input value={q} onChange={(e) => setQ(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter" && hits[0]) go(hits[0].to); if (e.key === "Escape") setQ(""); }}
         placeholder="Search pages" aria-label="Search pages"
-        className="w-full h-11 rounded-full bg-white pl-11 pr-4 text-sm text-slate-700 outline-none focus:ring-2 focus:ring-[#a9e3c4]" />
+        className="w-full h-11 rounded-full bg-[#09132a] border border-[rgba(0,140,255,0.22)] pl-11 pr-4 text-sm text-[#eaf6ff] placeholder:text-[#7089a8] outline-none focus:ring-2 focus:ring-[#4fd8ff]/50 focus:border-[#4fd8ff]" />
       {hits.length > 0 && (
-        <div className="absolute z-40 mt-2 w-full rounded-2xl bg-white p-1.5 shadow-xl">
+        <div className="absolute z-40 mt-2 w-full rounded-2xl bg-[#09132a] border border-[rgba(0,140,255,0.25)] p-1.5 shadow-xl">
           {hits.map((p) => (
             <button key={p.name} type="button" onClick={() => go(p.to)}
-              className="block w-full text-left rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-[#eef8dc] cursor-pointer">
+              className="block w-full text-left rounded-xl px-3 py-2 text-sm text-[#eaf6ff] hover:bg-[#0e1d3d] hover:text-[#4fd8ff] cursor-pointer">
               {p.name}
             </button>
           ))}
@@ -64,17 +64,17 @@ function Booster({ directs, activationDate }) {
   const left = `${Math.floor(s / 86400)}d ${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-[#2b2f33] px-4 py-2.5 text-white shrink-0 xl:min-w-[280px]">
-      <div className="w-9 h-9 rounded-xl bg-[#e4f59a]/15 flex items-center justify-center shrink-0">
-        <Zap className="w-4 h-4 text-[#e4f59a]" />
+    <div className="flex items-center gap-3 rounded-2xl bg-[#09132a] border border-[rgba(0,140,255,0.22)] px-4 py-2.5 text-[#eaf6ff] shrink-0 xl:min-w-[280px]">
+      <div className="w-9 h-9 rounded-xl bg-[#4fd8ff]/15 flex items-center justify-center shrink-0">
+        <Zap className="w-4 h-4 text-[#4fd8ff]" />
       </div>
       <div className="mr-auto">
         <p className="text-xs font-semibold leading-tight">{running ? "Booster running" : "Booster closed"}</p>
-        <p className="text-[11px] text-slate-300 tabular-nums whitespace-nowrap mt-0.5">
+        <p className="text-[11px] text-[#9db4d0] tabular-nums whitespace-nowrap mt-0.5">
           {count} direct{count === 1 ? "" : "s"} · {running ? `ends in ${left}` : "daily release"}
         </p>
       </div>
-      <span className="text-xs font-semibold text-[#e4f59a] bg-[#e4f59a]/10 px-2.5 py-1 rounded-lg shrink-0">
+      <span className="text-xs font-semibold text-[#4fd8ff] bg-[#4fd8ff]/10 px-2.5 py-1 rounded-lg shrink-0">
         {percent}%/day
       </span>
     </div>
@@ -102,37 +102,44 @@ export default function UserLayout() {
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const wallets = [
     ["Live Wallet", user?.business, "border-[#9fd6e4]"],
-    ["ROI Wallet", user?.non_working, "border-[#fbbf45]"],
-    ["Income Wallet", user?.working, "border-[#b5e26a]"],
-    ["Pending Direct", user?.pending_direct, "border-[#c9c2f2]"],
+    ["ROI Wallet", user?.non_working, "border-[#2f8bff]"],
+    ["Income Wallet", user?.working, "border-[#a6ecff]"],
+    ["Pending Direct", user?.pending_direct, "border-[#008cff]"],
   ];
 
   return (
-    <div className="nweb-user-shell min-h-screen bg-[#f3f5f1] font-sans text-[#22262b]">
+    <div className="nweb-user-shell relative min-h-screen bg-[#040916] font-sans text-[#eaf6ff]">
+      {/* White + blue neon fog background */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="absolute -top-32 -left-24 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(234,246,255,0.18)_0%,rgba(79,216,255,0.12)_42%,transparent_72%)] blur-3xl" />
+        <div className="absolute top-10 -right-28 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(79,216,255,0.2)_0%,rgba(47,139,255,0.11)_45%,transparent_72%)] blur-3xl" />
+        <div className="absolute -bottom-36 left-1/3 h-[500px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(224,242,254,0.12)_0%,rgba(0,140,255,0.1)_45%,transparent_74%)] blur-3xl" />
+      </div>
+
       <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen}
         isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-40 bg-black/40 md:hidden" onClick={() => setIsMobileMenuOpen(false)} />
       )}
 
-      <div className={`min-w-0 px-3 sm:px-5 py-3 transition-all duration-300 ${isSidebarOpen ? "md:ml-[17.5rem]" : "md:ml-24"}`}>
+      <div className={`relative z-10 min-w-0 px-3 sm:px-5 py-3 transition-all duration-300 ${isSidebarOpen ? "md:ml-[17.5rem]" : "md:ml-24"}`}>
         <div className="max-w-[1500px] mx-auto space-y-4">
           <header className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => setIsMobileMenuOpen(true)} aria-label="Open menu"
-              className="md:hidden w-11 h-11 rounded-2xl bg-white flex items-center justify-center">
+              className="md:hidden w-11 h-11 rounded-2xl bg-[#09132a] border border-[rgba(0,140,255,0.22)] text-[#eaf6ff] flex items-center justify-center">
               <MenuIcon className="w-5 h-5" />
             </button>
             <div className="mr-auto min-w-0 flex-1 lg:flex-none">
-              <h1 className="text-xl sm:text-2xl font-semibold text-[#22262b] truncate">
+              <h1 className="text-xl sm:text-2xl font-semibold text-[#eaf6ff] truncate">
                 Hello {user?.fullname || "Valued Trader"}
               </h1>
-              <p className="text-xs text-slate-500">{greeting}</p>
+              <p className="text-xs text-[#9db4d0]">{greeting}</p>
             </div>
             <div className="order-last w-full lg:order-none lg:w-96 lg:ml-auto"><MenuSearch /></div>
-            <Link to="/user/notifications" aria-label="Alerts" className="w-11 h-11 rounded-2xl bg-[#2b2f33] text-white flex items-center justify-center">
+            <Link to="/user/notifications" aria-label="Alerts" className="w-11 h-11 rounded-2xl bg-[#09132a] border border-[rgba(0,140,255,0.22)] text-[#4fd8ff] hover:border-[#4fd8ff] flex items-center justify-center transition-colors">
               <Bell className="w-5 h-5" />
             </Link>
-            <Link to={id ? `/user/profile/${id}` : "/user/profile"} aria-label="Profile and settings" className="w-11 h-11 rounded-2xl bg-white text-[#22262b] flex items-center justify-center">
+            <Link to={id ? `/user/profile/${id}` : "/user/profile"} aria-label="Profile and settings" className="w-11 h-11 rounded-2xl bg-[#09132a] border border-[rgba(0,140,255,0.22)] text-[#eaf6ff] hover:border-[#4fd8ff] flex items-center justify-center transition-colors">
               <User className="w-5 h-5" />
             </Link>
           </header>
@@ -140,8 +147,8 @@ export default function UserLayout() {
           <div className="flex flex-col xl:flex-row xl:items-stretch gap-2.5">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 flex-1">
               {wallets.map(([label, value, color]) => (
-                <div key={label} className={`rounded-2xl bg-white border-l-4 ${color} px-4 py-2.5 flex flex-col justify-center`}>
-                  <p className="text-[11px] text-slate-500">{label}</p>
+                <div key={label} className={`rounded-2xl bg-[#09132a] border border-[rgba(0,140,255,0.18)] border-l-4 ${color} px-4 py-2.5 flex flex-col justify-center`}>
+                  <p className="text-[11px] text-[#9db4d0]">{label}</p>
                   <p className="text-sm font-semibold tabular-nums mt-0.5">${fmt(value)}</p>
                 </div>
               ))}
@@ -151,7 +158,7 @@ export default function UserLayout() {
 
           {/* Only the dashboard is light. Other pages are still styled for dark. */}
           <main className={isDashboard ? "" : "rounded-3xl overflow-x-auto"}
-            style={isDashboard ? undefined : { backgroundColor: "var(--nw-bg-primary)", color: "var(--nw-text-primary)" }}>
+            style={isDashboard ? undefined : { backgroundColor: "none", color: "var(--nw-text-primary)" }}>
             <Outlet />
           </main>
         </div>

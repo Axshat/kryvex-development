@@ -66,7 +66,7 @@ function SegmentedGauge() {
   return (
     <div className="relative flex flex-col items-center justify-center">
       {/* Soft localized ambient glow behind arc */}
-      <div className="pointer-events-none absolute top-2 w-48 h-32 rounded-full bg-purple-600/20 blur-3xl" />
+      <div className="pointer-events-none absolute top-2 w-48 h-32 rounded-full bg-blue-600/20 blur-3xl" />
 
       <svg
         viewBox="0 0 240 144"
@@ -82,9 +82,9 @@ function SegmentedGauge() {
             x2="200"
             y2="40"
           >
-            <stop offset="0%" stopColor="#6b21a8" />
-            <stop offset="55%" stopColor="#c026d3" />
-            <stop offset="100%" stopColor="#eaff00" />
+            <stop offset="0%" stopColor="#0047c2" />
+            <stop offset="55%" stopColor="#4fb4ff" />
+            <stop offset="100%" stopColor="#4fd8ff" />
           </linearGradient>
           <filter
             id="mwArcGlow"
@@ -160,13 +160,13 @@ function GlossySpiralOrb({ className = "", idPrefix = "orb1" }) {
     >
       <svg
         viewBox="0 0 200 200"
-        className="w-full h-full drop-shadow-[0_20px_45px_rgba(168,85,247,0.4)]"
+        className="w-full h-full drop-shadow-[0_20px_45px_rgba(0,140,255,0.4)]"
       >
         <defs>
           <radialGradient id={`${idPrefix}Core`} cx="35%" cy="28%" r="72%">
             <stop offset="0%" stopColor="#f5ff66" />
-            <stop offset="25%" stopColor="#d946ef" />
-            <stop offset="62%" stopColor="#7e22ce" />
+            <stop offset="25%" stopColor="#4fd8ff" />
+            <stop offset="62%" stopColor="#0047c2" />
             <stop offset="100%" stopColor="#090212" />
           </radialGradient>
           <linearGradient
@@ -178,7 +178,7 @@ function GlossySpiralOrb({ className = "", idPrefix = "orb1" }) {
           >
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
             <stop offset="35%" stopColor="#c084fc" stopOpacity="0.92" />
-            <stop offset="75%" stopColor="#9333ea" stopOpacity="0.95" />
+            <stop offset="75%" stopColor="#008cff" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#1e0538" stopOpacity="1" />
           </linearGradient>
         </defs>
@@ -272,19 +272,19 @@ function TradingViewLiveChart({ symbol, chartType }) {
       chartType,
       lineWidth: 2,
       lineType: 0,
-      lineColor: "#eaff00",
-      topColor: "rgba(168, 85, 247, 0.42)",
-      bottomColor: "rgba(168, 85, 247, 0.0)",
-      upColor: "#eaff00",
-      downColor: "#d946ef",
-      borderUpColor: "#eaff00",
-      borderDownColor: "#d946ef",
-      wickUpColor: "#eaff00",
+      lineColor: "#4fd8ff",
+      topColor: "rgba(0, 140, 255, 0.42)",
+      bottomColor: "rgba(0, 140, 255, 0.0)",
+      upColor: "#4fd8ff",
+      downColor: "#4fd8ff",
+      borderUpColor: "#4fd8ff",
+      borderDownColor: "#4fd8ff",
+      wickUpColor: "#4fd8ff",
       wickDownColor: "#c084fc",
       backgroundColor: "#07060a",
       widgetFontColor: "#ffffff",
       fontColor: "#94a3b8",
-      gridLineColor: "rgba(168, 85, 247, 0.10)",
+      gridLineColor: "rgba(0, 140, 255, 0.10)",
       isTransparent: true,
       dateRanges: ["1d|1", "1m|30", "3m|60", "12m|1D", "all|1M"],
     });
@@ -297,8 +297,8 @@ function TradingViewLiveChart({ symbol, chartType }) {
   }, [symbol, chartType]);
 
   return (
-    <div className="relative rounded-xl overflow-hidden border border-purple-500/25 bg-[#07060a] p-2 sm:p-3">
-      <div className="pointer-events-none absolute -inset-4 bg-gradient-to-tr from-purple-600/15 via-fuchsia-500/10 to-[#eaff00]/10 blur-2xl" />
+    <div className="relative rounded-xl overflow-hidden border border-blue-500/25 bg-[#07060a] p-2 sm:p-3">
+      <div className="pointer-events-none absolute -inset-4 bg-gradient-to-tr from-blue-600/15 via-cyan-400/10 to-[#4fd8ff]/10 blur-2xl" />
       <div
         ref={containerRef}
         className="tradingview-widget-container relative z-10 w-full h-[310px] sm:h-[350px]"
@@ -323,7 +323,7 @@ export default function Process() {
 
       {/* Subtle Corner Ambient Glows */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-6 -left-24 w-[320px] h-[320px] rounded-full bg-purple-700/20 blur-[130px]" />
+        <div className="absolute top-6 -left-24 w-[320px] h-[320px] rounded-full bg-blue-700/20 blur-[130px]" />
         <div className="absolute -bottom-16 -right-20 w-[360px] h-[360px] rounded-full bg-fuchsia-700/20 blur-[140px]" />
       </div>
 
@@ -357,8 +357,8 @@ export default function Process() {
               aria-hidden="true"
               className="inline-flex items-end gap-[3px] p-1.5 rounded-md bg-white/[0.06] border border-white/[0.08]"
             >
-              <span className="w-2.5 h-3.5 rounded-[2px] bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.8)]" />
-              <span className="w-2 h-2.5 rounded-[2px] bg-[#eaff00] shadow-[0_0_8px_rgba(234,255,0,0.8)]" />
+              <span className="w-2.5 h-3.5 rounded-[2px] bg-blue-500 shadow-[0_0_8px_rgba(0,140,255,0.8)]" />
+              <span className="w-2 h-2.5 rounded-[2px] bg-[#4fd8ff] shadow-[0_0_8px_rgba(79,216,255,0.8)]" />
             </span>
           </div>
 
@@ -387,7 +387,7 @@ export default function Process() {
                 <button
                   type="button"
                   onClick={() => setShowPhases((prev) => !prev)}
-                  className="mt-5 px-5 py-2 rounded-md bg-white/[0.07] hover:bg-white/[0.14] border border-white/[0.1] text-xs font-medium text-zinc-200 hover:text-[#eaff00] transition-colors cursor-pointer"
+                  className="mt-5 px-5 py-2 rounded-md bg-white/[0.07] hover:bg-white/[0.14] border border-white/[0.1] text-xs font-medium text-zinc-200 hover:text-[#4fd8ff] transition-colors cursor-pointer"
                 >
                   {showPhases ? "Show Less" : "Read More"}
                 </button>
@@ -421,9 +421,9 @@ export default function Process() {
                     {processPhases.map((p) => (
                       <div
                         key={p.num}
-                        className="rounded-xl bg-white/[0.03] border border-purple-500/20 px-4 py-3"
+                        className="rounded-xl bg-white/[0.03] border border-blue-500/20 px-4 py-3"
                       >
-                        <span className="font-mono text-[10px] font-bold text-[#eaff00]">
+                        <span className="font-mono text-[10px] font-bold text-[#4fd8ff]">
                           STEP {p.num}
                         </span>
                         <p className="text-sm font-semibold text-white mt-0.5">
@@ -438,7 +438,7 @@ export default function Process() {
                   <div className="mt-4 flex justify-center">
                     <Link
                       to="/registration"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#eaff00] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4fd8ff] hover:underline"
                     >
                       Launch Your Trading Account
                       <HiOutlineArrowRight className="w-3.5 h-3.5" />
@@ -476,7 +476,7 @@ export default function Process() {
                 {/* Pair Switcher Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="inline-flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#eaff00] animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-[#4fd8ff] animate-pulse" />
                     <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
                       Live TradingView Feed
                     </span>
@@ -492,7 +492,7 @@ export default function Process() {
                           onClick={() => setActiveItem(item)}
                           className={`px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
                             isActive
-                              ? "bg-[#eaff00] text-[#07030e]"
+                              ? "bg-[#4fd8ff] text-[#02040a]"
                               : "bg-white/[0.05] text-zinc-400 hover:text-white border border-white/[0.08]"
                           }`}
                         >
@@ -510,7 +510,7 @@ export default function Process() {
                           prev === "area" ? "candlesticks" : "area"
                         )
                       }
-                      className="px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 border border-purple-400/35 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold bg-blue-500/20 hover:bg-blue-500/35 text-sky-200 border border-sky-400/35 transition-colors cursor-pointer"
                     >
                       {chartType === "area" ? "Candles" : "Area"}
                     </button>
@@ -527,7 +527,7 @@ export default function Process() {
                   <span className="font-mono text-zinc-400">
                     <span className="text-zinc-200">12 ms</span>
                     <span className="mx-1.5 text-zinc-600">|</span>
-                    <span className="text-[#eaff00]">99.98%</span>
+                    <span className="text-[#4fd8ff]">99.98%</span>
                   </span>
                 </div>
               </div>

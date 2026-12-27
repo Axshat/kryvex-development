@@ -218,7 +218,7 @@ export default function InvestmentPlans() {
                     </div>
 
                     {/* Center: Dial + Capital + Sponsor */}
-                    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-6 p-4 rounded-2xl border border-white/10 bg-black/30 lg:w-5/12">
+                    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-6 p-4 rounded-2xl border border-white/10 lg:w-5/12">
                       <YieldDial value={p.ROI_day || 0} size={88} />
 
                       <div className="flex items-center gap-6">

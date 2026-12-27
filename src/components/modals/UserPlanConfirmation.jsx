@@ -255,7 +255,7 @@ export default function UserPlanConfirmation({ isclose, plan, user_id }) {
           <div className="flex items-center justify-between gap-3 px-5 py-4 border-t border-white/[0.08] bg-white/[0.02]">
             <span className="text-[10px] font-mono text-slate-400 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>TOKNIX Engine</span>
+              <span>Kryvex Engine</span>
             </span>
             <div className="flex items-center gap-2.5">
               <button

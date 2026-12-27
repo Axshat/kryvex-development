@@ -1,0 +1,198 @@
+/* ==========================================================================
+   KRYVEX THEME LAYER
+   Load AFTER global.css and App.css so these rules win.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --nw-bg-primary: #02040a;
+  --nw-bg-secondary: #050b18;
+  --nw-bg-card: #09132a;
+  --nw-bg-elevated: #0e1d3d;
+  --nw-bg-glass: rgba(9, 19, 42, 0.72);
+
+  /* Accents */
+  --nw-accent-primary: #4fd8ff;
+  --nw-accent-primary-rgb: 79, 216, 255;
+  --nw-accent-secondary: #2f8bff;
+  --nw-accent-secondary-rgb: 47, 139, 255;
+  --nw-accent-tertiary: #a6ecff;
+  --nw-accent-tertiary-rgb: 166, 236, 255;
+  --nw-accent-danger: #f43f5e;
+
+  /* Text, borders, shadows */
+  --nw-text-primary: #eaf6ff;
+  --nw-text-secondary: #9db4d0;
+  --nw-text-muted: #7089a8;
+  --nw-border: rgba(0, 140, 255, 0.16);
+  --nw-border-strong: rgba(0, 140, 255, 0.3);
+  --nw-border-glow: rgba(79, 216, 255, 0.5);
+  --nw-shadow-mint: 0 20px 60px -15px rgba(79, 216, 255, 0.3);
+  --nw-shadow-violet: 0 20px 60px -15px rgba(0, 140, 255, 0.34);
+
+  /* Legacy palette (bear red is kept for losses) */
+  --color-abyss: #02040a;
+  --color-navy: #050b18;
+  --color-navy-light: #081630;
+  --color-bull: #008cff;
+  --color-bull-light: #4fd8ff;
+  --color-gold: #0047c2;
+  --color-ink: #eaf6ff;
+  --color-muted: #8fa6c4;
+
+  /* Used by typography.css */
+  --color-app-surface: #09132a;
+  --color-app-border: rgba(0, 140, 255, 0.22);
+  --color-app-text-muted: #8fa6c4;
+
+  --kx-gradient: linear-gradient(100deg, #eaf6ff, #4fd8ff 45%, #008cff);
+  --kx-panel: linear-gradient(160deg, rgba(9, 19, 42, 0.96), rgba(3, 8, 20, 0.98));
+}
+
+/* ---------- Gradients and glow ---------- */
+.text-gradient,
+.hover-text-gradient:hover {
+  background: var(--kx-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-border::before {
+  background: conic-gradient(from var(--angle, 0deg), #0047c2, #008cff, #a6ecff, #008cff, #0047c2);
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px 2px rgba(79, 216, 255, 0.35), 0 0 60px 10px rgba(0, 140, 255, 0.16); }
+  50% { box-shadow: 0 0 40px 8px rgba(79, 216, 255, 0.55), 0 0 90px 20px rgba(0, 71, 194, 0.3); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(79, 216, 255, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(79, 216, 255, 0.55); }
+}
+
+@keyframes neonPulse {
+  0%, 100% { opacity: 0.2; filter: none; transform: scale(0.95); }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px #4fd8ff) drop-shadow(0 0 16px #008cff); transform: scale(1.1); }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 140, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 140, 255, 0.08) 1px, transparent 1px);
+}
+
+.glass,
+.surface {
+  border-color: var(--nw-border);
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track,
+.genealogy-scroll::-webkit-scrollbar-track,
+.custom-scroll::-webkit-scrollbar {
+  background: #050b18;
+}
+
+::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.genealogy-scroll::-webkit-scrollbar-thumb,
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #1c4a8a;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #4fd8ff, #008cff);
+}
+
+/* ---------- Tables and panels (App.css) ---------- */
+.bg-thead {
+  background-color: #0047c2;
+  border-bottom-color: #4fd8ff;
+}
+.primeryBg { background-color: #09132a; }
+.primerysub { background-color: #050b18; }
+.tableBg { background-color: #081122; }
+.subtext { color: #8fa6c4; }
+
+.admin-dark {
+  --admin-thead-bg: #0e1d3d;
+  --admin-thead-border: #1c3a6b;
+  --admin-primary-bg: #050b18;
+  --admin-sub-bg: #09132a;
+  --admin-subtext-color: #8fa6c4;
+  --admin-table-bg: #081122;
+}
+.admin-sub-bg:hover { background-color: #0e1d3d; }
+
+/* ---------- Genealogy tree ---------- */
+.tree li::before,
+.tree li::after,
+.tree ul ul::before { border-color: #1c4a8a; }
+
+.tree li a {
+  color: #9db4d0;
+  border-color: #1c4a8a;
+}
+
+.tree li a:hover,
+.tree li a:hover + ul li a {
+  background: #0e1d3d;
+  color: #eaf6ff;
+  border-color: #4fd8ff;
+}
+
+.tree li a:hover + ul li::after,
+.tree li a:hover + ul li::before,
+.tree li a:hover + ul::before,
+.tree li a:hover + ul ul::before { border-color: #4fd8ff; }
+
+.liquid::before { background-color: #008cff; }
+.liquid::after { background-color: #02040a; }
+
+/* ---------- User shell and modal surfaces ---------- */
+.nweb-user-shell [class*="from-blue-50"],
+.nweb-user-shell [class*="from-emerald-50"],
+.nweb-user-shell [class*="from-sky-50"],
+.nweb-user-shell [class*="from-amber-50"],
+.nweb-user-shell [class*="from-purple-50"],
+.nweb-user-shell [class*="from-indigo-50"],
+.nweb-user-shell [class*="from-slate-50"],
+.nweb-user-shell [class*="from-slate-100"],
+.nweb-user-shell [class*="from-slate-200"],
+.nweb-user-shell [class*="from-gray-50"],
+.nweb-user-shell [class*="from-gray-100"],
+.nweb-user-shell [class*="from-gray-200"],
+.nweb-user-shell [class*="from-white"],
+.nweb-user-shell [class*="from-[#EFF6FF]"],
+.nweb-user-shell [class*="from-[#FEF2F2]"] {
+  background-image: var(--kx-panel) !important;
+}
+
+#headlessui-portal-root [role="dialog"] > div > div > div,
+#headlessui-portal-root .bg-white,
+#headlessui-portal-root .bg-white\/95,
+#headlessui-portal-root .bg-white\/90,
+#headlessui-portal-root .bg-app-surface,
+#headlessui-portal-root .bg-app-card,
+.nweb-user-shell [role="dialog"] {
+  background: var(--kx-panel) !important;
+}
+
+.nweb-user-shell input:not([type="checkbox"]):not([type="radio"]),
+.nweb-user-shell select,
+.nweb-user-shell textarea,
+#headlessui-portal-root input:not([type="checkbox"]):not([type="radio"]),
+#headlessui-portal-root select,
+#headlessui-portal-root textarea {
+  background-color: rgba(2, 4, 10, 0.78) !important;
+}
+
+.nweb-user-shell table thead {
+  background-color: rgba(9, 19, 42, 0.96) !important;
+}

@@ -9,9 +9,9 @@ const testimonials = [
     role: "Pro Crypto Trader · +42% ROI",
     avatar: "/images/avatar1.webp",
     text: "The AI breakout signals and automated trailing stop-loss completely changed how I trade BTC and ETH. Zero guesswork, instant execution, and clean risk control.",
-    bubbleBg: "from-[#6d28d9] via-[#7e22ce] to-[#9333ea]",
-    tailColor: "#7e22ce",
-    quoteBg: "bg-[#9333ea]",
+    bubbleBg: "from-[#6d28d9] via-[#0047c2] to-[#008cff]",
+    tailColor: "#0047c2",
+    quoteBg: "bg-[#008cff]",
     glowShadow: "shadow-[0_20px_50px_rgba(147,51,234,0.32)]",
   },
   {
@@ -19,10 +19,10 @@ const testimonials = [
     role: "DeFi Portfolio Strategist",
     avatar: "/images/avatar2.webp",
     text: "Sub-12ms order fills and real-time whale flow alerts gave our desk an unfair edge. Managing spot and perpetual positions from one dashboard feels effortless.",
-    bubbleBg: "from-[#9333ea] via-[#c026d3] to-[#d946ef]",
+    bubbleBg: "from-[#008cff] via-[#4fb4ff] to-[#4fd8ff]",
     tailColor: "#a829c9",
-    quoteBg: "bg-[#c026d3]",
-    glowShadow: "shadow-[0_24px_60px_rgba(192,38,211,0.42)]",
+    quoteBg: "bg-[#4fb4ff]",
+    glowShadow: "shadow-[0_24px_60px_rgba(79,216,255,0.42)]",
   },
   {
     name: "Karan Patel",
@@ -39,19 +39,19 @@ const testimonials = [
     role: "Institutional Liquidity Lead",
     avatar: "/images/avatar1.webp",
     text: "Smart order splitting cut our slippage dramatically during high-volatility sessions. The live telemetry and automated hedge alerts are genuinely best-in-class.",
-    bubbleBg: "from-[#7e22ce] via-[#a855f7] to-[#c026d3]",
-    tailColor: "#9333ea",
-    quoteBg: "bg-[#a855f7]",
-    glowShadow: "shadow-[0_20px_50px_rgba(168,85,247,0.35)]",
+    bubbleBg: "from-[#0047c2] via-[#008cff] to-[#4fb4ff]",
+    tailColor: "#008cff",
+    quoteBg: "bg-[#008cff]",
+    glowShadow: "shadow-[0_20px_50px_rgba(0,140,255,0.35)]",
   },
   {
     name: "Fatima Al Suwaidi",
     role: "Crypto Fund Advisor · Dubai",
     avatar: "/images/avatar2.webp",
     text: "Our clients love the clarity of the strategy blueprint and risk ratios. Onboarding took minutes and the 24/7 AI signal engine has been remarkably consistent.",
-    bubbleBg: "from-[#581c87] via-[#7e22ce] to-[#a855f7]",
+    bubbleBg: "from-[#581c87] via-[#0047c2] to-[#008cff]",
     tailColor: "#6d28d9",
-    quoteBg: "bg-[#7e22ce]",
+    quoteBg: "bg-[#0047c2]",
     glowShadow: "shadow-[0_20px_50px_rgba(126,34,206,0.35)]",
   },
   {
@@ -59,10 +59,10 @@ const testimonials = [
     role: "Perpetuals & Copy Trader",
     avatar: "/images/avatar3.webp",
     text: "Clean UI, lightning-fast fills, and emotionless bot guardrails. Watching live portfolio execution without staring at charts all night is a total game changer.",
-    bubbleBg: "from-[#86198f] via-[#a21caf] to-[#c026d3]",
+    bubbleBg: "from-[#86198f] via-[#a21caf] to-[#4fb4ff]",
     tailColor: "#a21caf",
-    quoteBg: "bg-[#c026d3]",
-    glowShadow: "shadow-[0_22px_55px_rgba(192,38,211,0.38)]",
+    quoteBg: "bg-[#4fb4ff]",
+    glowShadow: "shadow-[0_22px_55px_rgba(79,216,255,0.38)]",
   },
 ];
 
@@ -71,28 +71,28 @@ function TestimonialBubble({ item }) {
     <div className="group flex flex-col w-[320px] sm:w-[370px] lg:w-[410px] shrink-0 mx-3.5 sm:mx-4 select-none">
       {/* Speech Bubble Card */}
       <div
-        className={`relative rounded-2xl bg-gradient-to-br ${item.bubbleBg} px-7 sm:px-8 pt-10 pb-9 border border-white/15 ${item.glowShadow} transition-all duration-300 group-hover:-translate-y-2 group-hover:border-[#eaff00]/65`}
+        className={`relative rounded-2xl bg-gradient-to-br ${item.bubbleBg} px-7 sm:px-8 pt-10 pb-9 border border-white/15 ${item.glowShadow} transition-all duration-300 group-hover:-translate-y-2 group-hover:border-[#4fd8ff]/65`}
       >
         {/* Top-Left Overlapping Circular Opening Quote Badge (“) */}
         <span
           aria-hidden="true"
-          className={`absolute -top-6 left-6 w-12 h-12 rounded-full ${item.quoteBg} border-2 border-[#eaff00]/75 ring-4 ring-[#05020b] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
+          className={`absolute -top-6 left-6 w-12 h-12 rounded-full ${item.quoteBg} border-2 border-[#4fd8ff]/75 ring-4 ring-[#05020b] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
         >
           <svg
             viewBox="0 0 24 24"
             fill="currentColor"
-            className="w-5 h-5 text-[#eaff00]"
+            className="w-5 h-5 text-[#4fd8ff]"
           >
             <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
           </svg>
         </span>
 
         {/* 5-Star Rating Strip */}
-        <div className="flex items-center justify-center gap-1 text-[#eaff00] mb-3.5">
+        <div className="flex items-center justify-center gap-1 text-[#4fd8ff] mb-3.5">
           {Array.from({ length: 5 }).map((_, starIdx) => (
             <HiStar
               key={starIdx}
-              className="w-4 h-4 drop-shadow-[0_0_6px_rgba(234,255,0,0.45)]"
+              className="w-4 h-4 drop-shadow-[0_0_6px_rgba(79,216,255,0.45)]"
             />
           ))}
         </div>
@@ -105,12 +105,12 @@ function TestimonialBubble({ item }) {
         {/* Bottom-Right Overlapping Circular Closing Quote Badge (”) */}
         <span
           aria-hidden="true"
-          className={`absolute -bottom-6 right-6 w-12 h-12 rounded-full ${item.quoteBg} border-2 border-[#eaff00]/75 ring-4 ring-[#05020b] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
+          className={`absolute -bottom-6 right-6 w-12 h-12 rounded-full ${item.quoteBg} border-2 border-[#4fd8ff]/75 ring-4 ring-[#05020b] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
         >
           <svg
             viewBox="0 0 24 24"
             fill="currentColor"
-            className="w-5 h-5 text-[#eaff00] rotate-180"
+            className="w-5 h-5 text-[#4fd8ff] rotate-180"
           >
             <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
           </svg>
@@ -129,7 +129,7 @@ function TestimonialBubble({ item }) {
       {/* User Avatar & Name Row Directly Below Pointer Tail */}
       <div className="mt-9 pl-4 flex items-center gap-4">
         <div className="relative shrink-0">
-          <div className="w-[74px] h-[74px] sm:w-20 sm:h-20 rounded-full p-[2.5px] bg-gradient-to-tr from-purple-500 via-fuchsia-500 to-[#eaff00] shadow-[0_0_24px_rgba(168,85,247,0.35)] transition-transform duration-300 group-hover:scale-105">
+          <div className="w-[74px] h-[74px] sm:w-20 sm:h-20 rounded-full p-[2.5px] bg-gradient-to-tr from-blue-500 via-cyan-400 to-[#4fd8ff] shadow-[0_0_24px_rgba(0,140,255,0.35)] transition-transform duration-300 group-hover:scale-105">
             <img
               src={item.avatar}
               alt={item.name}
@@ -140,10 +140,10 @@ function TestimonialBubble({ item }) {
         </div>
 
         <div>
-          <h3 className="font-heading text-base sm:text-lg font-bold text-white leading-tight group-hover:text-[#eaff00] transition-colors">
+          <h3 className="font-heading text-base sm:text-lg font-bold text-white leading-tight group-hover:text-[#4fd8ff] transition-colors">
             {item.name}
           </h3>
-          <p className="text-xs text-purple-200/75 mt-1 font-medium">
+          <p className="text-xs text-sky-200/75 mt-1 font-medium">
             {item.role}
           </p>
         </div>
@@ -198,7 +198,7 @@ export default function Testimonials() {
       id="testimonials"
       style={{
         background:
-          "linear-gradient(180deg, #000000 0%, #07030e 50%, #000000 100%)",
+          "linear-gradient(180deg, #000000 0%, #02040a 50%, #000000 100%)",
       }}
       className="relative isolate py-20 sm:py-28 overflow-hidden text-white"
     >
@@ -208,7 +208,7 @@ export default function Testimonials() {
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(168,85,247,0.45) 1px, transparent 1px)",
+              "radial-gradient(rgba(0,140,255,0.45) 1px, transparent 1px)",
             backgroundSize: "38px 38px",
             maskImage:
               "radial-gradient(ellipse at center, black 35%, transparent 80%)",
@@ -216,9 +216,9 @@ export default function Testimonials() {
               "radial-gradient(ellipse at center, black 35%, transparent 80%)",
           }}
         />
-        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-purple-600/20 blur-[130px]" />
-        <div className="absolute bottom-0 right-[10%] w-[360px] h-[360px] rounded-full bg-fuchsia-600/14 blur-[140px]" />
-        <div className="absolute bottom-10 left-[8%] w-[260px] h-[260px] rounded-full bg-[#eaff00]/[0.05] blur-[120px]" />
+        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-blue-600/20 blur-[130px]" />
+        <div className="absolute bottom-0 right-[10%] w-[360px] h-[360px] rounded-full bg-cyan-500/14 blur-[140px]" />
+        <div className="absolute bottom-10 left-[8%] w-[260px] h-[260px] rounded-full bg-[#4fd8ff]/[0.05] blur-[120px]" />
       </div>
 
       {/* ================= CENTERED EDITORIAL HEADER ================= */}
@@ -231,15 +231,15 @@ export default function Testimonials() {
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-14"
         >
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rotate-45 bg-[#eaff00] shadow-[0_0_10px_rgba(234,255,0,0.8)]" />
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-purple-200/90">
+            <span className="w-2 h-2 rotate-45 bg-[#4fd8ff] shadow-[0_0_10px_rgba(79,216,255,0.8)]" />
+            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-sky-200/90">
               Verified Trader Voices
             </span>
           </div>
 
           <h2 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-tight text-white">
             User{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-sky-400 via-cyan-400 to-[#4fd8ff] bg-clip-text text-transparent">
               Testimonials
             </span>
           </h2>

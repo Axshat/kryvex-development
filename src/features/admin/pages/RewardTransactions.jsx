@@ -226,7 +226,7 @@ const RewardTransactions = () => {
             </button>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="group flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-bull via-bull-light to-gold text-abyss font-heading font-black uppercase tracking-wider rounded-2xl hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all cursor-pointer border-none"
+              className="group flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] text-abyss font-heading font-black uppercase tracking-wider rounded-2xl hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all cursor-pointer border-none"
             >
               <Filter className="w-3.5 h-3.5" />
               Filters
@@ -302,7 +302,7 @@ const RewardTransactions = () => {
             <div className="flex justify-end gap-3 p-5 border-t border-white/10 bg-[#060a14]">
               <button
                 onClick={applyFilters}
-                className="px-6 py-3 bg-gradient-to-r from-bull via-bull-light to-gold text-abyss font-heading font-black uppercase tracking-wider rounded-2xl hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all border-none cursor-pointer"
+                className="px-6 py-3 bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] text-abyss font-heading font-black uppercase tracking-wider rounded-2xl hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all border-none cursor-pointer"
               >
                 Apply Filters
               </button>
@@ -371,7 +371,7 @@ const RewardTransactions = () => {
                   <tbody className="divide-y divide-white/5 bg-[#070b16]">
                     {transactions.map((transaction, idx) => (
                       <tr key={transaction.id || idx} className="hover:bg-white/[0.02] transition-colors">
-                        <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-bold text-gold">
+                        <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-bold text-[#4fd8ff]">
                           #{transaction.id}
                         </td>
                         <td className="px-5 py-3.5 border-r border-white/5">
@@ -380,7 +380,7 @@ const RewardTransactions = () => {
                             <div className="text-[10px] text-muted">{transaction.email || 'N/A'}</div>
                           </div>
                         </td>
-                        <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-black text-gold">
+                        <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-black text-[#4fd8ff]">
                           {formatCurrency(transaction.amount)}
                         </td>
                         <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5">
@@ -417,7 +417,7 @@ const RewardTransactions = () => {
                           onClick={() => typeof page === 'number' && handlePageChange(page)}
                           disabled={typeof page !== 'number'}
                           className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all border-none cursor-pointer ${page === pagination.current_page
-                              ? 'bg-gradient-to-r from-bull via-bull-light to-gold text-abyss shadow-lg'
+                              ? 'bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] text-abyss shadow-lg'
                               : typeof page === 'number'
                                 ? 'text-muted hover:text-ink bg-[#060a14] border border-white/10'
                                 : 'text-muted cursor-default'

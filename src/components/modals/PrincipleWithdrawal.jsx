@@ -385,7 +385,7 @@ export default function PrincipleWithdrawal({ openModel, modelClose }) {
                         ? `${daysRemaining} Days Remaining`
                         : "Proceed to Verification →"}
                   </button>
-                  <p className="text-center text-[10px] tracking-[4px] text-slate-500 mt-6 uppercase">TOKNIX · SECURE WITHDRAWAL</p>
+                  <p className="text-center text-[10px] tracking-[4px] text-slate-500 mt-6 uppercase">Kryvex · SECURE WITHDRAWAL</p>
                 </form>
               ) : (
                 <form className="space-y-6" onSubmit={verifyAndSubmit}>
@@ -476,7 +476,7 @@ export default function PrincipleWithdrawal({ openModel, modelClose }) {
                       </button>
                     </div>
                   </div>
-                  <p className="text-center text-[10px] tracking-[4px] text-slate-500 mt-6 uppercase">TOKNIX · SECURE WITHDRAWAL</p>
+                  <p className="text-center text-[10px] tracking-[4px] text-slate-500 mt-6 uppercase">Kryvex · SECURE WITHDRAWAL</p>
                 </form>
               )}
             </div>

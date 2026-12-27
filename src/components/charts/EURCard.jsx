@@ -1,8 +1,5 @@
-
-
-
 // EURCard.jsx
-import React, { useEffect, useRef, memo } from "react";
+import { useEffect, useRef, memo } from "react";
 
 function EURCard() {
   const container = useRef();

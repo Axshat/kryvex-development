@@ -1,5 +1,5 @@
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Spinner from "../../components/common/Spinner";
 import { addQrLink, clearErrors, clearMessage } from "../../redux/qrSlice";

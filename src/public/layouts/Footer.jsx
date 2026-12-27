@@ -62,17 +62,17 @@ export default function Footer() {
         background:
           "linear-gradient(180deg, #000000 0%, #080312 60%, #030107 100%)",
       }}
-      className="relative isolate border-t border-purple-500/20 pt-16 sm:pt-20 pb-8 overflow-hidden text-white"
+      className="relative isolate border-t border-[#008cff]/20 pt-16 sm:pt-20 pb-8 overflow-hidden text-white"
     >
       {/* Top Glowing Neon Hairline */}
-      <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400/75 to-transparent" />
-      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#eaff00]/80 to-transparent blur-[1px]" />
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#008cff]/75 to-transparent" />
+      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#4fd8ff]/80 to-transparent blur-[1px]" />
 
       {/* Subtle Ambient Cosmic Glows */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[720px] h-[300px] rounded-full bg-purple-700/20 blur-[140px]" />
-        <div className="absolute top-12 right-[10%] w-[300px] h-[300px] rounded-full bg-fuchsia-600/12 blur-[130px]" />
-        <div className="absolute bottom-10 left-[8%] w-[260px] h-[260px] rounded-full bg-[#eaff00]/[0.05] blur-[120px]" />
+        <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[720px] h-[300px] rounded-full bg-[#0047c2]/25 blur-[140px]" />
+        <div className="absolute top-12 right-[10%] w-[300px] h-[300px] rounded-full bg-[#008cff]/15 blur-[130px]" />
+        <div className="absolute bottom-10 left-[8%] w-[260px] h-[260px] rounded-full bg-[#4fd8ff]/[0.06] blur-[120px]" />
       </div>
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,22 +82,22 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6 }}
-          className="relative rounded-3xl bg-[#0b0416]/90 backdrop-blur-xl border border-purple-500/30 p-6 sm:p-8 lg:p-10 mb-14 sm:mb-16 overflow-hidden shadow-[0_20px_60px_rgba(168,85,247,0.14)]"
+          className="relative rounded-3xl bg-[#050b18]/90 backdrop-blur-xl border border-[#008cff]/30 p-6 sm:p-8 lg:p-10 mb-14 sm:mb-16 overflow-hidden shadow-[0_20px_60px_rgba(0,140,255,0.14)]"
         >
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#eaff00]/65 to-transparent" />
-          <div className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-purple-600/20 blur-3xl" />
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#4fd8ff]/65 to-transparent" />
+          <div className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#008cff]/20 blur-3xl" />
 
           <div className="relative z-10 grid lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 mb-2.5">
-                <span className="w-2 h-2 rotate-45 bg-[#eaff00] shadow-[0_0_10px_rgba(234,255,0,0.8)]" />
-                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-purple-200/90">
+                <span className="w-2 h-2 rotate-45 bg-[#4fd8ff] shadow-[0_0_10px_rgba(79,216,255,0.8)]" />
+                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#a6ecff]/90">
                   Stay Ahead of the Market
                 </span>
               </div>
               <h3 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 Weekly AI Signals &amp;{" "}
-                <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#eaf6ff] via-[#4fd8ff] to-[#008cff] bg-clip-text text-transparent">
                   Crypto Insights
                 </span>
               </h3>
@@ -116,12 +116,12 @@ export default function Footer() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address..."
                     aria-label="Email address for updates"
-                    className="w-full rounded-full bg-black/70 border border-purple-400/30 focus:border-[#eaff00]/75 px-5 py-3 text-xs sm:text-sm text-white placeholder:text-zinc-500 outline-none transition-colors"
+                    className="w-full rounded-full bg-black/70 border border-[#008cff]/30 focus:border-[#4fd8ff]/75 px-5 py-3 text-xs sm:text-sm text-white placeholder:text-zinc-500 outline-none transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#7e22ce] via-[#a855f7] to-[#d946ef] hover:from-[#9333ea] hover:via-[#c026d3] hover:to-[#eaff00] text-white hover:text-[#07030e] text-xs font-bold uppercase tracking-[0.16em] shadow-[0_0_24px_rgba(168,85,247,0.45)] hover:shadow-[0_0_30px_rgba(234,255,0,0.45)] transition-all duration-300 cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#0047c2] via-[#008cff] to-[#4fd8ff] hover:from-[#008cff] hover:via-[#4fb4ff] hover:to-[#a6ecff] text-white hover:text-[#02040a] text-xs font-bold uppercase tracking-[0.16em] shadow-[0_0_24px_rgba(0,140,255,0.45)] hover:shadow-[0_0_30px_rgba(79,216,255,0.5)] transition-all duration-300 cursor-pointer shrink-0"
                 >
                   {subscribed ? (
                     <>
@@ -169,7 +169,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={item.label}
-                    className="w-9 h-9 rounded-full bg-white/[0.04] border border-purple-400/25 flex items-center justify-center text-zinc-300 hover:bg-[#eaff00] hover:text-[#07030e] hover:border-[#eaff00] hover:-translate-y-1 shadow-sm hover:shadow-[0_0_18px_rgba(234,255,0,0.45)] transition-all duration-300"
+                    className="w-9 h-9 rounded-full bg-white/[0.04] border border-[#008cff]/25 flex items-center justify-center text-zinc-300 hover:bg-[#4fd8ff] hover:text-[#02040a] hover:border-[#4fd8ff] hover:-translate-y-1 shadow-sm hover:shadow-[0_0_18px_rgba(79,216,255,0.45)] transition-all duration-300"
                   >
                     <SocialIcon size={14} />
                   </a>
@@ -180,7 +180,7 @@ export default function Footer() {
 
           {/* Column 2: Ecosystem Links */}
           <div className="lg:col-span-3">
-            <h4 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#eaff00] mb-5">
+            <h4 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#4fd8ff] mb-5">
               Ecosystem
             </h4>
             <ul className="space-y-3">
@@ -190,7 +190,7 @@ export default function Footer() {
                     href={item.href}
                     className="group inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-400 hover:text-white transition-colors"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500/70 group-hover:bg-[#eaff00] transition-colors" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#008cff]/70 group-hover:bg-[#4fd8ff] transition-colors" />
                     {item.label}
                   </a>
                 </li>
@@ -200,7 +200,7 @@ export default function Footer() {
 
           {/* Column 3: Quick Links */}
           <div className="lg:col-span-2">
-            <h4 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#eaff00] mb-5">
+            <h4 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#4fd8ff] mb-5">
               Company
             </h4>
             <ul className="space-y-3">
@@ -209,14 +209,14 @@ export default function Footer() {
                   {c.isRoute ? (
                     <Link
                       to={c.href}
-                      className="text-xs sm:text-sm text-zinc-400 hover:text-[#eaff00] transition-colors"
+                      className="text-xs sm:text-sm text-zinc-400 hover:text-[#4fd8ff] transition-colors"
                     >
                       {c.label}
                     </Link>
                   ) : (
                     <a
                       href={c.href}
-                      className="text-xs sm:text-sm text-zinc-400 hover:text-[#eaff00] transition-colors"
+                      className="text-xs sm:text-sm text-zinc-400 hover:text-[#4fd8ff] transition-colors"
                     >
                       {c.label}
                     </a>
@@ -228,10 +228,10 @@ export default function Footer() {
 
           {/* Column 4: Direct Desk Card */}
           <div className="lg:col-span-3">
-            <h4 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#eaff00] mb-5">
+            <h4 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#4fd8ff] mb-5">
               Connect
             </h4>
-            <div className="rounded-2xl bg-white/[0.03] border border-purple-500/20 p-5 space-y-4">
+            <div className="rounded-2xl bg-white/[0.03] border border-[#008cff]/20 p-5 space-y-4">
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 Have a trading strategy question or need an enterprise desk
                 onboarding?
@@ -239,16 +239,16 @@ export default function Footer() {
 
               <a
                 href="mailto:support@kryvextrading.io"
-                className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-mono text-purple-200 hover:text-[#eaff00] transition-colors"
+                className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-mono text-[#a6ecff] hover:text-[#4fd8ff] transition-colors"
               >
-                <HiOutlineMail className="w-4 h-4 text-[#eaff00] shrink-0" />
+                <HiOutlineMail className="w-4 h-4 text-[#4fd8ff] shrink-0" />
                 support@kryvex.io
               </a>
 
               <div>
                 <Link
                   to="/registration"
-                  className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#eaff00] hover:text-white transition-colors"
+                  className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#4fd8ff] hover:text-white transition-colors"
                 >
                   Start Trading Now
                   <HiOutlineArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -263,7 +263,7 @@ export default function Footer() {
           aria-hidden="true"
           className="pointer-events-none select-none overflow-hidden py-2 sm:py-4 text-center"
         >
-          <p className="font-heading text-[11vw] xl:text-[148px] font-black uppercase tracking-[-0.04em] leading-[0.88] bg-gradient-to-b from-purple-400/20 via-fuchsia-500/10 to-transparent bg-clip-text text-transparent">
+          <p className="font-heading text-[11vw] xl:text-[148px] font-black uppercase tracking-[-0.04em] leading-[0.88] bg-gradient-to-b from-[#4fd8ff]/20 via-[#008cff]/10 to-transparent bg-clip-text text-transparent">
             KRYVEX
           </p>
         </div>
@@ -285,7 +285,7 @@ export default function Footer() {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="group w-9 h-9 rounded-full bg-purple-950/60 border border-purple-400/35 hover:bg-[#eaff00] hover:border-[#eaff00] text-purple-200 hover:text-[#07030e] flex items-center justify-center shadow-[0_0_16px_rgba(168,85,247,0.3)] transition-all duration-300 cursor-pointer"
+              className="group w-9 h-9 rounded-full bg-[#050b18]/80 border border-[#008cff]/35 hover:bg-[#4fd8ff] hover:border-[#4fd8ff] text-[#a6ecff] hover:text-[#02040a] flex items-center justify-center shadow-[0_0_16px_rgba(0,140,255,0.3)] transition-all duration-300 cursor-pointer"
             >
               <HiOutlineArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
             </button>

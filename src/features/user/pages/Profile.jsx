@@ -375,7 +375,7 @@
 
 //           {/* Quick Identity Specs + Edit CTA */}
 //           <div className="flex flex-wrap items-center gap-3">
-//             <div className="px-4 py-2.5 rounded-2xl border border-white/10 bg-black/30">
+//             <div className="px-4 py-2.5 rounded-2xl border border-white/10">
 //               <p
 //                 className="text-[10px] font-mono uppercase"
 //                 style={{ color: "var(--nw-text-muted)" }}
@@ -391,7 +391,7 @@
 //               </p>
 //             </div>
 
-//             <div className="px-4 py-2.5 rounded-2xl border border-white/10 bg-black/30">
+//             <div className="px-4 py-2.5 rounded-2xl border border-white/10">
 //               <p
 //                 className="text-[10px] font-mono uppercase"
 //                 style={{ color: "var(--nw-text-muted)" }}
@@ -625,7 +625,7 @@
 //                 return (
 //                   <div
 //                     key={item.label}
-//                     className="rounded-2xl border border-white/10 bg-black/30 p-4 flex flex-col justify-between gap-3"
+//                     className="rounded-2xl border border-white/10 p-4 flex flex-col justify-between gap-3"
 //                   >
 //                     <div className="flex items-center justify-between">
 //                       <span
@@ -738,7 +738,7 @@ const Loader = () => (
 // ── Chhota reusable tile: label + value ──
 function InfoTile({ label, value, icon: Icon, accent = "var(--nw-accent-primary)", mono = true }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/30 p-4 flex flex-col justify-between gap-3">
+    <div className="rounded-2xl border border-white/10 p-4 flex flex-col justify-between gap-3">
       <div className="flex items-center justify-between gap-2">
         <span
           className="text-[10px] font-mono uppercase tracking-wider"
@@ -1141,7 +1141,7 @@ export default function Profile() {
 
           {/* Quick Identity Specs + Edit CTA */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="px-4 py-2.5 rounded-2xl border border-white/10 bg-black/30">
+            <div className="px-4 py-2.5 rounded-2xl border border-white/10">
               <p
                 className="text-[10px] font-mono uppercase"
                 style={{ color: "var(--nw-text-muted)" }}
@@ -1157,7 +1157,7 @@ export default function Profile() {
               </p>
             </div>
 
-            <div className="px-4 py-2.5 rounded-2xl border border-white/10 bg-black/30">
+            <div className="px-4 py-2.5 rounded-2xl border border-white/10">
               <p
                 className="text-[10px] font-mono uppercase"
                 style={{ color: "var(--nw-text-muted)" }}
@@ -1208,7 +1208,6 @@ export default function Profile() {
           <InfoTile label="Live Wallet" value={formatMoney(singleuser?.business)} icon={Wallet} accent="#22d3ee" />
           <InfoTile label="ROI Wallet" value={formatMoney(singleuser?.non_working)} icon={TrendingUp} accent="#6366f1" />
           <InfoTile label="Income Wallet" value={formatMoney(singleuser?.working)} icon={Layers} accent="#10b981" />
-          <InfoTile label="Token Bonus" value={formatMoney(singleuser?.token_bonus ?? singleuser?.token_reward ?? 0)} icon={Coins} accent="#f59e0b" />
         </div>
 
         {/* ── 3. TWO-COLUMN BENTO WORKSPACE ── */}
@@ -1445,7 +1444,7 @@ export default function Profile() {
                 return (
                   <div
                     key={item.label}
-                    className="rounded-2xl border border-white/10 bg-black/30 p-4 flex flex-col justify-between gap-3"
+                    className="rounded-2xl border border-white/10 p-4 flex flex-col justify-between gap-3"
                   >
                     <div className="flex items-center justify-between">
                       <span

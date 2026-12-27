@@ -60,7 +60,7 @@ export default function AdminUplineTransactions() {
             </div>
           ) : (
             data.uplineTransactions.map((t) => (
-              <div key={`${t.withdrawal_id}-${t.user_id}`} className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-black/30 border border-white/10 font-mono">
+              <div key={`${t.withdrawal_id}-${t.user_id}`} className="flex items-center justify-between gap-4 p-4 rounded-2xl border border-white/10 font-mono">
                 <div>
                   <p className="text-sm font-bold text-slate-100">{t.to_username || "N/A"} received from {t.from_username || "N/A"}</p>
                   <p className="text-xs text-slate-400">Withdrawal #{t.withdrawal_id}, {Number(t.percent)}% share</p>

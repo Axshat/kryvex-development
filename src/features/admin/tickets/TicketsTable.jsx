@@ -70,7 +70,7 @@ const TicketsTable = () => {
         <div className="nw-glow-border nw-glass rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-cyan-400/90 mb-1">
-              TOKNIX Support Desk
+              Kryvex Support Desk
             </span>
             <h1 className="text-2xl sm:text-3xl font-black nw-text-gradient uppercase tracking-tight">Ticket List</h1>
           </div>

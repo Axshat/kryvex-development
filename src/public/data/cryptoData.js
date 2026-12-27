@@ -1,5 +1,5 @@
 export const BRAND_INFO = {
-  name: "TOKNIX",
+  name: "Kryvex",
   tagline: "Open Educational Information & Learning Platform",
   shortDesc:
     "Curated academic resources, interactive study guides, verified research summaries, and structured learning pathways for students and educators worldwide.",
@@ -226,7 +226,7 @@ export const TESTIMONIALS = [
     name: "Marcus Vance",
     role: "University Lecturer, Computer Science",
     quote:
-      "TOKNIX's structured concept guides save my students hours of confusion. The visual breakdowns and citations are top-tier.",
+      "Kryvex's structured concept guides save my students hours of confusion. The visual breakdowns and citations are top-tier.",
     tag: "Educator",
   },
   {
@@ -240,7 +240,7 @@ export const TESTIMONIALS = [
     name: "Kenji Takahashi",
     role: "High School STEM Coordinator",
     quote:
-      "We adopted TOKNIX study pathways across our science department. Student engagement and test readiness improved immediately.",
+      "We adopted Kryvex study pathways across our science department. Student engagement and test readiness improved immediately.",
     tag: "STEM Lead",
   },
   {
@@ -261,8 +261,8 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   {
-    q: "How does the TOKNIX educational platform work?",
-    a: "TOKNIX organizes complex academic and technical subjects into structured, easy-to-follow learning modules, complete with summaries, key concepts, and verified citations.",
+    q: "How does the Kryvex educational platform work?",
+    a: "Kryvex organizes complex academic and technical subjects into structured, easy-to-follow learning modules, complete with summaries, key concepts, and verified citations.",
   },
   {
     q: "Are the educational resources free and reliable?",
@@ -273,7 +273,7 @@ export const FAQS = [
     a: "We cover Computer Science, Mathematics, Physics, Economics, Data Science, History, and Study Skills—with new modules added every week.",
   },
   {
-    q: "Can educators use TOKNIX in their classrooms?",
+    q: "Can educators use Kryvex in their classrooms?",
     a: "Absolutely. Teachers and professors can share direct links to modules, assign reading pathways, and use our structured summaries as supplemental course material.",
   },
   {

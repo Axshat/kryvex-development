@@ -121,8 +121,8 @@ export default function WhyChooseUs() {
 
       {/* Ambient Cosmic Neon Glows */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-fuchsia-600/25 blur-[130px]" />
-        <div className="absolute bottom-0 right-[8%] w-[380px] h-[380px] rounded-full bg-[#eaff00]/[0.06] blur-[140px]" />
+        <div className="absolute -top-28 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-cyan-500/25 blur-[130px]" />
+        <div className="absolute bottom-0 right-[8%] w-[380px] h-[380px] rounded-full bg-[#4fd8ff]/[0.06] blur-[140px]" />
       </div>
 
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -147,7 +147,7 @@ export default function WhyChooseUs() {
                 ease: "easeInOut",
               }}
               whileHover={{ scale: 1.05, rotate: -1, y: -10 }}
-              className="relative bg-white text-[#07030e] px-8 sm:px-12 md:px-14 py-3.5 sm:py-5 rounded-2xl shadow-[0_22px_50px_rgba(0,0,0,0.55)] cursor-pointer"
+              className="relative bg-white text-[#02040a] px-8 sm:px-12 md:px-14 py-3.5 sm:py-5 rounded-2xl shadow-[0_22px_50px_rgba(0,0,0,0.55)] cursor-pointer"
               style={{
                 clipPath:
                   "polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%)",
@@ -208,7 +208,7 @@ export default function WhyChooseUs() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="pointer-events-none absolute -top-5 -right-2 sm:-right-3 w-10 h-14 text-[#eaff00] origin-top z-30 drop-shadow-[0_4px_14px_rgba(234,255,0,0.55)]"
+                className="pointer-events-none absolute -top-5 -right-2 sm:-right-3 w-10 h-14 text-[#4fd8ff] origin-top z-30 drop-shadow-[0_4px_14px_rgba(79,216,255,0.55)]"
               >
                 <path
                   d="M16 14V44C16 49.5 20.5 54 26 54C31.5 54 36 49.5 36 44V16C36 8.8 30.2 3 23 3C15.8 3 10 8.8 10 16V42"
@@ -219,7 +219,7 @@ export default function WhyChooseUs() {
               </motion.svg>
 
               <div
-                className="relative overflow-hidden bg-[#07030e] text-white border border-purple-400/30 px-8 sm:px-12 md:px-14 py-4 sm:py-6 rounded-2xl shadow-[0_26px_65px_rgba(0,0,0,0.8)] cursor-pointer"
+                className="relative overflow-hidden bg-[#02040a] text-white border border-sky-400/30 px-8 sm:px-12 md:px-14 py-4 sm:py-6 rounded-2xl shadow-[0_26px_65px_rgba(0,0,0,0.8)] cursor-pointer"
                 style={{
                   clipPath:
                     "polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%)",
@@ -235,7 +235,7 @@ export default function WhyChooseUs() {
                     repeatDelay: 2.2,
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-purple-400/15 to-transparent"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-sky-400/15 to-transparent"
                 />
 
                 {/* Peeled Bottom-Right Neon Yellow/White Corner Curl */}
@@ -247,7 +247,7 @@ export default function WhyChooseUs() {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute bottom-0 right-0 origin-top-left w-[34px] h-[34px] bg-gradient-to-tl from-[#eaff00] via-white to-white shadow-[-3px_-3px_10px_rgba(0,0,0,0.35)]"
+                  className="pointer-events-none absolute bottom-0 right-0 origin-top-left w-[34px] h-[34px] bg-gradient-to-tl from-[#4fd8ff] via-white to-white shadow-[-3px_-3px_10px_rgba(0,0,0,0.35)]"
                   style={{
                     clipPath: "polygon(0 0, 100% 0, 0 100%)",
                   }}
@@ -255,7 +255,7 @@ export default function WhyChooseUs() {
 
                 <p className="relative z-10 font-heading text-5xl sm:text-7xl md:text-[84px] font-black tracking-[-0.04em] leading-none select-none">
                   Choose{" "}
-                  <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-sky-400 via-cyan-400 to-[#4fd8ff] bg-clip-text text-transparent">
                     Us
                   </span>
                 </p>
@@ -282,7 +282,7 @@ export default function WhyChooseUs() {
               aria-label="Scroll to key reasons"
               animate={{ y: [0, 5, 0] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-              className="group w-12 h-12 shrink-0 rounded-full bg-white text-[#07030e] hover:bg-[#eaff00] flex items-center justify-center shadow-[0_8px_28px_rgba(255,255,255,0.2)] hover:shadow-[0_8px_32px_rgba(234,255,0,0.45)] transition-colors duration-300"
+              className="group w-12 h-12 shrink-0 rounded-full bg-white text-[#02040a] hover:bg-[#4fd8ff] flex items-center justify-center shadow-[0_8px_28px_rgba(255,255,255,0.2)] hover:shadow-[0_8px_32px_rgba(79,216,255,0.45)] transition-colors duration-300"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -323,7 +323,7 @@ export default function WhyChooseUs() {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="hidden lg:flex pointer-events-none absolute top-[62px] -right-[26px] z-20 items-center text-purple-300/75"
+                    className="hidden lg:flex pointer-events-none absolute top-[62px] -right-[26px] z-20 items-center text-sky-300/75"
                   >
                     <svg viewBox="0 0 46 16" fill="none" className="w-11 h-4">
                       <line
@@ -337,7 +337,7 @@ export default function WhyChooseUs() {
                       />
                       <path
                         d="M34 3.5L40.5 8L34 12.5"
-                        stroke="#eaff00"
+                        stroke="#4fd8ff"
                         strokeWidth="1.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -353,15 +353,15 @@ export default function WhyChooseUs() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.55, delay: index * 0.09 }}
-                  className={`group relative w-full rounded-[28px] bg-[#0b0416]/80 backdrop-blur-md border p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
+                  className={`group relative w-full rounded-[28px] bg-[#050b18]/80 backdrop-blur-md border p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
                     isHovered
-                      ? "border-[#eaff00]/65 -translate-y-2 shadow-[0_22px_55px_rgba(168,85,247,0.28)] bg-[#110622]/90"
-                      : "border-purple-400/25 shadow-[0_14px_40px_rgba(0,0,0,0.6)]"
+                      ? "border-[#4fd8ff]/65 -translate-y-2 shadow-[0_22px_55px_rgba(0,140,255,0.28)] bg-[#110622]/90"
+                      : "border-sky-400/25 shadow-[0_14px_40px_rgba(0,0,0,0.6)]"
                   }`}
                 >
                   {/* Subtle Top Hover Sheen */}
                   <span
-                    className={`pointer-events-none absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-400 to-[#eaff00] transition-opacity duration-300 ${
+                    className={`pointer-events-none absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-[#4fd8ff] transition-opacity duration-300 ${
                       isHovered ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -372,8 +372,8 @@ export default function WhyChooseUs() {
                       <div
                         className={`w-[78px] h-[78px] rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
                           isAccentCircle
-                            ? "bg-gradient-to-br from-[#9333ea] via-[#c026d3] to-[#a855f7] text-white shadow-[0_0_32px_rgba(192,38,211,0.5)]"
-                            : "bg-white text-[#07030e] shadow-[0_0_28px_rgba(255,255,255,0.22)] group-hover:bg-[#eaff00]"
+                            ? "bg-gradient-to-br from-[#008cff] via-[#4fb4ff] to-[#008cff] text-white shadow-[0_0_32px_rgba(79,216,255,0.5)]"
+                            : "bg-white text-[#02040a] shadow-[0_0_28px_rgba(255,255,255,0.22)] group-hover:bg-[#4fd8ff]"
                         }`}
                       >
                         {card.icon}
@@ -381,7 +381,7 @@ export default function WhyChooseUs() {
                     </div>
 
                     {/* Step Number */}
-                    <p className="font-mono text-sm font-bold tracking-[0.18em] text-[#eaff00] mb-1">
+                    <p className="font-mono text-sm font-bold tracking-[0.18em] text-[#4fd8ff] mb-1">
                       {card.num}
                     </p>
 
@@ -391,7 +391,7 @@ export default function WhyChooseUs() {
                     </h3>
 
                     {/* Short Neon Accent Rule */}
-                    <span className="block w-8 h-[2px] bg-gradient-to-r from-purple-400 to-[#eaff00] mt-3 mb-4 transition-all duration-300 group-hover:w-14" />
+                    <span className="block w-8 h-[2px] bg-gradient-to-r from-sky-400 to-[#4fd8ff] mt-3 mb-4 transition-all duration-300 group-hover:w-14" />
 
                     {/* Description */}
                     <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-300/85">
@@ -403,7 +403,7 @@ export default function WhyChooseUs() {
                   <Link
                     to="/registration"
                     aria-label={`Learn more about ${card.title}`}
-                    className="mt-7 inline-flex items-center gap-2 text-[#eaff00] group-hover:gap-3 transition-all duration-300"
+                    className="mt-7 inline-flex items-center gap-2 text-[#4fd8ff] group-hover:gap-3 transition-all duration-300"
                   >
                     <svg viewBox="0 0 28 16" fill="none" className="w-7 h-4">
                       <path

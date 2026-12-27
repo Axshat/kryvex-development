@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { useSelector, useDispatch } from "react-redux";
 import Spinner from "../common/Spinner";
@@ -349,7 +349,7 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
             {/* Footer Badge */}
             <div className="py-4 border-t border-white/10 text-[10px] text-slate-400 text-center flex items-center justify-center gap-2 bg-white/[0.02]">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span className="font-black uppercase tracking-widest text-slate-400">TOKNIX · SECURE WITHDRAWAL ENGINE</span>
+              <span className="font-black uppercase tracking-widest text-slate-400">Kryvex · SECURE WITHDRAWAL ENGINE</span>
             </div>
           </DialogPanel>
         </div>

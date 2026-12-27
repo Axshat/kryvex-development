@@ -164,14 +164,14 @@ const TokenManager = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#05070e] text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
+    <div className="min-h-screen bg-none text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
       <div className="relative max-w-[1600px] mx-auto space-y-6">
 
         {/* Header Block */}
         <div className="nw-glow-border nw-glass flex flex-col sm:flex-row justify-between gap-4 p-6 rounded-3xl sm:items-center">
           <div>
             <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-cyan-400/90 mb-1">
-              TOKNIX Asset Engine
+              Kryvex Asset Engine
             </span>
             <h1 className="text-2xl sm:text-3xl font-black nw-text-gradient tracking-tight uppercase">Token Management</h1>
             <p className="text-slate-400 text-xs sm:text-sm uppercase tracking-widest font-mono font-bold mt-1">Create, update, and manage your assets</p>

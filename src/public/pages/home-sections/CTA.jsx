@@ -33,7 +33,7 @@ export default function CTA() {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
 
-  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mx}px ${my}px, rgba(192, 38, 211, 0.22), rgba(234, 255, 0, 0.06) 42%, transparent 72%)`;
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mx}px ${my}px, rgba(79, 216, 255, 0.22), rgba(79, 216, 255, 0.06) 42%, transparent 72%)`;
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -56,7 +56,7 @@ export default function CTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative rounded-[2rem] bg-[#0a0415] border border-purple-500/35 p-7 sm:p-10 lg:p-14 overflow-hidden shadow-[0_24px_80px_rgba(168,85,247,0.2)]"
+          className="relative rounded-[2rem] bg-[#0a0415] border border-blue-500/35 p-7 sm:p-10 lg:p-14 overflow-hidden shadow-[0_24px_80px_rgba(0,140,255,0.2)]"
         >
           {/* Mouse-Tracking Neon Spotlight */}
           <motion.div
@@ -65,8 +65,8 @@ export default function CTA() {
           />
 
           {/* Top Neon Laser Hairline */}
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400/80 to-transparent" />
-          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-56 h-[2px] bg-gradient-to-r from-transparent via-[#eaff00]/85 to-transparent blur-[1px]" />
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/80 to-transparent" />
+          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-56 h-[2px] bg-gradient-to-r from-transparent via-[#4fd8ff]/85 to-transparent blur-[1px]" />
 
           {/* Perspective Cyber Grid Floor */}
           <div
@@ -74,7 +74,7 @@ export default function CTA() {
             className="pointer-events-none absolute inset-0 opacity-20 z-0"
             style={{
               backgroundImage:
-                "linear-gradient(rgba(168,85,247,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.3) 1px, transparent 1px)",
+                "linear-gradient(rgba(0,140,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,140,255,0.3) 1px, transparent 1px)",
               backgroundSize: "44px 44px",
               maskImage:
                 "radial-gradient(ellipse at center, black 35%, transparent 80%)",
@@ -84,28 +84,28 @@ export default function CTA() {
           />
 
           {/* Ambient Neon Orbs */}
-          <div className="pointer-events-none absolute -top-28 -left-24 w-80 h-80 rounded-full bg-purple-600/30 blur-[120px] z-0" />
-          <div className="pointer-events-none absolute -bottom-28 -right-20 w-80 h-80 rounded-full bg-fuchsia-600/25 blur-[120px] z-0" />
-          <div className="pointer-events-none absolute bottom-10 left-1/2 w-56 h-56 rounded-full bg-[#eaff00]/10 blur-[110px] z-0" />
+          <div className="pointer-events-none absolute -top-28 -left-24 w-80 h-80 rounded-full bg-blue-600/30 blur-[120px] z-0" />
+          <div className="pointer-events-none absolute -bottom-28 -right-20 w-80 h-80 rounded-full bg-cyan-500/25 blur-[120px] z-0" />
+          <div className="pointer-events-none absolute bottom-10 left-1/2 w-56 h-56 rounded-full bg-[#4fd8ff]/10 blur-[110px] z-0" />
 
           {/* Corner Cyber Ticks */}
-          <span className="pointer-events-none absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-[#eaff00]/70 rounded-tl-sm z-10" />
-          <span className="pointer-events-none absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-purple-400/70 rounded-tr-sm z-10" />
-          <span className="pointer-events-none absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-purple-400/70 rounded-bl-sm z-10" />
-          <span className="pointer-events-none absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-[#eaff00]/70 rounded-br-sm z-10" />
+          <span className="pointer-events-none absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-[#4fd8ff]/70 rounded-tl-sm z-10" />
+          <span className="pointer-events-none absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-sky-400/70 rounded-tr-sm z-10" />
+          <span className="pointer-events-none absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-sky-400/70 rounded-bl-sm z-10" />
+          <span className="pointer-events-none absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-[#4fd8ff]/70 rounded-br-sm z-10" />
 
           {/* ================= 2-COLUMN CONTENT GRID ================= */}
           <div className="relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* LEFT: Headline, Copy & Dual CTAs */}
             <div className="lg:col-span-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/60 border border-purple-400/35 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#eaff00] mb-6">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#eaff00] shadow-[0_0_8px_#eaff00] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/60 border border-sky-400/35 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#4fd8ff] mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4fd8ff] shadow-[0_0_8px_#4fd8ff] animate-pulse" />
                 AI Trading Engine · Ready
               </div>
 
               <h2 className="font-heading text-3xl sm:text-5xl xl:text-[56px] font-extrabold tracking-tight leading-[1.08] text-white mb-5">
                 Ready to Transform Your{" "}
-                <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-sky-400 via-cyan-400 to-[#4fd8ff] bg-clip-text text-transparent">
                   Crypto Trading?
                 </span>
               </h2>
@@ -120,7 +120,7 @@ export default function CTA() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
                 <Link
                   to="/registration"
-                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#eaff00] hover:bg-white text-[#07030e] text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] shadow-[0_0_32px_rgba(234,255,0,0.45)] hover:shadow-[0_0_40px_rgba(255,255,255,0.45)] hover:-translate-y-0.5 transition-all duration-300"
+                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#4fd8ff] hover:bg-white text-[#02040a] text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] shadow-[0_0_32px_rgba(79,216,255,0.45)] hover:shadow-[0_0_40px_rgba(255,255,255,0.45)] hover:-translate-y-0.5 transition-all duration-300"
                 >
                   Start Trading Free
                   <HiOutlineArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -128,9 +128,9 @@ export default function CTA() {
 
                 <a
                   href="/#process"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.04] hover:bg-purple-600/25 border border-purple-400/40 hover:border-[#eaff00]/70 text-white hover:text-[#eaff00] text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.04] hover:bg-blue-600/25 border border-sky-400/40 hover:border-[#4fd8ff]/70 text-white hover:text-[#4fd8ff] text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition-all duration-300"
                 >
-                  <HiOutlineChartBar className="w-4 h-4 text-[#eaff00]" />
+                  <HiOutlineChartBar className="w-4 h-4 text-[#4fd8ff]" />
                   Live Crypto Charts
                 </a>
               </div>
@@ -138,11 +138,11 @@ export default function CTA() {
               {/* Subtle Trust Micro-Row */}
               <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-[11px] font-mono text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <HiOutlineShieldCheck className="w-4 h-4 text-[#eaff00]" />
+                  <HiOutlineShieldCheck className="w-4 h-4 text-[#4fd8ff]" />
                   Non-Custodial API
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <HiOutlineLightningBolt className="w-4 h-4 text-purple-400" />
+                  <HiOutlineLightningBolt className="w-4 h-4 text-sky-400" />
                   12ms Avg Execution
                 </span>
               </div>
@@ -157,18 +157,18 @@ export default function CTA() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="relative rounded-2xl bg-black/70 backdrop-blur-xl border border-purple-400/30 p-5 sm:p-6 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
+                className="relative rounded-2xl bg-black/70 backdrop-blur-xl border border-sky-400/30 p-5 sm:p-6 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
               >
-                <span className="pointer-events-none absolute inset-x-6 top-0 h-[2px] rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-400 to-[#eaff00]" />
+                <span className="pointer-events-none absolute inset-x-6 top-0 h-[2px] rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-[#4fd8ff]" />
 
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-purple-200">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-sky-200">
                       Live Market Pulse
                     </span>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#eaff00]/15 border border-[#eaff00]/40 text-[10px] font-mono font-bold text-[#eaff00]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#4fd8ff]/15 border border-[#4fd8ff]/40 text-[10px] font-mono font-bold text-[#4fd8ff]">
                     AI ACTIVE
                   </span>
                 </div>
@@ -178,7 +178,7 @@ export default function CTA() {
                   {livePairs.map((item) => (
                     <div
                       key={item.pair}
-                      className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-purple-400/40 px-3.5 py-2.5 transition-colors"
+                      className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-sky-400/40 px-3.5 py-2.5 transition-colors"
                     >
                       <div>
                         <p className="font-heading text-xs font-bold text-white">
@@ -196,7 +196,7 @@ export default function CTA() {
                       >
                         <path
                           d={item.spark}
-                          stroke="#eaff00"
+                          stroke="#4fd8ff"
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -221,7 +221,7 @@ export default function CTA() {
                     </p>
                   </div>
                   <div className="border-x border-white/[0.08]">
-                    <p className="font-heading text-base font-extrabold text-[#eaff00]">
+                    <p className="font-heading text-base font-extrabold text-[#4fd8ff]">
                       94.6%
                     </p>
                     <p className="text-[9px] font-mono uppercase tracking-wider text-zinc-400">
@@ -229,7 +229,7 @@ export default function CTA() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-heading text-base font-extrabold text-purple-300">
+                    <p className="font-heading text-base font-extrabold text-sky-300">
                       24/7
                     </p>
                     <p className="text-[9px] font-mono uppercase tracking-wider text-zinc-400">

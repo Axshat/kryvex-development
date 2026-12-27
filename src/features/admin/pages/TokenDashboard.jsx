@@ -29,7 +29,7 @@ export default function TokenDashboard() {
   };
 
   if (loading) return (
-    <div className="bg-[#05070e] text-slate-200 flex items-center justify-center min-h-screen font-sans antialiased">
+    <div className="bg-none text-slate-200 flex items-center justify-center min-h-screen font-sans antialiased">
       <div className="text-center p-6 animate-pulse">
         <div className="w-12 h-12 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
         <p className="text-slate-400 text-sm font-bold tracking-widest uppercase">Loading Dashboard...</p>
@@ -38,7 +38,7 @@ export default function TokenDashboard() {
   );
 
   if (error) return (
-    <div className="min-h-screen bg-[#05070e] text-slate-200 flex items-center justify-center p-4 font-sans antialiased">
+    <div className="min-h-screen bg-none text-slate-200 flex items-center justify-center p-4 font-sans antialiased">
       <div className="nw-glass-card border border-rose-500/30 rounded-3xl p-6 w-full max-w-md text-center">
         <AlertCircle className="w-12 h-12 text-rose-400 mx-auto mb-3" />
         <p className="text-slate-100 font-bold text-lg mb-2">Connection Failure</p>
@@ -114,14 +114,14 @@ export default function TokenDashboard() {
   );
 
   return (
-    <div className="min-h-screen bg-[#05070e] p-4 sm:p-6 lg:p-8 text-slate-200 font-sans antialiased">
+    <div className="min-h-screen bg-none p-4 sm:p-6 lg:p-8 text-slate-200 font-sans antialiased">
       <div className="max-w-[1600px] mx-auto space-y-6">
 
         {/* Header Block */}
         <div className="nw-glow-border nw-glass p-6 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-cyan-400/90 mb-1">
-              TOKNIX Command Center
+              Kryvex Command Center
             </span>
             <h1 className="text-2xl sm:text-3xl font-black nw-text-gradient tracking-tight uppercase">Token Dashboard</h1>
             <p className="text-slate-400 text-xs sm:text-sm uppercase tracking-widest font-mono font-bold mt-1">Live Stats & Financial Analytics</p>

@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Pagination = ({ currentPage, totalPages, onPageChange }) => {
   return (
     <div className="flex justify-between items-center py-4">

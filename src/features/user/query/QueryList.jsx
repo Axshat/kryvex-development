@@ -95,7 +95,7 @@ const QueryList = () => {
     return (
       <div className="flex items-center justify-center min-h-screen bg-[#05070e] text-slate-200">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-16 h-16 border-4 border-[#4fd8ff] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-slate-400 font-medium">Loading your tickets...</p>
         </div>
       </div>
@@ -124,8 +124,8 @@ const QueryList = () => {
         {/* Header Section */}
         <div className="nw-glow-border nw-glass rounded-3xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-cyan-400/90 mb-1">
-              TOKNIX Support Desk
+            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-[#4fd8ff] mb-1">
+              Kryvex Support Desk
             </span>
             <h1 className="text-2xl sm:text-3xl font-black nw-text-gradient uppercase tracking-tight">Your Tickets</h1>
             <p className="text-slate-400 text-xs font-mono mt-1">Manage and track all your submitted queries</p>
@@ -133,7 +133,7 @@ const QueryList = () => {
 
           <Link
             to="/user/query/create"
-            className="bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400 text-slate-950 px-6 py-3 rounded-2xl hover:opacity-95 transition duration-200 flex items-center shadow-[0_0_20px_rgba(34,211,238,0.22)] font-black uppercase tracking-wider text-xs"
+            className="bg-gradient-to-r from-[#4fd8ff] to-[#2f8bff] text-[#02040a] px-6 py-3 rounded-2xl hover:opacity-95 transition duration-200 flex items-center shadow-[0_0_20px_rgba(79,216,255,0.25)] font-black uppercase tracking-wider text-xs"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
@@ -151,7 +151,7 @@ const QueryList = () => {
             <div>
               <label className="block text-[10px] font-mono font-bold text-slate-400 mb-1.5 uppercase tracking-wider">Status</label>
               <select
-                className="w-full p-3 bg-[#070b16] border border-white/10 text-slate-100 rounded-xl focus:outline-none focus:border-cyan-400/50 font-bold transition"
+                className="w-full p-3 bg-[#070b16] border border-white/10 text-slate-100 rounded-xl focus:outline-none focus:border-[#4fd8ff]/50 font-bold transition"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
@@ -167,7 +167,7 @@ const QueryList = () => {
             <div>
               <label className="block text-[10px] font-mono font-bold text-slate-400 mb-1.5 uppercase tracking-wider">Priority</label>
               <select
-                className="w-full p-3 bg-[#070b16] border border-white/10 text-slate-100 rounded-xl focus:outline-none focus:border-cyan-400/50 font-bold transition"
+                className="w-full p-3 bg-[#070b16] border border-white/10 text-slate-100 rounded-xl focus:outline-none focus:border-[#4fd8ff]/50 font-bold transition"
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
               >
@@ -186,7 +186,7 @@ const QueryList = () => {
             {filteredTickets.map((ticket, idx) => (
               <div
                 key={ticket.ticket_id}
-                className="nw-glass-card border border-white/10 border-l-4 border-l-cyan-400 rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
+                className="nw-glass-card border border-white/10 border-l-4 border-l-[#4fd8ff] rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="p-6">
                   <div className="flex justify-between items-start mb-4">
@@ -245,7 +245,7 @@ const QueryList = () => {
             <p className="text-slate-400 mb-6 font-medium">You don't have any tickets that match your current filters.</p>
             <Link
               to="/user/query/create"
-              className="inline-flex items-center bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400 text-slate-950 px-6 py-3 rounded-xl font-black uppercase tracking-wider text-xs shadow-md hover:opacity-95 transition duration-200 cursor-pointer"
+              className="inline-flex items-center bg-gradient-to-r from-[#4fd8ff] to-[#2f8bff] text-[#02040a] px-6 py-3 rounded-xl font-black uppercase tracking-wider text-xs shadow-[0_0_20px_rgba(79,216,255,0.25)] hover:opacity-95 transition duration-200 cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />

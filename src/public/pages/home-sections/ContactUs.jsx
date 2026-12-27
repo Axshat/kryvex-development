@@ -27,22 +27,22 @@ export default function ContactUs() {
   };
 
   const inputClass =
-    "w-full rounded-xl bg-[#07040e]/90 border border-white/15 hover:border-purple-400/35 focus:border-[#eaff00]/75 focus:ring-2 focus:ring-purple-500/25 px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-zinc-500 outline-none transition-all duration-300";
+    "w-full rounded-xl bg-[#02040a]/90 border border-white/15 hover:border-sky-400/35 focus:border-[#4fd8ff]/75 focus:ring-2 focus:ring-blue-500/25 px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-zinc-500 outline-none transition-all duration-300";
 
   return (
     <section
       id="contact"
       style={{
         background:
-          "linear-gradient(180deg, #000000 0%, #07030e 55%, #000000 100%)",
+          "linear-gradient(180deg, #000000 0%, #02040a 55%, #000000 100%)",
       }}
       className="relative isolate py-20 sm:py-28 overflow-hidden text-white"
     >
       {/* Subtle Right-Side Cosmic Ambient Aura */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/2 -right-24 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-purple-700/20 blur-[150px]" />
-        <div className="absolute bottom-0 right-[18%] w-[320px] h-[320px] rounded-full bg-fuchsia-600/12 blur-[140px]" />
-        <div className="absolute top-10 left-[8%] w-[280px] h-[280px] rounded-full bg-[#eaff00]/[0.04] blur-[130px]" />
+        <div className="absolute top-1/2 -right-24 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-blue-700/20 blur-[150px]" />
+        <div className="absolute bottom-0 right-[18%] w-[320px] h-[320px] rounded-full bg-cyan-500/12 blur-[140px]" />
+        <div className="absolute top-10 left-[8%] w-[280px] h-[280px] rounded-full bg-[#4fd8ff]/[0.04] blur-[130px]" />
       </div>
 
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -54,7 +54,7 @@ export default function ContactUs() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="mb-12 sm:mb-16 lg:mb-18"
         >
-          <h2 className="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-[112px] xl:text-[130px] font-black uppercase tracking-[-0.04em] leading-[0.94] bg-gradient-to-r from-[#6b21a8] via-[#a855f7] via-60% to-[#eaff00] bg-clip-text text-transparent select-none">
+          <h2 className="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-[112px] xl:text-[130px] font-black uppercase tracking-[-0.04em] leading-[0.94] bg-gradient-to-r from-[#0047c2] via-[#008cff] via-60% to-[#4fd8ff] bg-clip-text text-transparent select-none">
             GET IN TOUCH
           </h2>
         </motion.div>
@@ -84,9 +84,9 @@ export default function ContactUs() {
             <div className="pt-2 space-y-3">
               <a
                 href="mailto:support@kryvex.io"
-                className="group inline-flex items-center gap-3 text-sm text-zinc-300 hover:text-[#eaff00] transition-colors"
+                className="group inline-flex items-center gap-3 text-sm text-zinc-300 hover:text-[#4fd8ff] transition-colors"
               >
-                <span className="w-9 h-9 rounded-full bg-purple-950/50 border border-purple-400/30 flex items-center justify-center text-[#eaff00] group-hover:border-[#eaff00]/70 transition-colors">
+                <span className="w-9 h-9 rounded-full bg-slate-950/50 border border-sky-400/30 flex items-center justify-center text-[#4fd8ff] group-hover:border-[#4fd8ff]/70 transition-colors">
                   <HiOutlineMail className="w-4 h-4" />
                 </span>
                 <span className="font-mono text-xs sm:text-sm tracking-wide">
@@ -95,7 +95,7 @@ export default function ContactUs() {
               </a>
 
               <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-500">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#eaff00] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4fd8ff] animate-pulse" />
                 24/7 Desk Support · Fast Response
               </div>
             </div>
@@ -188,7 +188,7 @@ export default function ContactUs() {
                   type="submit"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-full bg-gradient-to-r from-[#7e22ce] via-[#a855f7] to-[#d946ef] hover:from-[#9333ea] hover:via-[#c026d3] hover:to-[#eaff00] text-white hover:text-[#07030e] text-xs font-bold uppercase tracking-[0.2em] shadow-[0_0_28px_rgba(168,85,247,0.5)] hover:shadow-[0_0_36px_rgba(234,255,0,0.45)] transition-all duration-300 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-full bg-gradient-to-r from-[#0047c2] via-[#008cff] to-[#4fd8ff] hover:from-[#008cff] hover:via-[#4fb4ff] hover:to-[#4fd8ff] text-white hover:text-[#02040a] text-xs font-bold uppercase tracking-[0.2em] shadow-[0_0_28px_rgba(0,140,255,0.5)] hover:shadow-[0_0_36px_rgba(79,216,255,0.45)] transition-all duration-300 cursor-pointer"
                 >
                   {sent ? (
                     <>
@@ -204,7 +204,7 @@ export default function ContactUs() {
                   <motion.span
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="text-xs font-mono text-[#eaff00]"
+                    className="text-xs font-mono text-[#4fd8ff]"
                   >
                     Thanks! Our team will reply shortly.
                   </motion.span>

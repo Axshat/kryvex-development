@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { AlertCircle, Activity, RefreshCw, Search, Filter, X, Calendar, User, FileText, ChevronDown, ChevronUp, Server, Clock, Globe, Database } from 'lucide-react';
 import api from '../../../services/api/axiosInstance';
 
@@ -114,7 +114,7 @@ export default function ActivityLogDashboard() {
 
   if (loading && !refreshing) {
     return (
-      <div className="min-h-screen bg-[#05070e] text-slate-200 flex items-center justify-center p-4 font-mono text-xs">
+      <div className="min-h-screen bg-none text-slate-200 flex items-center justify-center p-4 font-mono text-xs">
         <div className="nw-glass-card flex flex-col items-center gap-3 px-8 py-8 rounded-3xl border border-white/10">
           <div className="w-12 h-12 border-4 border-white/10 border-t-cyan-400 rounded-full animate-spin"></div>
           <p className="text-slate-400 font-bold uppercase tracking-widest mt-2">Loading activity logs...</p>
@@ -125,7 +125,7 @@ export default function ActivityLogDashboard() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#05070e] text-slate-200 flex items-center justify-center p-4 font-mono text-xs">
+      <div className="min-h-screen bg-none text-slate-200 flex items-center justify-center p-4 font-mono text-xs">
         <div className="nw-glass-card rounded-3xl border border-rose-500/30 p-6 sm:p-8 max-w-md w-full text-center">
           <AlertCircle className="w-10 h-10 text-rose-400 mx-auto mb-3" />
           <h3 className="text-base font-extrabold text-slate-100 mb-2">Error Loading Data</h3>
@@ -142,7 +142,7 @@ export default function ActivityLogDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#05070e] text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
+    <div className="min-h-screen bg-none text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
       <div className="relative max-w-[1600px] mx-auto space-y-6">
 
         {/* Slim Command Strip */}

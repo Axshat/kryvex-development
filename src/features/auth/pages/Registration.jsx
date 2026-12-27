@@ -40,7 +40,7 @@ const InputWrap = ({ children, className = "" }) => {
     <div
       ref={wrapRef}
       onClick={handleClick}
-      className={`flex items-center gap-2.5 h-[42px] border border-white/15 hover:border-purple-400/40 focus-within:border-[#eaff00]/80 focus-within:ring-2 focus-within:ring-purple-500/25 rounded-xl px-3 bg-black/60 transition-all cursor-text overflow-hidden ${className}`}
+      className={`flex items-center gap-2.5 h-[42px] border border-white/15 hover:border-[#4fd8ff]/40 focus-within:border-[#4fd8ff]/80 focus-within:ring-2 focus-within:ring-[#2f8bff]/25 rounded-xl px-3 bg-[#040916]/60 transition-all cursor-text overflow-hidden ${className}`}
     >
       {children}
     </div>
@@ -199,12 +199,12 @@ export default function Registration() {
         className="public-site relative min-h-screen flex flex-col justify-between overflow-x-hidden text-white"
         style={{
           background:
-            "linear-gradient(180deg, #000000 0%, #07030e 55%, #000000 100%)",
+            "linear-gradient(180deg, #040916 0%, #071329 55%, #040916 100%)",
         }}
       >
         <Link
           to="/"
-          className="fixed top-5 left-5 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 backdrop-blur-xl border border-purple-400/30 hover:border-[#eaff00]/70 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 hover:text-[#eaff00] transition-all duration-300"
+          className="fixed top-5 left-5 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#040916]/80 backdrop-blur-xl border border-[#4fd8ff]/30 hover:border-[#4fd8ff]/70 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 hover:text-[#4fd8ff] transition-all duration-300"
         >
           <HiOutlineArrowLeft className="w-3.5 h-3.5" />
           Home
@@ -217,7 +217,7 @@ export default function Registration() {
               className="absolute inset-0 opacity-20"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(168,85,247,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.22) 1px, transparent 1px)",
+                  "linear-gradient(rgba(79,216,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(79,216,255,0.12) 1px, transparent 1px)",
                 backgroundSize: "48px 48px",
                 maskImage:
                   "radial-gradient(ellipse at center, black 35%, transparent 80%)",
@@ -225,25 +225,25 @@ export default function Registration() {
                   "radial-gradient(ellipse at center, black 35%, transparent 80%)",
               }}
             />
-            <div className="absolute top-16 left-[10%] w-[420px] h-[420px] rounded-full bg-purple-600/20 blur-[140px]" />
-            <div className="absolute bottom-10 right-[10%] w-[420px] h-[420px] rounded-full bg-fuchsia-600/18 blur-[140px]" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#eaff00]/[0.05] blur-[130px]" />
+            <div className="absolute top-16 left-[10%] w-[420px] h-[420px] rounded-full bg-[#2f8bff]/20 blur-[140px]" />
+            <div className="absolute bottom-10 right-[10%] w-[420px] h-[420px] rounded-full bg-[#2f8bff]/18 blur-[140px]" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#4fd8ff]/[0.05] blur-[130px]" />
           </div>
 
           {/* Double-Panel Registration Card */}
-          <div className="relative z-10 w-full max-w-[1080px] rounded-[2rem] bg-[#0a0415]/95 backdrop-blur-2xl border border-purple-500/35 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col lg:flex-row">
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400/80 to-transparent z-30" />
-            <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#eaff00]/85 to-transparent blur-[1px] z-30" />
+          <div className="relative z-10 w-full max-w-[1080px] rounded-[2rem] bg-[#09132a]/95 backdrop-blur-2xl border border-[#2f8bff]/35 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col lg:flex-row">
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#4fd8ff]/80 to-transparent z-30" />
+            <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#4fd8ff]/85 to-transparent blur-[1px] z-30" />
 
             {/* Left Showcase Panel */}
-            <div className="hidden lg:flex lg:w-[42%] relative flex-col justify-between p-9 bg-black border-r border-purple-500/25 overflow-hidden">
+            <div className="hidden lg:flex lg:w-[42%] relative flex-col justify-between p-9 bg-black border-r border-[#2f8bff]/25 overflow-hidden">
               <div
                 className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-50"
                 style={{ backgroundImage: "url('/images/baner-image.png')" }}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-[#080312]/95" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-[#040916]/95" />
 
-              <div className="relative z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-950/70 border border-purple-400/30 w-fit text-[10px] font-mono uppercase tracking-[0.18em] text-[#eaff00]">
+              <div className="relative z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09132a]/70 border border-[#4fd8ff]/30 w-fit text-[10px] font-mono uppercase tracking-[0.18em] text-[#4fd8ff]">
                 <HiOutlineSparkles className="w-3.5 h-3.5" />
                 WEB3 ONBOARDING
               </div>
@@ -251,7 +251,7 @@ export default function Registration() {
               <div className="relative z-10 my-auto">
                 <h3 className="font-heading font-extrabold text-3xl leading-tight text-white mb-3">
                   Join the Crypto{" "}
-                  <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#4fd8ff] via-[#2f8bff] to-[#4fd8ff] bg-clip-text text-transparent">
                     Liquidity Revolution
                   </span>
                 </h3>
@@ -260,14 +260,14 @@ export default function Registration() {
                 </p>
               </div>
 
-              <div className="relative z-10 flex items-center justify-between pt-4 border-t border-purple-500/20 text-[11px] font-mono text-zinc-400">
+              <div className="relative z-10 flex items-center justify-between pt-4 border-t border-[#2f8bff]/20 text-[11px] font-mono text-zinc-400">
                 <span>AES-256 Encrypted</span>
-                <span className="text-[#eaff00]">60s Onboarding</span>
+                <span className="text-[#4fd8ff]">60s Onboarding</span>
               </div>
             </div>
 
             {/* Right Form Panel */}
-            <div className="relative w-full lg:w-[58%] flex flex-col justify-center p-5 sm:p-8 lg:px-10 lg:py-7 bg-[#0a0415]">
+            <div className="relative w-full lg:w-[58%] flex flex-col justify-center p-5 sm:p-8 lg:px-10 lg:py-7 bg-[#09132a]">
               <div className="w-full max-w-[560px] mx-auto">
                 {/* Header */}
                 <div className="text-center mb-5">
@@ -275,16 +275,16 @@ export default function Registration() {
                     <img
                       src="/logo.png"
                       alt="Logo"
-                      className="h-9 sm:h-10 w-auto object-contain drop-shadow-[0_0_14px_rgba(168,85,247,0.45)]"
+                      className="h-9 sm:h-10 w-auto object-contain drop-shadow-[0_0_14px_rgba(79,216,255,0.45)]"
                     />
                   </div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-400/30 text-[10px] font-mono uppercase tracking-[0.18em] text-[#eaff00] mb-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#eaff00] animate-pulse" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#09132a]/60 border border-[#4fd8ff]/30 text-[10px] font-mono uppercase tracking-[0.18em] text-[#4fd8ff] mb-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#4fd8ff] animate-pulse" />
                     New Trader Setup
                   </div>
                   <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
                     Create{" "}
-                    <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-[#4fd8ff] via-[#2f8bff] to-[#4fd8ff] bg-clip-text text-transparent">
                       Account
                     </span>
                   </h2>
@@ -632,7 +632,7 @@ export default function Registration() {
       {registrationSuccess && (
         <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#040916]/80 backdrop-blur-sm transition-opacity"
             onClick={handleSuccessClose}
           />
 

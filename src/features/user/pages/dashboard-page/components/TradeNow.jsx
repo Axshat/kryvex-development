@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "@/services/axiosInstance";
+import axios from "@/services/api/axiosInstance";
 import { useSelector, useDispatch } from "react-redux";
 import { makeTrade, resetState } from "../../../../../redux/tradeSlice";
 import { Zap, Clock, ArrowUpRight, Activity, ShieldCheck } from "lucide-react";

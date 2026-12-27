@@ -163,7 +163,7 @@ export default function Plans() {
       {loading ? (
         <Loader isLoading={loading} />
       ) : (
-        <div className="min-h-screen bg-[#05070e] p-4 sm:p-6 lg:p-8 text-slate-200 font-sans">
+        <div className="min-h-screen bg-none p-4 sm:p-6 lg:p-8 text-slate-200 font-sans">
           <div className="max-w-[1600px] mx-auto space-y-6">
             {/* Slim Command Strip */}
             <motion.div
@@ -218,7 +218,7 @@ export default function Plans() {
             )}
 
             {/* Horizontal Asymmetric Tier Showcase */}
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 w-full">
+            <div className={`grid gap-6 w-full ${plans?.length === 1 ? "grid-cols-1" : "grid-cols-1 xl:grid-cols-2"}`}>
               {plans?.map((plan) => {
                 if (!plan) return null;
 

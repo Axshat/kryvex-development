@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import { Landmark, Search, User, CreditCard, Building2, Hash, Pencil, Trash2, X } from "lucide-react";
@@ -147,7 +147,7 @@ export default function AdminBankDetails() {
           </div>
           <div className="bg-[#070b16] border border-white/10 rounded-3xl p-5 shadow-xl">
             <p className="text-[10px] uppercase tracking-wider text-muted font-bold">Filtered</p>
-            <p className="text-2xl font-black mt-1 text-gold">{filtered.length}</p>
+            <p className="text-2xl font-black mt-1 text-[#4fd8ff]">{filtered.length}</p>
           </div>
           <div className="bg-[#070b16] border border-white/10 rounded-3xl p-5 hidden sm:block shadow-xl">
             <p className="text-[10px] uppercase tracking-wider text-muted font-bold">Page</p>
@@ -196,7 +196,7 @@ export default function AdminBankDetails() {
                           </div>
                         </td>
                         <td className="py-3.5 px-5 border-r border-white/5 text-xs text-ink font-bold">{item.account_holder_name}</td>
-                        <td className="py-3.5 px-5 border-r border-white/5 text-xs font-black text-gold">
+                        <td className="py-3.5 px-5 border-r border-white/5 text-xs font-black text-[#4fd8ff]">
                           <div className="flex items-center gap-1.5">
                             <CreditCard size={13} className="text-muted" />
                             {item.account_number}
@@ -323,7 +323,7 @@ export default function AdminBankDetails() {
                     value={form.account_number}
                     onChange={handleFormChange("account_number")}
                     required
-                    className="w-full bg-[#060a14] border border-white/10 focus:border-bull-light rounded-2xl px-4 py-2.5 text-gold outline-none font-bold"
+                    className="w-full bg-[#060a14] border border-white/10 focus:border-bull-light rounded-2xl px-4 py-2.5 text-[#4fd8ff] outline-none font-bold"
                   />
                 </div>
                 <div>
@@ -372,7 +372,7 @@ export default function AdminBankDetails() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="flex-1 px-4 py-3 rounded-2xl bg-gradient-to-r from-bull via-bull-light to-gold text-abyss font-heading font-black text-xs uppercase tracking-wider disabled:opacity-50 transition-opacity border-none cursor-pointer"
+                    className="flex-1 px-4 py-3 rounded-2xl bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] text-abyss font-heading font-black text-xs uppercase tracking-wider disabled:opacity-50 transition-opacity border-none cursor-pointer"
                   >
                     {saving ? "Saving..." : "Save Changes"}
                   </button>

@@ -61,13 +61,13 @@ export default function Privacy() {
     <section
       style={{
         background:
-          "linear-gradient(180deg, #000000 0%, #07030e 50%, #000000 100%)",
+          "linear-gradient(180deg, #000000 0%, #02040a 50%, #000000 100%)",
       }}
       className="relative isolate min-h-screen pt-28 pb-24 text-white overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-24 left-[12%] w-[420px] h-[420px] rounded-full bg-purple-600/20 blur-[140px]" />
-        <div className="absolute bottom-10 right-[10%] w-[360px] h-[360px] rounded-full bg-[#eaff00]/[0.05] blur-[140px]" />
+        <div className="absolute -top-24 left-[12%] w-[420px] h-[420px] rounded-full bg-blue-600/20 blur-[140px]" />
+        <div className="absolute bottom-10 right-[10%] w-[360px] h-[360px] rounded-full bg-[#4fd8ff]/[0.05] blur-[140px]" />
       </div>
 
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
@@ -75,14 +75,14 @@ export default function Privacy() {
         <div className="mb-12">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-zinc-400 hover:text-[#eaff00] transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-zinc-400 hover:text-[#4fd8ff] transition-colors mb-6"
           >
             <HiOutlineArrowLeft className="w-4 h-4" />
             Back to Home
           </Link>
 
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-400/35 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#eaff00]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/60 border border-sky-400/35 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#4fd8ff]">
               <HiOutlineShieldCheck className="w-3.5 h-3.5" />
               Data &amp; Custody Protection
             </span>
@@ -93,7 +93,7 @@ export default function Privacy() {
 
           <h1 className="font-heading text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
             Privacy{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-sky-400 via-cyan-400 to-[#4fd8ff] bg-clip-text text-transparent">
               Policy
             </span>
           </h1>
@@ -106,8 +106,8 @@ export default function Privacy() {
         {/* Main 2-Column Layout */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Left TOC */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 rounded-2xl bg-[#090414]/90 border border-purple-500/25 p-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-purple-300 mb-4">
+          <aside className="lg:col-span-4 lg:sticky lg:top-28 rounded-2xl bg-[#050b18]/90 border border-blue-500/25 p-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-300 mb-4">
               Sections
             </p>
             <nav className="space-y-1.5">
@@ -120,7 +120,7 @@ export default function Privacy() {
                     onClick={() => setActiveId(s.id)}
                     className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-colors ${
                       active
-                        ? "bg-purple-500/20 text-[#eaff00] border border-[#eaff00]/35 font-semibold"
+                        ? "bg-blue-500/20 text-[#4fd8ff] border border-[#4fd8ff]/35 font-semibold"
                         : "text-zinc-400 hover:text-white hover:bg-white/[0.03]"
                     }`}
                   >
@@ -143,7 +143,7 @@ export default function Privacy() {
                 className="scroll-mt-28 rounded-2xl bg-[#07050c] border border-white/[0.08] p-6 sm:p-8"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="font-mono text-xs font-bold text-[#eaff00]">
+                  <span className="font-mono text-xs font-bold text-[#4fd8ff]">
                     {s.num}
                   </span>
                   <h2 className="font-heading text-xl sm:text-2xl font-bold text-white">
@@ -163,7 +163,7 @@ export default function Privacy() {
                   <ul className="space-y-2.5 text-sm leading-relaxed text-zinc-300/90">
                     {s.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-2.5">
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#eaff00] shrink-0" />
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#4fd8ff] shrink-0" />
                         <span>{b}</span>
                       </li>
                     ))}

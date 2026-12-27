@@ -24,7 +24,7 @@ const InputWrap = ({ children, className = "" }) => {
     <div
       ref={wrapRef}
       onClick={handleClick}
-      className={`flex items-center gap-3 border border-white/15 hover:border-purple-400/40 focus-within:border-[#eaff00]/80 focus-within:ring-2 focus-within:ring-purple-500/25 rounded-xl px-3.5 py-3 bg-black/60 transition-all cursor-text ${className}`}
+      className={`flex items-center gap-3 border border-white/15 hover:border-[#4fd8ff]/40 focus-within:border-[#4fd8ff]/80 focus-within:ring-2 focus-within:ring-[#2f8bff]/25 rounded-xl px-3.5 py-3 bg-[#040916]/60 transition-all cursor-text ${className}`}
     >
       {children}
     </div>
@@ -107,13 +107,13 @@ export default function Login() {
       className="public-site relative min-h-screen flex flex-col justify-between overflow-x-hidden text-white"
       style={{
         background:
-          "linear-gradient(180deg, #000000 0%, #07030e 55%, #000000 100%)",
+          "linear-gradient(180deg, #040916 0%, #071329 55%, #040916 100%)",
       }}
     >
       {/* Back to Home Pill */}
       <Link
         to="/"
-        className="fixed top-5 left-5 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 backdrop-blur-xl border border-purple-400/30 hover:border-[#eaff00]/70 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 hover:text-[#eaff00] transition-all duration-300"
+        className="fixed top-5 left-5 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#040916]/80 backdrop-blur-xl border border-[#4fd8ff]/30 hover:border-[#4fd8ff]/70 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 hover:text-[#4fd8ff] transition-all duration-300"
       >
         <HiOutlineArrowLeft className="w-3.5 h-3.5" />
         Home
@@ -127,7 +127,7 @@ export default function Login() {
             className="absolute inset-0 opacity-20"
             style={{
               backgroundImage:
-                "linear-gradient(rgba(168,85,247,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.22) 1px, transparent 1px)",
+                "linear-gradient(rgba(79,216,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(79,216,255,0.12) 1px, transparent 1px)",
               backgroundSize: "48px 48px",
               maskImage:
                 "radial-gradient(ellipse at center, black 35%, transparent 80%)",
@@ -135,16 +135,16 @@ export default function Login() {
                 "radial-gradient(ellipse at center, black 35%, transparent 80%)",
             }}
           />
-          <div className="absolute top-16 left-[12%] w-[420px] h-[420px] rounded-full bg-purple-600/20 blur-[140px]" />
-          <div className="absolute bottom-10 right-[10%] w-[420px] h-[420px] rounded-full bg-fuchsia-600/18 blur-[140px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#eaff00]/[0.05] blur-[130px]" />
+          <div className="absolute top-16 left-[12%] w-[420px] h-[420px] rounded-full bg-[#2f8bff]/20 blur-[140px]" />
+          <div className="absolute bottom-10 right-[10%] w-[420px] h-[420px] rounded-full bg-[#2f8bff]/18 blur-[140px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#4fd8ff]/[0.05] blur-[130px]" />
         </div>
 
         {/* ================= DOUBLE-PANEL MORPHING SLIDER AUTH CARD ================= */}
-        <div className="relative z-10 w-full max-w-[960px] md:min-h-[600px] rounded-[2rem] bg-[#0a0415]/95 backdrop-blur-2xl border border-purple-500/35 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col md:block">
+        <div className="relative z-10 w-full max-w-[960px] md:min-h-[600px] rounded-[2rem] bg-[#09132a]/95 backdrop-blur-2xl border border-[#2f8bff]/35 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col md:block">
           {/* Top Neon Laser Accent */}
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400/80 to-transparent z-30" />
-          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#eaff00]/85 to-transparent blur-[1px] z-30" />
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#4fd8ff]/80 to-transparent z-30" />
+          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#4fd8ff]/85 to-transparent blur-[1px] z-30" />
 
           {/* ================= SLIDING FORM PANEL (Smoothly Swaps Left <-> Right) ================= */}
           <motion.div
@@ -162,7 +162,7 @@ export default function Login() {
                 setIsFormFocused(false);
               }
             }}
-            className="w-full md:w-1/2 md:absolute md:inset-y-0 md:left-0 z-10 p-6 sm:p-10 flex flex-col justify-center bg-[#0a0415] max-md:!transform-none"
+            className="w-full md:w-1/2 md:absolute md:inset-y-0 md:left-0 z-10 p-6 sm:p-10 flex flex-col justify-center bg-[#09132a] max-md:!transform-none"
           >
             {/* Header */}
             <div className="text-center mb-6">
@@ -170,16 +170,16 @@ export default function Login() {
                 <img
                   src="/logo.png"
                   alt="Logo"
-                  className="h-11 w-auto object-contain drop-shadow-[0_0_14px_rgba(168,85,247,0.45)]"
+                  className="h-11 w-auto object-contain drop-shadow-[0_0_14px_rgba(79,216,255,0.45)]"
                 />
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-400/30 text-[10px] font-mono uppercase tracking-[0.18em] text-[#eaff00] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#eaff00] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#09132a]/60 border border-[#4fd8ff]/30 text-[10px] font-mono uppercase tracking-[0.18em] text-[#4fd8ff] mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4fd8ff] animate-pulse" />
                 {isSlideLocked ? "Locked · Filling Form" : "Member Access"}
               </div>
               <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
                 Welcome{" "}
-                <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#4fd8ff] via-[#2f8bff] to-[#4fd8ff] bg-clip-text text-transparent">
                   Back
                 </span>
               </h2>
@@ -212,12 +212,12 @@ export default function Login() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-[10px] font-mono font-bold text-purple-200/80 mb-1.5 uppercase tracking-[0.18em]"
+                  className="block text-[10px] font-mono font-bold text-[#b9eaff]/80 mb-1.5 uppercase tracking-[0.18em]"
                 >
                   Email or Username
                 </label>
                 <InputWrap>
-                  <User size={16} className="text-purple-400 shrink-0" />
+                  <User size={16} className="text-[#4fd8ff] shrink-0" />
                   <input
                     id="email"
                     name="email"
@@ -240,20 +240,20 @@ export default function Login() {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="password"
-                    className="block text-[10px] font-mono font-bold text-purple-200/80 uppercase tracking-[0.18em]"
+                    className="block text-[10px] font-mono font-bold text-[#b9eaff]/80 uppercase tracking-[0.18em]"
                   >
                     Password
                   </label>
                   <button
                     type="button"
                     onClick={handleForgotPass}
-                    className="text-xs font-mono font-semibold text-[#eaff00] hover:underline transition-colors cursor-pointer bg-transparent border-none"
+                    className="text-xs font-mono font-semibold text-[#4fd8ff] hover:underline transition-colors cursor-pointer bg-transparent border-none"
                   >
                     Forgot Password?
                   </button>
                 </div>
                 <InputWrap>
-                  <Lock size={16} className="text-purple-400 shrink-0" />
+                  <Lock size={16} className="text-[#4fd8ff] shrink-0" />
                   <input
                     id="password"
                     name="password"
@@ -267,7 +267,7 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={() => setShowPass(!showPass)}
-                    className="text-zinc-400 hover:text-[#eaff00] transition-colors cursor-pointer shrink-0 bg-transparent border-none"
+                    className="text-zinc-400 hover:text-[#4fd8ff] transition-colors cursor-pointer shrink-0 bg-transparent border-none"
                   >
                     {showPass ? <Eye size={16} /> : <EyeClosed size={16} />}
                   </button>
@@ -282,7 +282,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading || load}
-                className="w-full mt-2 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-gradient-to-r from-[#eaff00] via-lime-300 to-[#eaff00] text-black shadow-[0_0_25px_rgba(234,255,0,0.3)] hover:shadow-[0_0_35px_rgba(234,255,0,0.5)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border-none disabled:opacity-60"
+                className="w-full mt-2 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-gradient-to-r from-[#4fd8ff] via-[#2f8bff] to-[#4fd8ff] text-black shadow-[0_0_25px_rgba(79,216,255,0.3)] hover:shadow-[0_0_35px_rgba(79,216,255,0.5)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border-none disabled:opacity-60"
               >
                 {loading || load ? (
                   <Spinner />
@@ -296,12 +296,12 @@ export default function Login() {
             </form>
 
             {/* Footer Link */}
-            <div className="text-center mt-7 pt-5 border-t border-purple-500/20">
+            <div className="text-center mt-7 pt-5 border-t border-[#2f8bff]/20">
               <p className="text-zinc-400 text-xs sm:text-sm">
                 New to the protocol?{" "}
                 <Link
                   to="/registration"
-                  className="font-bold text-[#eaff00] hover:underline transition-colors"
+                  className="font-bold text-[#4fd8ff] hover:underline transition-colors"
                 >
                   Create Account
                 </Link>
@@ -318,15 +318,15 @@ export default function Login() {
               duration: 0.9,
               ease: [0.65, 0, 0.35, 1],
             }}
-            className="hidden md:flex md:w-1/2 md:absolute md:inset-y-0 md:left-0 z-20 flex-col justify-between p-9 bg-black border-l border-purple-500/25 overflow-hidden"
+            className="hidden md:flex md:w-1/2 md:absolute md:inset-y-0 md:left-0 z-20 flex-col justify-between p-9 bg-black border-l border-[#2f8bff]/25 overflow-hidden"
           >
             <div
               className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-50"
               style={{ backgroundImage: "url('/images/baner-image.png')" }}
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-[#080312]/95" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-[#040916]/95" />
 
-            <div className="relative z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-950/70 border border-purple-400/30 w-fit text-[10px] font-mono uppercase tracking-[0.18em] text-[#eaff00]">
+            <div className="relative z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09132a]/70 border border-[#4fd8ff]/30 w-fit text-[10px] font-mono uppercase tracking-[0.18em] text-[#4fd8ff]">
               <HiOutlineSparkles className="w-3.5 h-3.5" />
               Institutional Terminal
             </div>
@@ -334,7 +334,7 @@ export default function Login() {
             <div className="relative z-10 my-auto">
               <h3 className="font-heading font-extrabold text-3xl leading-tight text-white mb-3">
                 Access Your{" "}
-                <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#4fd8ff] via-[#2f8bff] to-[#4fd8ff] bg-clip-text text-transparent">
                   Crypto Vault
                 </span>
               </h3>
@@ -344,9 +344,9 @@ export default function Login() {
               </p>
             </div>
 
-            <div className="relative z-10 flex items-center justify-between pt-4 border-t border-purple-500/20 text-[11px] font-mono text-zinc-400">
+            <div className="relative z-10 flex items-center justify-between pt-4 border-t border-[#2f8bff]/20 text-[11px] font-mono text-zinc-400">
               <span>AES-256 Encrypted</span>
-              <span className="text-[#eaff00]">Sub-12ms Execution</span>
+              <span className="text-[#4fd8ff]">Sub-12ms Execution</span>
             </div>
           </motion.div>
         </div>

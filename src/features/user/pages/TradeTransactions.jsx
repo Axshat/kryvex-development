@@ -265,7 +265,7 @@ export default function TradeTransactions() {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-11 pl-10 pr-4 rounded-xl bg-black/35 border border-white/10 text-xs text-slate-100 outline-none focus:border-cyan-400/60 transition-all placeholder:text-slate-500 font-mono font-semibold"
+                className="w-full h-11 pl-10 pr-4 rounded-xl border border-white/10 text-xs text-slate-100 outline-none focus:border-cyan-400/60 transition-all placeholder:text-slate-500 font-mono font-semibold"
                 placeholder="Search by ID, Amount..."
               />
             </div>

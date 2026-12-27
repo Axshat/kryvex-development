@@ -25,7 +25,7 @@ const milestones = [
     ],
     icon: HiOutlineRocketLaunch,
     barBg: "from-[#1b0a33] via-[#2b1055] to-[#1f0b3a]",
-    barBorder: "border-purple-500/35",
+    barBorder: "border-blue-500/35",
     pose: "stand",
   },
   {
@@ -42,7 +42,7 @@ const milestones = [
     ],
     icon: HiOutlineCpuChip,
     barBg: "from-[#2d0f57] via-[#4c1d95] to-[#3b1270]",
-    barBorder: "border-purple-400/45",
+    barBorder: "border-sky-400/45",
     pose: "climb",
   },
   {
@@ -59,7 +59,7 @@ const milestones = [
     ],
     icon: HiOutlineShieldCheck,
     barBg: "from-[#4c1d95] via-[#6d28d9] to-[#581c87]",
-    barBorder: "border-purple-400/55",
+    barBorder: "border-sky-400/55",
     pose: "walk",
   },
   {
@@ -75,8 +75,8 @@ const milestones = [
       "One-click copy trading & earn vaults",
     ],
     icon: HiOutlineArrowsRightLeft,
-    barBg: "from-[#6d28d9] via-[#9333ea] to-[#7e22ce]",
-    barBorder: "border-fuchsia-400/60",
+    barBg: "from-[#6d28d9] via-[#008cff] to-[#0047c2]",
+    barBorder: "border-cyan-400/60",
     pose: "run",
   },
   {
@@ -92,8 +92,8 @@ const milestones = [
       "Full cross-chain Web3 trading ecosystem",
     ],
     icon: HiOutlineGlobeAlt,
-    barBg: "from-[#7e22ce] via-[#a855f7] to-[#c026d3]",
-    barBorder: "border-[#eaff00]/65",
+    barBg: "from-[#0047c2] via-[#008cff] to-[#4fb4ff]",
+    barBorder: "border-[#4fd8ff]/65",
     pose: "victory",
   },
 ];
@@ -101,8 +101,8 @@ const milestones = [
 /* Crisp Vector Climber Silhouettes Matching the 5 Reference Poses */
 function ClimberFigure({ pose, active }) {
   const colorClass = active
-    ? "text-[#eaff00] drop-shadow-[0_0_14px_rgba(234,255,0,0.8)]"
-    : "text-white/90 group-hover:text-[#eaff00] transition-colors duration-300";
+    ? "text-[#4fd8ff] drop-shadow-[0_0_14px_rgba(79,216,255,0.8)]"
+    : "text-white/90 group-hover:text-[#4fd8ff] transition-colors duration-300";
 
   if (pose === "stand") {
     return (
@@ -205,7 +205,7 @@ export default function Roadmap() {
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(168,85,247,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.16) 1px, transparent 1px)",
+              "linear-gradient(rgba(0,140,255,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(0,140,255,0.16) 1px, transparent 1px)",
             backgroundSize: "52px 52px",
             maskImage:
               "radial-gradient(ellipse at center, black 40%, transparent 85%)",
@@ -213,23 +213,23 @@ export default function Roadmap() {
               "radial-gradient(ellipse at center, black 40%, transparent 85%)",
           }}
         />
-        <div className="absolute top-10 right-[8%] w-[420px] h-[420px] rounded-full bg-purple-600/20 blur-[140px]" />
-        <div className="absolute bottom-10 left-[6%] w-[360px] h-[360px] rounded-full bg-fuchsia-600/14 blur-[140px]" />
-        <div className="absolute top-[22%] right-[16%] w-[240px] h-[240px] rounded-full bg-[#eaff00]/[0.08] blur-[120px]" />
+        <div className="absolute top-10 right-[8%] w-[420px] h-[420px] rounded-full bg-blue-600/20 blur-[140px]" />
+        <div className="absolute bottom-10 left-[6%] w-[360px] h-[360px] rounded-full bg-cyan-500/14 blur-[140px]" />
+        <div className="absolute top-[22%] right-[16%] w-[240px] h-[240px] rounded-full bg-[#4fd8ff]/[0.08] blur-[120px]" />
       </div>
 
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* ================= HEADER (Left-Aligned — Keeps Top-Right Completely Clear for Peak Step) ================= */}
         <div className="relative z-20 max-w-xl mb-10 lg:mb-0">
           <div className="inline-flex items-center gap-2.5 mb-3">
-            <span className="w-2.5 h-2.5 rotate-45 bg-[#eaff00] shadow-[0_0_12px_rgba(234,255,0,0.8)]" />
-            <span className="text-xs font-mono uppercase tracking-[0.22em] text-purple-200/90">
+            <span className="w-2.5 h-2.5 rotate-45 bg-[#4fd8ff] shadow-[0_0_12px_rgba(79,216,255,0.8)]" />
+            <span className="text-xs font-mono uppercase tracking-[0.22em] text-sky-200/90">
               Growth Trajectory
             </span>
           </div>
           <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-white">
             Trading{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-sky-400 via-cyan-400 to-[#4fd8ff] bg-clip-text text-transparent">
               Roadmap
             </span>
           </h2>
@@ -249,8 +249,8 @@ export default function Roadmap() {
                   onClick={() => setActive(m.id)}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.14em] border transition-all duration-300 cursor-pointer ${
                     isSelected
-                      ? "bg-[#eaff00] text-[#07030e] border-[#eaff00] shadow-[0_0_18px_rgba(234,255,0,0.45)]"
-                      : "bg-white/[0.03] text-zinc-400 border-purple-400/25 hover:border-purple-400/60 hover:text-white"
+                      ? "bg-[#4fd8ff] text-[#02040a] border-[#4fd8ff] shadow-[0_0_18px_rgba(79,216,255,0.45)]"
+                      : "bg-white/[0.03] text-zinc-400 border-sky-400/25 hover:border-sky-400/60 hover:text-white"
                   }`}
                 >
                   {m.quarter}
@@ -292,11 +292,11 @@ export default function Roadmap() {
                       <div
                         className={`rounded-xl px-3 py-2 text-center w-[174px] xl:w-[200px] border backdrop-blur-md transition-all duration-300 ${
                           isActive
-                            ? "bg-[#140828]/95 border-[#eaff00]/75 shadow-[0_10px_30px_rgba(234,255,0,0.2)] -translate-y-1"
-                            : "bg-[#090414]/90 border-purple-500/30 opacity-85 group-hover:opacity-100"
+                            ? "bg-[#140828]/95 border-[#4fd8ff]/75 shadow-[0_10px_30px_rgba(79,216,255,0.2)] -translate-y-1"
+                            : "bg-[#050b18]/90 border-blue-500/30 opacity-85 group-hover:opacity-100"
                         }`}
                       >
-                        <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#eaff00] mb-0.5">
+                        <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#4fd8ff] mb-0.5">
                           {step.quarter}
                         </span>
                         <p className="text-[11px] leading-snug text-zinc-200">
@@ -308,19 +308,19 @@ export default function Roadmap() {
                       <div className="flex flex-col items-center my-0.5">
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            isActive ? "bg-[#eaff00]" : "bg-purple-400/70"
+                            isActive ? "bg-[#4fd8ff]" : "bg-sky-400/70"
                           }`}
                         />
                         <span
                           className={`w-[1.5px] h-6 border-l border-dashed ${
                             isActive
-                              ? "border-[#eaff00]/85"
-                              : "border-purple-400/50"
+                              ? "border-[#4fd8ff]/85"
+                              : "border-sky-400/50"
                           }`}
                         />
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            isActive ? "bg-[#eaff00]" : "bg-purple-400/70"
+                            isActive ? "bg-[#4fd8ff]" : "bg-sky-400/70"
                           }`}
                         />
                       </div>
@@ -329,7 +329,7 @@ export default function Roadmap() {
                     {/* Silhouette Climber Standing / Climbing / Running / Victory on the Step */}
                     <div className="relative -mb-1">
                       {idx === 4 && (
-                        <span className="pointer-events-none absolute -inset-4 rounded-full bg-[#eaff00]/20 blur-xl" />
+                        <span className="pointer-events-none absolute -inset-4 rounded-full bg-[#4fd8ff]/20 blur-xl" />
                       )}
                       <ClimberFigure pose={step.pose} active={isActive} />
                     </div>
@@ -339,13 +339,13 @@ export default function Roadmap() {
                   <div
                     className={`relative h-[88px] rounded-tl-xl flex items-center justify-between px-6 sm:px-7 bg-gradient-to-r ${step.barBg} border-t border-l ${
                       isActive
-                        ? "border-[#eaff00]/80 shadow-[0_-6px_32px_rgba(234,255,0,0.18)]"
+                        ? "border-[#4fd8ff]/80 shadow-[0_-6px_32px_rgba(79,216,255,0.18)]"
                         : `${step.barBorder} opacity-90 hover:opacity-100`
                     } transition-all duration-300 overflow-hidden`}
                   >
                     {/* Active Left Vertical Neon Accent Bar */}
                     <span
-                      className={`pointer-events-none absolute inset-y-0 left-0 w-1 transition-opacity duration-300 bg-gradient-to-b from-[#eaff00] via-fuchsia-400 to-purple-500 ${
+                      className={`pointer-events-none absolute inset-y-0 left-0 w-1 transition-opacity duration-300 bg-gradient-to-b from-[#4fd8ff] via-cyan-400 to-blue-500 ${
                         isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
                       }`}
                     />
@@ -354,7 +354,7 @@ export default function Roadmap() {
                     {isActive && (
                       <motion.span
                         layoutId="roadmapActiveRim"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#eaff00] via-fuchsia-300 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#4fd8ff] via-cyan-300 to-transparent"
                       />
                     )}
 
@@ -363,8 +363,8 @@ export default function Roadmap() {
                       <div
                         className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center border-2 shadow-lg transition-all duration-300 ${
                           isActive
-                            ? "bg-[#eaff00] text-[#07030e] border-white scale-110 shadow-[0_0_22px_rgba(234,255,0,0.65)]"
-                            : "bg-[#0c051a] text-purple-200 border-purple-300/60 group-hover:border-[#eaff00]"
+                            ? "bg-[#4fd8ff] text-[#02040a] border-white scale-110 shadow-[0_0_22px_rgba(79,216,255,0.65)]"
+                            : "bg-[#0c051a] text-sky-200 border-sky-300/60 group-hover:border-[#4fd8ff]"
                         }`}
                       >
                         <StepIcon className="w-5 h-5" />
@@ -376,7 +376,7 @@ export default function Roadmap() {
                         </h3>
                         <p
                           className={`font-heading text-xs xl:text-sm font-semibold leading-tight ${
-                            isActive ? "text-[#eaff00]" : "text-purple-200/85"
+                            isActive ? "text-[#4fd8ff]" : "text-sky-200/85"
                           }`}
                         >
                           {step.subtitle}
@@ -388,7 +388,7 @@ export default function Roadmap() {
                     <span
                       className={`relative z-10 hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.16em] border ${
                         isActive
-                          ? "bg-black/50 border-[#eaff00]/65 text-[#eaff00]"
+                          ? "bg-black/50 border-[#4fd8ff]/65 text-[#4fd8ff]"
                           : "bg-black/25 border-white/15 text-zinc-300"
                       }`}
                     >
@@ -420,7 +420,7 @@ export default function Roadmap() {
                 transition={{ duration: 0.45, delay: step.id * 0.06 }}
                 className={`w-full text-left rounded-2xl bg-gradient-to-r ${step.barBg} border p-4 sm:p-5 transition-all duration-300 ${
                   isActive
-                    ? "border-[#eaff00]/75 shadow-[0_10px_30px_rgba(168,85,247,0.3)]"
+                    ? "border-[#4fd8ff]/75 shadow-[0_10px_30px_rgba(0,140,255,0.3)]"
                     : `${step.barBorder} opacity-90`
                 }`}
               >
@@ -429,14 +429,14 @@ export default function Roadmap() {
                     <div
                       className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center border-2 ${
                         isActive
-                          ? "bg-[#eaff00] text-black border-white"
-                          : "bg-[#0c051a] text-purple-200 border-purple-300/60"
+                          ? "bg-[#4fd8ff] text-black border-white"
+                          : "bg-[#0c051a] text-sky-200 border-sky-300/60"
                       }`}
                     >
                       <StepIcon className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#eaff00]">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#4fd8ff]">
                         {step.quarter} · {step.status}
                       </span>
                       <h3 className="font-heading text-base font-bold text-white leading-snug">
@@ -465,13 +465,13 @@ export default function Roadmap() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.28 }}
-              className="relative rounded-2xl bg-[#0b0416]/85 backdrop-blur-xl border border-purple-500/30 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-[0_16px_50px_rgba(168,85,247,0.14)]"
+              className="relative rounded-2xl bg-[#050b18]/85 backdrop-blur-xl border border-blue-500/30 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-[0_16px_50px_rgba(0,140,255,0.14)]"
             >
-              <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#eaff00]/70 to-transparent" />
+              <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#4fd8ff]/70 to-transparent" />
 
               <div className="shrink-0">
-                <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#eaff00]">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#eaff00]" />
+                <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#4fd8ff]">
+                  <span className="w-1.5 h-1.5 rotate-45 bg-[#4fd8ff]" />
                   {current.quarter} · {current.status}
                 </span>
                 <h4 className="font-heading text-lg sm:text-xl font-bold text-white mt-0.5">
@@ -485,7 +485,7 @@ export default function Roadmap() {
                     key={item}
                     className="flex items-start gap-2 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-2.5"
                   >
-                    <HiOutlineCheckCircle className="w-4 h-4 text-[#eaff00] shrink-0 mt-0.5" />
+                    <HiOutlineCheckCircle className="w-4 h-4 text-[#4fd8ff] shrink-0 mt-0.5" />
                     <span className="text-xs text-zinc-200 leading-snug">
                       {item}
                     </span>

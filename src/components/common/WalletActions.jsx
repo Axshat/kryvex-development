@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaArrowAltCircleUp, FaArrowAltCircleDown } from 'react-icons/fa';
 import ActionButton from './ActionButton';
 

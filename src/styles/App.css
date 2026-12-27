@@ -112,10 +112,10 @@
 }
 
 .tree li a {
-  border: 1px solid #ccc;
+  border: 1px solid #1c4a8a;
   padding: 5px 10px;
   text-decoration: none;
-  color: #666;
+  color: #9db4d0;
   font-family: Arial, Verdana, Tahoma;
   font-size: 11px;
   display: inline-block;
@@ -125,16 +125,16 @@
 
 .tree li a:hover,
 .tree li a:hover + ul li a {
-  background: #c8e4f8;
-  color: #000;
-  border: 1px solid #94a0b4;
+  background: #0e1d3d;
+  color: #eaf6ff;
+  border: 1px solid #4fd8ff;
 }
 
 .tree li a:hover + ul li::after,
 .tree li a:hover + ul li::before,
 .tree li a:hover + ul::before,
 .tree li a:hover + ul ul::before {
-  border-color: #94a0b4;
+  border-color: #4fd8ff;
 }
 
 @keyframes spin {
@@ -157,52 +157,52 @@
   animation: spin 5s linear infinite;
 }
 .liquid::before {
-  background-color: #44a0eb;
+  background-color: #008cff;
   border-radius: 40%;
   animation-delay: 1.8s;
 }
 .liquid::after {
-  background-color: #000;
+  background-color: #02040a;
   border-radius: 45%;
   animation-delay: 2s;
 }
 
 
 .bg-thead {
- background-color: #045da3;
-    border-bottom: 1px solid #46b9ea;
-    color: white;
+  background-color: #0047c2;
+  border-bottom: 1px solid #4fd8ff;
+  color: white;
 }
 
 .primeryBg {
-  background-color: #1f2937;
+  background-color: #09132a;
   color: white;
 }
 .primerysub {
-  background-color: #111827;
+  background-color: #050b18;
 }
 .subtext {
-  color: #9ca3af;
+  color: #8fa6c4;
 }
 .tableBg {
-  background-color: #1e1e1e;
+  background-color: #081122;
   color: white;
 }
 
 /***** Admin Dark Theme Variables **********/
 
 .admin-dark {
-  --admin-thead-bg: #1f2937;
-  --admin-thead-border: #374151;
+  --admin-thead-bg: #0e1d3d;
+  --admin-thead-border: #1c3a6b;
   --admin-thead-color: #ffffff;
 
-  --admin-primary-bg: #111827;
+  --admin-primary-bg: #050b18;
   --admin-primary-color: #ffffff;
 
-  --admin-sub-bg: #1e1e1e;
-  --admin-subtext-color: #9ca3af;
+  --admin-sub-bg: #09132a;
+  --admin-subtext-color: #8fa6c4;
 
-  --admin-table-bg: #1e1e1e;
+  --admin-table-bg: #081122;
   --admin-table-color: #ffffff;
 }
 
@@ -412,10 +412,10 @@
 
 @keyframes glowPulse {
   0%, 100% {
-    box-shadow: 0 0 5px rgba(0, 245, 195, 0.3);
-  }   
+    box-shadow: 0 0 5px rgba(79, 216, 255, 0.3);
+  }
   50% {
-    box-shadow: 0 0 20px rgba(0, 245, 195, 0.5);
+    box-shadow: 0 0 20px rgba(79, 216, 255, 0.55);
   }
 }
 
@@ -439,12 +439,12 @@
 @keyframes neonPulse {
   0%, 100% {
     opacity: 0.2;
-    filter: drop-shadow(0 0 0px #00f0ff);
+    filter: none;
     transform: scale(0.95);
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 8px #00f0ff) drop-shadow(0 0 16px #00f0ff);
+    filter: drop-shadow(0 0 8px #4fd8ff) drop-shadow(0 0 16px #008cff);
     transform: scale(1.1);
   }
 }

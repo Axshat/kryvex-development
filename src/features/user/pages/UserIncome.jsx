@@ -142,7 +142,7 @@ const StatBox = ({ label, value, formatter, accent, delay = 0 }) => (
   <motion.div
     whileHover={{ y: -3, scale: 1.03 }}
     transition={{ type: "spring", stiffness: 300, damping: 18 }}
-    className="bg-black/30 border border-white/10 hover:border-cyan-400/40 rounded-xl px-3 py-3 text-center min-w-0 transition-colors"
+    className="border border-white/10 hover:border-cyan-400/40 rounded-xl px-3 py-3 text-center min-w-0 transition-colors"
   >
     <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-bold mb-1.5">
       {label}
@@ -164,7 +164,7 @@ const LimitGauge = ({ title, caption, percent, earned, limit, left, delay = 0 })
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true, amount: 0.3 }}
     transition={{ type: "spring", stiffness: 90, damping: 16, delay }}
-    className="bg-black/25 border border-white/10 rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
+    className="border border-white/10 rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
   >
     {/* Title */}
     <div className="lg:col-span-3 min-w-0">
@@ -475,7 +475,7 @@ export default function UserIncome() {
                         animate={{ opacity: 1, scale: 1, rotate: 0 }}
                         transition={{ type: "spring", stiffness: 150, damping: 12, delay: 0.5 }}
                         whileHover={{ scale: 1.06, y: -4 }}
-                        className="rounded-2xl bg-black/35 border border-white/10 p-5 text-center w-full sm:w-auto sm:min-w-[150px]"
+                        className="rounded-2xl border border-white/10 p-5 text-center w-full sm:w-auto sm:min-w-[150px]"
                       >
                         <motion.div
                           animate={{ scale: [1, 1.25, 1], rotate: [0, -10, 10, 0] }}
@@ -606,7 +606,7 @@ export default function UserIncome() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.4 + idx * 0.1, type: "spring", stiffness: 120, damping: 16 }}
                           whileHover={{ x: -5, scale: 1.02 }}
-                          className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-black/30 border border-white/10 hover:border-cyan-400/40 transition-colors"
+                          className="flex items-center justify-between gap-3 p-4 rounded-2xl border border-white/10 hover:border-cyan-400/40 transition-colors"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="w-8 h-8 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-cyan-400 shrink-0">
@@ -689,7 +689,7 @@ export default function UserIncome() {
                                 damping: 16,
                               }}
                               whileHover={{ x: -4 }}
-                              className="flex-1 min-h-0 flex flex-col justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/25 hover:bg-white/[0.06] border border-white/10 transition-colors"
+                              className="flex-1 min-h-0 flex flex-col justify-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-white/[0.06] border border-white/10 transition-colors"
                             >
                               <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-2 min-w-0">

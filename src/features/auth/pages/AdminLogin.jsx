@@ -51,12 +51,12 @@ export default function AdminLogin() {
       className="public-site relative min-h-screen flex flex-col justify-between overflow-x-hidden text-white"
       style={{
         background:
-          "linear-gradient(180deg, #000000 0%, #07030e 55%, #000000 100%)",
+          "linear-gradient(180deg, #040916 0%, #071329 55%, #040916 100%)",
       }}
     >
       <Link
         to="/"
-        className="fixed top-5 left-5 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 backdrop-blur-xl border border-purple-400/30 hover:border-[#eaff00]/70 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 hover:text-[#eaff00] transition-all duration-300"
+        className="fixed top-5 left-5 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#040916]/80 backdrop-blur-xl border border-[#4fd8ff]/30 hover:border-[#4fd8ff]/70 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 hover:text-[#4fd8ff] transition-all duration-300"
       >
         <HiOutlineArrowLeft className="w-3.5 h-3.5" />
         Home
@@ -69,7 +69,7 @@ export default function AdminLogin() {
             className="absolute inset-0 opacity-20"
             style={{
               backgroundImage:
-                "linear-gradient(rgba(168,85,247,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.22) 1px, transparent 1px)",
+                "linear-gradient(rgba(79,216,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(79,216,255,0.12) 1px, transparent 1px)",
               backgroundSize: "48px 48px",
               maskImage:
                 "radial-gradient(ellipse at center, black 35%, transparent 80%)",
@@ -77,31 +77,31 @@ export default function AdminLogin() {
                 "radial-gradient(ellipse at center, black 35%, transparent 80%)",
             }}
           />
-          <div className="absolute top-16 left-[12%] w-[420px] h-[420px] rounded-full bg-purple-600/20 blur-[140px]" />
-          <div className="absolute bottom-10 right-[10%] w-[420px] h-[420px] rounded-full bg-fuchsia-600/18 blur-[140px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#eaff00]/[0.05] blur-[130px]" />
+          <div className="absolute top-16 left-[12%] w-[420px] h-[420px] rounded-full bg-[#2f8bff]/20 blur-[140px]" />
+          <div className="absolute bottom-10 right-[10%] w-[420px] h-[420px] rounded-full bg-[#2f8bff]/18 blur-[140px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#4fd8ff]/[0.05] blur-[130px]" />
         </div>
 
-        <div className="relative z-10 w-full max-w-md rounded-[2rem] p-7 sm:p-10 bg-[#0a0415]/95 backdrop-blur-2xl border border-purple-500/35 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden">
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400/80 to-transparent z-30" />
-          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#eaff00]/85 to-transparent blur-[1px] z-30" />
+        <div className="relative z-10 w-full max-w-md rounded-[2rem] p-7 sm:p-10 bg-[#09132a]/95 backdrop-blur-2xl border border-[#2f8bff]/35 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden">
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#4fd8ff]/80 to-transparent z-30" />
+          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#4fd8ff]/85 to-transparent blur-[1px] z-30" />
 
           {/* Header */}
-          <div className="text-center pb-6 mb-6 border-b border-purple-500/20">
+          <div className="text-center pb-6 mb-6 border-b border-[#2f8bff]/20">
             <div className="flex items-center justify-center gap-3 mb-4">
               <img
                 src="/logo.png"
                 alt="Logo"
-                className="h-10 w-auto object-contain drop-shadow-[0_0_14px_rgba(168,85,247,0.45)]"
+                className="h-10 w-auto object-contain drop-shadow-[0_0_14px_rgba(79,216,255,0.45)]"
               />
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-purple-950/60 border border-purple-400/30 text-[#eaff00] mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-[#09132a]/60 border border-[#4fd8ff]/30 text-[#4fd8ff] mb-3">
               <ShieldAlert className="w-3.5 h-3.5" />
               Restricted Access
             </div>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Admin{" "}
-              <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#4fd8ff] via-[#2f8bff] to-[#4fd8ff] bg-clip-text text-transparent">
                 Portal
               </span>
             </h2>

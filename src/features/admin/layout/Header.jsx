@@ -68,7 +68,7 @@ export const Header = ({ setSidebarOpen, PageName }) => {
 
               {/* User Avatar */}
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-r from-bull via-bull-light to-gold flex items-center justify-center shadow-lg text-abyss font-black text-xs font-heading">
+                <div className="w-9 h-9 rounded-2xl bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] flex items-center justify-center shadow-lg text-abyss font-black text-xs font-heading">
                   A
                 </div>
                 <div className="hidden sm:block">
@@ -113,7 +113,7 @@ export const HeaderSimple = ({ setSidebarOpen, PageName }) => {
             </button>
 
             <div className="flex items-center gap-2 lg:hidden">
-              <div className="w-6 h-6 rounded-xl bg-gradient-to-r from-bull to-gold flex items-center justify-center text-abyss font-black text-[10px]">
+              <div className="w-6 h-6 rounded-xl bg-gradient-to-r from-bull to-[#2f8bff] flex items-center justify-center text-abyss font-black text-[10px]">
                 A
               </div>
               <span className="text-ink text-xs font-mono font-bold">{PageName}</span>
@@ -125,7 +125,7 @@ export const HeaderSimple = ({ setSidebarOpen, PageName }) => {
                 <span className="absolute top-1.5 right-1.5 block h-1.5 w-1.5 rounded-full bg-bull-light" />
               </button>
 
-              <div className="w-7 h-7 rounded-xl bg-gradient-to-r from-bull to-gold flex items-center justify-center text-abyss font-bold text-xs">
+              <div className="w-7 h-7 rounded-xl bg-gradient-to-r from-bull to-[#2f8bff] flex items-center justify-center text-abyss font-bold text-xs">
                 AD
               </div>
             </div>

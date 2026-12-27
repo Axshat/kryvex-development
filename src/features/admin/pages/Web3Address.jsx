@@ -98,7 +98,7 @@ const Web3Address = () => {
         .vyx-w3-fade { animation: vyxFadeUp 0.4s ease both; }
       `}</style>
 
-      <div className="vyx-w3 min-h-screen p-4 sm:p-6 lg:p-8 bg-[#05070e] text-slate-200">
+      <div className="vyx-w3 min-h-screen p-4 sm:p-6 lg:p-8 bg-none text-slate-200">
         <div className="relative max-w-[1400px] mx-auto space-y-6 vyx-w3-fade">
 
           {/* Hero Header */}

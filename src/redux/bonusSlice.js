@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "../services/axiosInstance";
+import axios from "../services/api/axiosInstance";
 // Change this as needed
 
 // Fetch all bonuses
@@ -15,7 +15,7 @@ export const fetchBonuses = createAsyncThunk(
 export const createBonus = createAsyncThunk(
   "bonuses/createBonus",
   async (bonusData) => {
-    const response = await axios.post(`${BASEURL}/bonus`, bonusData);
+    const response = await axios.post(`/bonus`, bonusData);
     return response.data;
   }
 );
@@ -44,7 +44,7 @@ export const updateBonus = createAsyncThunk(
 export const deleteBonus = createAsyncThunk(
   "bonuses/deleteBonus",
   async (id) => {
-    await axios.delete(`${BASEURL}/bonus/${id}`);
+    await axios.delete(`/bonus/${id}`);
     return id;
   }
 );
@@ -88,10 +88,10 @@ const bonusesSlice = createSlice({
         state.error = action.error.message;
       })
 
-      .addCase(claimBonus.pending, (state, action) => {
+      .addCase(claimBonus.pending, (state) => {
         state.loading = true;
       })
-      .addCase(claimBonus.fulfilled, (state, action) => {
+      .addCase(claimBonus.fulfilled, (state) => {
         state.loading = false;
         state.message = "Bonus has been claimed";
       })
@@ -100,7 +100,7 @@ const bonusesSlice = createSlice({
         state.error = action.error.error;
       })
 
-      .addCase(updateBonus.pending, (state, action) => {
+      .addCase(updateBonus.pending, (state) => {
         state.loading = true;
       })
       // Update

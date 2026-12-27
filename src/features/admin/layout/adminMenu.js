@@ -1,11 +1,11 @@
 import {
- DollarSign, 
-  Folder, 
-  Heart, 
-  Home, 
-  QrCode, 
-  Scroll, 
-  Trophy, 
+  DollarSign,
+  Folder,
+  Heart,
+  Home,
+  QrCode,
+  Scroll,
+  Trophy,
   User,
   Users,
   BarChart3,
@@ -29,14 +29,14 @@ import {
 const Salaries = [
   { name: "Salary Analysis", to: "/admin/salary-analysis", icon: BarChart3, current: true },
   { name: "Today Salary", to: "/admin/salary-today", icon: Calendar, current: false },
-  { name: "Transactions", to: "/admin/salary-transactions", icon: CreditCard, current: false },
+  { name: "Salary Transactions", to: "/admin/salary-transactions", icon: CreditCard, current: false },
 ];
 
 const Requests = [
   { name: "Withdrawal", to: "/admin/withdrawals", icon: Download, current: true },
   { name: "ROI Withdrawal", to: "/admin/roi-request", icon: TrendingDown, current: false },
-  { name: "Deposite", to: "/admin/deposits", icon: Upload, current: false },
-  { name: "TopUp", to: "/admin/topup", icon: Plus, current: false },
+  { name: "Deposit", to: "/admin/deposits", icon: Upload, current: false },
+  { name: "Top Up", to: "/admin/topup", icon: Plus, current: false },
 ];
 
 
@@ -50,13 +50,13 @@ export const adminMenu = [
   { name: "TTO", to: "/admin/tto", icon: Award, current: false, submenu: [] },
   { name: "Income", to: "/admin/income", icon: DollarSign, current: false, submenu: [] },
   { name: "Rewards", to: "/admin/reward-plans", icon: Trophy, current: false, submenu: [] },
-  { name: "Salary Transactions", to: "/admin/salary-transactions", icon: Heart, current: false, submenu:[] },
+  { name: "Salary Transactions", to: "/admin/salary-transactions", icon: Heart, current: false, submenu: [] },
   { name: "Reports", to: "/admin/reports", icon: Scroll, current: false, submenu: [] },
   { name: "Fund Transfer History", to: "/admin/transfers", icon: ArrowRightLeft, current: false, submenu: [] },
-  { name: "QR setting", to: "/admin/web3", icon: QrCode, current: false, submenu: [] },
+  { name: "QR Setting", to: "/admin/web3", icon: QrCode, current: false, submenu: [] },
   { name: "Transactions", to: "/admin/pending-withdrawal-request", icon: CreditCard, current: false, submenu: Requests },
   { name: "General", to: "/admin/settings", icon: Settings, current: false, submenu: [] },
-  { name: "create notification", to: "/admin/notifications", icon: Bell, current: false, submenu: [] },
-  { name: "notification list", to: "/admin/notification/list", icon: BellRing, current: false, submenu: [] },
+  { name: "Create Notification", to: "/admin/notifications", icon: Bell, current: false, submenu: [] },
+  { name: "Notification List", to: "/admin/notification/list", icon: BellRing, current: false, submenu: [] },
   { name: "Activities", to: "/admin/activity", icon: BellRing, current: false, submenu: [] },
 ];

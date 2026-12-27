@@ -293,7 +293,7 @@ const Users = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#05070e] p-4 sm:p-6 lg:p-8 text-slate-200 font-sans antialiased">
+    <div className="min-h-screen bg-none p-4 sm:p-6 lg:p-8 text-slate-200 font-sans antialiased">
       <div className="max-w-[1600px] mx-auto space-y-5">
 
         {/* Slim Command Strip */}

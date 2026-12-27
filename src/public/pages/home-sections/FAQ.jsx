@@ -35,8 +35,8 @@ function FAQItem({ item, isOpen, onClick, index }) {
       transition={{ duration: 0.45, delay: index * 0.06 }}
       className={`group rounded-2xl border transition-all duration-300 ${
         isOpen
-          ? "bg-[#0d0718]/95 border-purple-500/45 shadow-[0_14px_45px_rgba(124,58,237,0.18)]"
-          : "bg-[#080510]/90 border-white/[0.08] hover:border-purple-500/30 hover:bg-[#0b0615]"
+          ? "bg-[#0d0718]/95 border-blue-500/45 shadow-[0_14px_45px_rgba(124,58,237,0.18)]"
+          : "bg-[#080510]/90 border-white/[0.08] hover:border-blue-500/30 hover:bg-[#0b0615]"
       }`}
     >
       <button
@@ -50,8 +50,8 @@ function FAQItem({ item, isOpen, onClick, index }) {
           <span
             className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center border transition-all duration-300 ${
               isOpen
-                ? "bg-purple-600/20 border-purple-400/50 text-[#eaff00] shadow-[0_0_18px_rgba(139,92,246,0.35)]"
-                : "bg-purple-950/35 border-purple-500/20 text-purple-400 group-hover:border-purple-400/40 group-hover:text-purple-300"
+                ? "bg-blue-600/20 border-sky-400/50 text-[#4fd8ff] shadow-[0_0_18px_rgba(139,92,246,0.35)]"
+                : "bg-slate-950/35 border-blue-500/20 text-sky-400 group-hover:border-sky-400/40 group-hover:text-sky-300"
             }`}
           >
             <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5">
@@ -88,8 +88,8 @@ function FAQItem({ item, isOpen, onClick, index }) {
           transition={{ duration: 0.28, ease: "easeInOut" }}
           className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center border transition-all duration-300 ${
             isOpen
-              ? "bg-gradient-to-br from-[#7c3aed] via-[#8b5cf6] to-[#a855f7] border-purple-300/40 text-white shadow-[0_0_20px_rgba(139,92,246,0.7)]"
-              : "bg-white/[0.03] border-white/15 text-zinc-400 group-hover:border-purple-400/45 group-hover:text-purple-200"
+              ? "bg-gradient-to-br from-[#7c3aed] via-[#8b5cf6] to-[#008cff] border-sky-300/40 text-white shadow-[0_0_20px_rgba(139,92,246,0.7)]"
+              : "bg-white/[0.03] border-white/15 text-zinc-400 group-hover:border-sky-400/45 group-hover:text-sky-200"
           }`}
         >
           <HiChevronDown className="w-5 h-5" />
@@ -132,8 +132,8 @@ export default function FAQ() {
     >
       {/* Subtle Ambient Cosmic Glows */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[280px] rounded-full bg-purple-600/18 blur-[140px]" />
-        <div className="absolute bottom-0 right-[12%] w-[320px] h-[320px] rounded-full bg-fuchsia-600/10 blur-[140px]" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[280px] rounded-full bg-blue-600/18 blur-[140px]" />
+        <div className="absolute bottom-0 right-[12%] w-[320px] h-[320px] rounded-full bg-cyan-500/10 blur-[140px]" />
       </div>
 
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -145,14 +145,14 @@ export default function FAQ() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-14"
         >
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-purple-400 mb-3">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-sky-400 mb-3">
             FAQs
           </p>
 
           <h2 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-white">
             Frequently Asked
             <br />
-            <span className="bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#c084fc] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#8b5cf6] via-[#008cff] to-[#c084fc] bg-clip-text text-transparent">
               Questions
             </span>
           </h2>

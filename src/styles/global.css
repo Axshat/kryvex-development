@@ -7,33 +7,41 @@
    ============================================================================ */
 :root {
   /* Core Surfaces */
-  --nw-bg-primary: #05070e;
-  --nw-bg-secondary: #090d1a;
-  --nw-bg-card: #0f1526;
-  --nw-bg-elevated: #161e35;
-  --nw-bg-glass: rgba(15, 21, 38, 0.72);
+  --nw-bg-primary: #02040a;
+  --nw-bg-secondary: #050b18;
+  --nw-bg-card: #09132a;
+  --nw-bg-elevated: #0e1d3d;
+  --nw-bg-glass: rgba(9, 19, 42, 0.72);
 
-  /* Brand & Crypto Accents (Electric Ice Cyan + Royal Indigo + Imperial Gold — Zero Green) */
-  --nw-accent-primary: #22d3ee;
-  --nw-accent-primary-rgb: 34, 211, 238;
-  --nw-accent-secondary: #6366f1;
-  --nw-accent-secondary-rgb: 99, 102, 241;
-  --nw-accent-tertiary: #f59e0b;
-  --nw-accent-tertiary-rgb: 245, 158, 11;
+  /* Brand & Crypto Accents */
+  --nw-accent-primary: #4fd8ff;
+  --nw-accent-primary-rgb: 79, 216, 255;
+  --nw-accent-secondary: #2f8bff;
+  --nw-accent-secondary-rgb: 47, 139, 255;
+  --nw-accent-tertiary: #a6ecff;
+  --nw-accent-tertiary-rgb: 166, 236, 255;
   --nw-accent-danger: #f43f5e;
 
   /* Typography */
-  --nw-text-primary: #f8fafc;
-  --nw-text-secondary: #94a3b8;
-  --nw-text-muted: #64748b;
+  --nw-text-primary: #eaf6ff;
+  --nw-text-secondary: #9db4d0;
+  --nw-text-muted: #7089a8;
 
   /* Borders & Glows */
-  --nw-border: rgba(255, 255, 255, 0.08);
-  --nw-border-strong: rgba(255, 255, 255, 0.16);
-  --nw-border-glow: rgba(34, 211, 238, 0.45);
-  --nw-shadow-mint: 0 20px 60px -15px rgba(34, 211, 238, 0.28);
-  --nw-shadow-violet: 0 20px 60px -15px rgba(99, 102, 241, 0.32);
+  --nw-border: rgba(0, 140, 255, 0.16);
+  --nw-border-strong: rgba(0, 140, 255, 0.3);
+  --nw-border-glow: rgba(79, 216, 255, 0.5);
+  --nw-shadow-mint: 0 20px 60px -15px rgba(79, 216, 255, 0.3);
+  --nw-shadow-violet: 0 20px 60px -15px rgba(0, 140, 255, 0.34);
   --nw-shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.78);
+
+  /* Used by typography.css */
+  --color-app-surface: #09132a;
+  --color-app-border: rgba(0, 140, 255, 0.22);
+  --color-app-text-muted: #8fa6c4;
+
+  --kx-gradient: linear-gradient(100deg, #eaf6ff, #4fd8ff 45%, #008cff);
+  --kx-panel: linear-gradient(160deg, rgba(9, 19, 42, 0.96), rgba(3, 8, 20, 0.98));
 }
 
 @theme {
@@ -56,16 +64,16 @@
   --color-nw-muted: var(--nw-text-muted);
 
   /* Legacy Palette (kept for existing dashboard/BWeb compatibility) */
-  --color-abyss: #04070d;
-  --color-navy: #070e18;
-  --color-navy-light: #0b1728;
-  --color-bull: #00b4ff;
-  --color-bull-light: #38d6ff;
+  --color-abyss: #02040a;
+  --color-navy: #050b18;
+  --color-navy-light: #081630;
+  --color-bull: #008cff;
+  --color-bull-light: #4fd8ff;
   --color-bear: #ed1c24;
   --color-bear-light: #ff4d54;
-  --color-gold: #0055ff;
-  --color-ink: #f0f8ff;
-  --color-muted: #8899ac;
+  --color-gold: #0047c2;
+  --color-ink: #eaf6ff;
+  --color-muted: #8fa6c4;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 9s ease-in-out infinite;
@@ -115,11 +123,11 @@
 
   0%,
   100% {
-    box-shadow: 0 0 20px 2px rgba(0, 180, 255, 0.35), 0 0 60px 10px rgba(0, 85, 255, 0.14);
+    box-shadow: 0 0 20px 2px rgba(79, 216, 255, 0.35), 0 0 60px 10px rgba(0, 140, 255, 0.16);
   }
 
   50% {
-    box-shadow: 0 0 40px 8px rgba(0, 180, 255, 0.55), 0 0 90px 20px rgba(237, 28, 36, 0.22);
+    box-shadow: 0 0 40px 8px rgba(79, 216, 255, 0.55), 0 0 90px 20px rgba(0, 71, 194, 0.3);
   }
 }
 
@@ -201,17 +209,29 @@ h6 {
   width: 10px;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track,
+.genealogy-scroll::-webkit-scrollbar-track,
+.custom-scroll::-webkit-scrollbar {
+  background: #050b18;
 }
 
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0055FF, #00B4FF, #ED1C24);
+::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.genealogy-scroll::-webkit-scrollbar-thumb,
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #1c4a8a;
   border-radius: 10px;
 }
 
+::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #4fd8ff, #008cff);
+}
+
 .text-gradient {
-  background: linear-gradient(90deg, #0055FF, #00B4FF, #ED1C24);
+  background: var(--kx-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -222,7 +242,7 @@ h6 {
 }
 
 .hover-text-gradient:hover {
-  background: linear-gradient(90deg, #0055FF, #00B4FF, #ED1C24);
+  background: var(--kx-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -230,8 +250,8 @@ h6 {
 
 .bg-grid {
   background-image:
-    linear-gradient(rgba(0, 180, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 180, 255, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(0, 140, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 140, 255, 0.08) 1px, transparent 1px);
   background-size: 46px 46px;
 }
 
@@ -239,12 +259,12 @@ h6 {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--nw-border);
 }
 
 .surface {
   background: var(--color-navy-light);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--nw-border);
 }
 
 .glow-border {
@@ -259,7 +279,7 @@ h6 {
   z-index: -1;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--angle, 0deg), var(--color-bull), var(--color-gold), var(--color-bear), var(--color-bull));
+  background: conic-gradient(from var(--angle, 0deg), #0047c2, #008cff, #a6ecff, #008cff, #0047c2);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -798,4 +818,46 @@ h6 {
 #headlessui-portal-root textarea:focus {
   border-color: var(--nw-accent-primary) !important;
   outline: none !important;
+}
+
+/* ---------- Kryvex user shell & modal surfaces ---------- */
+.nweb-user-shell [class*="from-blue-50"],
+.nweb-user-shell [class*="from-emerald-50"],
+.nweb-user-shell [class*="from-sky-50"],
+.nweb-user-shell [class*="from-amber-50"],
+.nweb-user-shell [class*="from-purple-50"],
+.nweb-user-shell [class*="from-indigo-50"],
+.nweb-user-shell [class*="from-slate-50"],
+.nweb-user-shell [class*="from-slate-100"],
+.nweb-user-shell [class*="from-slate-200"],
+.nweb-user-shell [class*="from-gray-50"],
+.nweb-user-shell [class*="from-gray-100"],
+.nweb-user-shell [class*="from-gray-200"],
+.nweb-user-shell [class*="from-white"],
+.nweb-user-shell [class*="from-[#EFF6FF]"],
+.nweb-user-shell [class*="from-[#FEF2F2]"] {
+  background-image: var(--kx-panel) !important;
+}
+
+#headlessui-portal-root [role="dialog"] > div > div > div,
+#headlessui-portal-root .bg-white,
+#headlessui-portal-root .bg-white\/95,
+#headlessui-portal-root .bg-white\/90,
+#headlessui-portal-root .bg-app-surface,
+#headlessui-portal-root .bg-app-card,
+.nweb-user-shell [role="dialog"] {
+  background: var(--kx-panel) !important;
+}
+
+.nweb-user-shell input:not([type="checkbox"]):not([type="radio"]),
+.nweb-user-shell select,
+.nweb-user-shell textarea,
+#headlessui-portal-root input:not([type="checkbox"]):not([type="radio"]),
+#headlessui-portal-root select,
+#headlessui-portal-root textarea {
+  background-color: rgba(2, 4, 10, 0.78) !important;
+}
+
+.nweb-user-shell table thead {
+  background-color: rgba(9, 19, 42, 0.96) !important;
 }

@@ -2,7 +2,6 @@ import {
   Dialog,
   DialogBackdrop,
   DialogPanel,
-  DialogTitle,
 } from "@headlessui/react";
 import { Check, X, ShieldCheck } from "lucide-react";
 import {
@@ -100,7 +99,7 @@ export default function UserEntryFeeConfirmation({ isclose, user_id, amount }) {
           <div className="flex items-center justify-between gap-3 px-5 py-4 border-t border-white/[0.08] bg-white/[0.02]">
             <span className="text-[10px] font-mono text-slate-400 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-              <span>TOKNIX Protocol</span>
+              <span>Kryvex Protocol</span>
             </span>
             <div className="flex items-center gap-2.5">
               <button

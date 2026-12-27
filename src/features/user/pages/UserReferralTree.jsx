@@ -271,7 +271,7 @@ export default function UserReferralTree() {
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl border border-white/10 bg-black/30 flex items-center justify-between gap-3 relative z-10">
+            <div className="p-3.5 rounded-2xl border border-white/10 flex items-center justify-between gap-3 relative z-10">
               <span
                 className="text-xs font-mono"
                 style={{ color: "var(--nw-text-secondary)" }}

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Download, Filter, Search, Calendar, DollarSign, User, CheckCircle2, RefreshCw, TrendingUp, Clock, AlertCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Search, RefreshCw, TrendingUp, Clock, AlertCircle } from 'lucide-react';
 import api from '../../../services/api/axiosInstance';
 
 const TransactionDashboard = () => {
@@ -82,7 +82,7 @@ const TransactionDashboard = () => {
       case 'success':
         return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
       case 'pending':
-        return 'bg-gold/15 text-gold border-gold/30';
+        return 'bg-[#4fd8ff]/10 text-[#4fd8ff] border-[#4fd8ff]/30';
       case 'failed':
         return 'bg-bear/15 text-bear border-bear/30';
       default:
@@ -144,7 +144,7 @@ const TransactionDashboard = () => {
                 Achievers & Ledger
               </h1>
               <p className="text-muted text-xs font-mono uppercase tracking-widest mt-0.5 truncate">
-                Viewing <span className="text-gold font-bold">{transactionType.replace('_', ' ')}</span> nodes
+                Viewing <span className="text-[#4fd8ff] font-bold">{transactionType.replace('_', ' ')}</span> nodes
               </p>
             </div>
           </div>
@@ -170,7 +170,7 @@ const TransactionDashboard = () => {
 
           <div className="rounded-3xl bg-[#070b16] border border-white/10 p-5 shadow-xl">
             <p className="text-muted font-bold uppercase tracking-wider mb-1">Total Processed</p>
-            <p className="text-2xl font-black text-gold">{filteredTransactions.length.toLocaleString()}</p>
+            <p className="text-2xl font-black text-[#4fd8ff]">{filteredTransactions.length.toLocaleString()}</p>
             <p className="text-[10px] text-muted font-bold mt-1 uppercase">Verified records</p>
           </div>
 
@@ -236,7 +236,7 @@ const TransactionDashboard = () => {
                 ) : (
                   filteredTransactions.map((transaction, idx) => (
                     <tr key={transaction.transaction_id || idx} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-bold text-gold">
+                      <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-bold text-[#4fd8ff]">
                         #{transaction.transaction_id}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5">
@@ -245,7 +245,7 @@ const TransactionDashboard = () => {
                           <div className="text-[10px] text-muted">{transaction.email || 'No email'}</div>
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-black text-gold">
+                      <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-black text-[#4fd8ff]">
                         {formatAmount(transaction.amount)}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 text-muted font-semibold">

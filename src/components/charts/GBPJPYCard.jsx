@@ -1,7 +1,5 @@
-
-
 // GBPJPYCard.jsx
-import React, { useEffect, useRef, memo } from "react";
+import { useEffect, useRef, memo } from "react";
 
 function GBPJPYCard() {
   const container = useRef();

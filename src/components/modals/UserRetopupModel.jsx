@@ -1,5 +1,5 @@
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Spinner from "../../components/common/Spinner";
 import { getUserbyemail } from "../../redux/userSlice";
@@ -46,8 +46,7 @@ export default function UserRetopupModel({ openModel, modelClose }) {
   const handleSaveChanges = (e) => {
     if (amount < plan?.min || (plan?.max !== null && amount > plan?.max)) {
       alert(
-        `Amount must be between ${plan?.min} and ${
-          plan?.max ? plan?.max : "infinity"
+        `Amount must be between ${plan?.min} and ${plan?.max ? plan?.max : "infinity"
         }.`
       );
       return;
@@ -220,7 +219,7 @@ export default function UserRetopupModel({ openModel, modelClose }) {
 
             <div className="pt-2 border-t border-white/10 text-[10px] font-mono text-slate-400 text-center flex items-center justify-center gap-2">
               <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-              <span>TOKNIX · Secure Encrypted Transaction</span>
+              <span>Kryvex · Secure Encrypted Transaction</span>
             </div>
           </div>
         </DialogPanel>

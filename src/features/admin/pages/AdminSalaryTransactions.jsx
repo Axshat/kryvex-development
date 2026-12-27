@@ -1,6 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Loader from "../../../components/common/Loader";
 import {
   getSalaryTransactions,
@@ -38,7 +37,7 @@ function MiniSparkline({ color, points = "0,28 24,20 48,24 72,12 96,16 130,6" })
 
 function StatCard({ label, value, icon: Icon, accent = "#22d3ee", points }) {
   return (
-    <motion.div
+    <div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       className="nw-glass-card rounded-3xl border border-white/10 p-5 font-mono text-xs hover:-translate-y-1 transition-all duration-300"
@@ -58,7 +57,7 @@ function StatCard({ label, value, icon: Icon, accent = "#22d3ee", points }) {
         )}
       </div>
       <MiniSparkline color={accent} points={points} />
-    </motion.div>
+    </div>
   );
 }
 
@@ -96,6 +95,8 @@ export default function AdminSalaryTransactions() {
     );
   };
 
+  // Filters are fetched explicitly through Apply Filters and Reset All.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchData(currentPage);
   }, [dispatch, currentPage]);
@@ -183,11 +184,11 @@ export default function AdminSalaryTransactions() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#05070e] text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
+    <div className="min-h-screen bg-transparent text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
       <div className="relative max-w-[1600px] mx-auto space-y-6">
 
         {/* Slim Command Strip */}
-        <motion.div
+        <div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           className="nw-glass flex flex-col sm:flex-row justify-between items-start sm:items-center px-5 py-4 rounded-2xl border border-white/10 gap-4 relative overflow-hidden"
@@ -220,7 +221,7 @@ export default function AdminSalaryTransactions() {
             <Filter className="w-3.5 h-3.5" />
             Filters
           </button>
-        </motion.div>
+        </div>
 
         {/* Unified 4-Column Hairline Telemetry Strip (No extra sparklines) */}
         <div className="nw-glow-border nw-glass rounded-3xl overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] font-mono text-xs">

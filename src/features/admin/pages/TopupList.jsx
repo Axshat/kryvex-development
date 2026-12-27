@@ -266,7 +266,7 @@ export default function TopupList() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#05070e] text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
+    <div className="min-h-screen bg-none text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
       <div className="relative max-w-[1600px] mx-auto space-y-6">
         {/* Header */}
         <motion.div
@@ -288,7 +288,7 @@ export default function TopupList() {
             </div>
             <div>
               <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-cyan-400/90 mb-1">
-                <Sparkles size={12} /> TOKNIX Command Center
+                <Sparkles size={12} /> Kryvex Command Center
               </span>
               <h1 className="text-2xl sm:text-3xl font-black nw-text-gradient uppercase tracking-tight">
                 Topup Management

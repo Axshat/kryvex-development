@@ -6,24 +6,22 @@ import {
   Handshake,
   DollarSign,
   ArrowDownToLine,
-  Wallet,
   Trophy,
   Bell,
   Users,
   ChartCandlestick,
-  Flag,
-  Flame,
-  ListChecks,
   TreePalm,
   ArrowUp,
- ArrowRightLeft,
-  TrendingDown,
+  ArrowRightLeft,
   Layers,
+  TrendingUp,
+  Gift,
+  Coins,
 } from "lucide-react";
 
 export const income = [
   {
-    name: "Roi Earnings",
+    name: "ROI Earnings",
     to: "/user/transaction/roi_transaction/invest",
     icon: ChartCandlestick,
     submenu: [],
@@ -37,19 +35,19 @@ export const income = [
   {
     name: "Level Income",
     to: "/user/transaction/invest_level_transaction/invest",
-    icon: Flag,
+    icon: TrendingUp,
     submenu: [],
   },
   {
     name: "Activity Reward",
     to: "/user/transaction/reward_transaction",
-    icon: Flame,
+    icon: Gift,
     submenu: [],
   },
   {
     name: "Salary Income",
     to: "/user/salary/transaction",
-    icon: Flame,
+    icon: Coins,
     submenu: [],
   },
   {
@@ -73,7 +71,7 @@ export const income = [
   {
     name: "Income Detail",
     to: "/user/income",
-    icon: Flag,
+    icon: HandCoins,
     submenu: [],
   },
 ];
@@ -92,7 +90,7 @@ export const userMenus = [
     submenu: [],
   },
   {
-    name: "Refer & Earn",
+    name: "Referral",
     to: "/user/referral-tree",
     icon: TreePalm,
     submenu: [
@@ -111,14 +109,14 @@ export const userMenus = [
     ],
   },
   {
-    name: "Returns",
+    name: "Income",
     to: "/user/income",
     icon: HandCoins,
     submenu: income,
   },
   {
 
-    name: "Withdraw",
+    name: "Withdrawal",
     to: "/user/withdrawal",
     icon: Layers,
     submenu: []
@@ -132,7 +130,7 @@ export const userMenus = [
   },
 
   {
-    name: "Transfer-Fund",
+    name: "Fund Transfer",
     to: "/user/transfer-fund",
     icon: ArrowRightLeft,
     submenu: [],
@@ -151,7 +149,7 @@ export const userMenus = [
     submenu: [],
   },
   {
-    name: "My Plan",
+    name: "Subscription",
     to: "/user/subscription",
     icon: Users,
     submenu: [],

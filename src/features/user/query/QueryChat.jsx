@@ -101,7 +101,7 @@ const QueryChat = () => {
     return (
       <div className="flex items-center justify-center min-h-screen bg-[#05070e] text-slate-200">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-16 h-16 border-4 border-[#4fd8ff] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-slate-400 font-medium">Loading conversation...</p>
         </div>
       </div>
@@ -120,7 +120,7 @@ const QueryChat = () => {
           <h2 className="text-2xl font-bold text-center text-slate-100 mb-2">Error Loading Conversation</h2>
           <p className="text-rose-300 text-center mb-6 font-medium">{error}</p>
           <div className="flex justify-center">
-            <Link to="/user/queries" className="bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 font-black hover:opacity-95 px-5 py-2.5 rounded-xl transition duration-200">
+            <Link to="/user/queries" className="bg-gradient-to-r from-[#4fd8ff] to-[#2f8bff] text-[#02040a] font-black hover:opacity-95 px-5 py-2.5 rounded-xl transition duration-200">
               Return to Tickets
             </Link>
           </div>
@@ -135,7 +135,7 @@ const QueryChat = () => {
         {/* Back button */}
         <Link 
           to="/user/queries" 
-          className="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-bold mb-6 transition"
+          className="inline-flex items-center text-[#4fd8ff] hover:text-[#a6ecff] font-bold mb-6 transition"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
@@ -209,7 +209,7 @@ const QueryChat = () => {
                       <div 
                         className={`px-4 py-3 rounded-2xl shadow-sm ${
                           isCurrentUser 
-                            ? 'bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 text-slate-100 rounded-br-none border border-cyan-400/30 font-medium' 
+                            ? 'bg-gradient-to-r from-[#4fd8ff]/20 to-[#2f8bff]/20 text-[#eaf6ff] rounded-br-none border border-[#4fd8ff]/30 font-medium' 
                             : 'bg-white/[0.04] text-slate-200 rounded-bl-none border border-white/10 font-medium'
                         }`}
                       >
@@ -266,7 +266,7 @@ const QueryChat = () => {
                         name="message"
                         value={values.message}
                         onChange={handleChange}
-                        className="w-full p-4 pr-20 bg-[#070b16] text-slate-100 border border-white/10 rounded-xl focus:outline-none focus:border-cyan-400/50 placeholder:text-slate-500 font-bold focus:ring-0"
+                        className="w-full p-4 pr-20 bg-[#070b16] text-slate-100 border border-white/10 rounded-xl focus:outline-none focus:border-[#4fd8ff]/50 placeholder:text-slate-500 font-bold focus:ring-0"
                         placeholder="Type your message here..."
                         rows="3"
                       />
@@ -275,7 +275,7 @@ const QueryChat = () => {
                         disabled={isSubmitting || !values.message.trim()}
                         className={`absolute bottom-3 right-3 rounded-lg p-2 transition duration-200 border ${
                           values.message.trim() 
-                            ? 'bg-gradient-to-r from-cyan-400 to-indigo-400 hover:opacity-95 text-slate-950 border-transparent cursor-pointer' 
+                            ? 'bg-gradient-to-r from-[#4fd8ff] to-[#2f8bff] hover:opacity-95 text-[#02040a] border-transparent cursor-pointer' 
                             : 'bg-white/[0.04] text-slate-500 border-white/10 cursor-not-allowed'
                         }`}
                       >

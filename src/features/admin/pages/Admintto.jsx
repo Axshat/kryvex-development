@@ -126,7 +126,7 @@ export default function Admintto() {
             </div>
             <div>
               <p className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.25em] text-amber-300 font-bold">
-                <Sparkles size={12} /> Admin Panel · Toknix
+                <Sparkles size={12} /> Admin Panel · Kryvex
               </p>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5 text-slate-100 uppercase">
                 TTO Distribution <span className="nw-text-gradient">(Monthly Closing)</span>
@@ -138,7 +138,7 @@ export default function Admintto() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded-xl px-3 py-2">
+            <div className="flex items-center gap-2 border border-white/10 rounded-xl px-3 py-2">
               <Calendar className="w-4 h-4 text-cyan-300" />
               <input
                 type="month"

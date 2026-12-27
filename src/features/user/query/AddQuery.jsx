@@ -51,8 +51,8 @@ const AddQuery = () => {
         <div className="nw-glow-border nw-glass rounded-3xl overflow-hidden">
           {/* Form Header */}
           <div className="border-b border-white/10 bg-white/[0.03] px-6 py-5">
-            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-cyan-400/90 mb-1">
-              TOKNIX Support Desk
+            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-[#4fd8ff] mb-1">
+              Kryvex Support Desk
             </span>
             <h2 className="text-xl sm:text-2xl font-black nw-text-gradient uppercase tracking-tight">Create New Support Ticket</h2>
             <p className="text-slate-400 mt-1 text-xs font-mono">We'll get back to you as soon as possible</p>
@@ -90,7 +90,7 @@ const AddQuery = () => {
                       <Field
                         name="subject"
                         type="text"
-                        className={`w-full px-4 py-3 bg-[#070b16] text-slate-100 border rounded-xl focus:outline-none focus:border-cyan-400/50 placeholder:text-slate-500 font-bold transition ${
+                        className={`w-full px-4 py-3 bg-[#070b16] text-slate-100 border rounded-xl focus:outline-none focus:border-[#4fd8ff]/50 placeholder:text-slate-500 font-bold transition ${
                           isValid ? "border-white/10" : "border-rose-400/50"
                         }`}
                         placeholder="What's your query about?"
@@ -113,7 +113,7 @@ const AddQuery = () => {
                         as="textarea"
                         name="description"
                         rows="6"
-                        className={`w-full px-4 py-3 bg-[#070b16] border text-slate-100 rounded-xl focus:outline-none focus:border-cyan-400/50 placeholder:text-slate-500 font-bold transition ${
+                        className={`w-full px-4 py-3 bg-[#070b16] border text-slate-100 rounded-xl focus:outline-none focus:border-[#4fd8ff]/50 placeholder:text-slate-500 font-bold transition ${
                           isValid ? "border-white/10" : "border-rose-400/50"
                         }`}
                         placeholder="Please describe your issue in detail..."
@@ -153,7 +153,7 @@ const AddQuery = () => {
                       className={`px-6 py-3 rounded-xl font-black uppercase tracking-wider text-xs transition cursor-pointer border ${
                         isSubmitting || !isValid
                           ? "bg-white/[0.04] text-slate-500 border-white/10 cursor-not-allowed"
-                          : "bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400 text-slate-950 border-transparent hover:opacity-95 shadow-[0_0_20px_rgba(34,211,238,0.22)]"
+                          : "bg-gradient-to-r from-[#4fd8ff] to-[#2f8bff] text-[#02040a] border-transparent hover:opacity-95 shadow-[0_0_20px_rgba(79,216,255,0.25)]"
                       }`}
                     >
                       {isSubmitting ? (

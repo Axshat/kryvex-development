@@ -32,7 +32,7 @@ const NotificationsTable = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#05070e] text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
+    <div className="min-h-screen bg-none text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
       <div className="relative max-w-[1600px] mx-auto space-y-6">
 
         {/* Slim Command Strip */}

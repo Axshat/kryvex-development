@@ -4,7 +4,7 @@ const Spinner = ({ sm }) => {
       <div className={`relative flex items-center justify-center ${sm ? "w-4 h-4" : "w-6 h-6"}`}>
         <svg
           aria-hidden="true"
-          className={`${sm ? "w-4 h-4" : "w-6 h-6"} text-purple-500/25 animate-spin fill-[#00f2fe] drop-shadow-[0_0_8px_rgba(0,242,254,0.45)]`}
+          className={`${sm ? "w-4 h-4" : "w-6 h-6"} text-[#008cff]/25 animate-spin fill-[#4fd8ff] drop-shadow-[0_0_8px_rgba(79,216,255,0.45)]`}
           viewBox="0 0 100 101"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -18,7 +18,7 @@ const Spinner = ({ sm }) => {
             fill="currentFill"
           />
         </svg>
-        <span className={`absolute rounded-full bg-[#eaff00]/80 ${sm ? "w-1 h-1" : "w-1.5 h-1.5"}`} />
+        <span className={`absolute rounded-full bg-[#4fd8ff]/80 ${sm ? "w-1 h-1" : "w-1.5 h-1.5"}`} />
       </div>
       <span className="sr-only">Loading...</span>
     </div>

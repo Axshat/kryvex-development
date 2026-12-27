@@ -136,7 +136,7 @@ export default function Notifications() {
           </p>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-2xl border border-white/10 bg-black/30">
+            <div className="p-3.5 rounded-2xl border border-white/10">
               <p className="text-[10px] font-mono uppercase" style={{ color: "var(--nw-text-muted)" }}>
                 Active Alerts
               </p>
@@ -144,7 +144,7 @@ export default function Notifications() {
                 {visibleNotifications.length}
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl border border-white/10 bg-black/30">
+            <div className="p-3.5 rounded-2xl border border-white/10">
               <p className="text-[10px] font-mono uppercase" style={{ color: "var(--nw-text-muted)" }}>
                 Status
               </p>
@@ -195,7 +195,7 @@ export default function Notifications() {
                       style={{ backgroundColor: style.accent }}
                     />
                     <div className="flex items-start gap-4 pl-2">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-white/10 bg-black/30">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-white/10">
                         {style.icon}
                       </div>
 
@@ -204,7 +204,7 @@ export default function Notifications() {
                           <h3 className="text-sm sm:text-base font-bold truncate" style={{ color: "var(--nw-text-primary)" }}>
                             {notification.title}
                           </h3>
-                          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-1 rounded-full border border-white/10 bg-black/30" style={{ color: "var(--nw-text-muted)" }}>
+                          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-1 rounded-full border border-white/10" style={{ color: "var(--nw-text-muted)" }}>
                             <Clock className="w-3 h-3" />
                             {getTimeAgo(notification.createdAt)}
                           </span>

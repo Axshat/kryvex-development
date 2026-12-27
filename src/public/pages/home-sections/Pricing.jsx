@@ -10,7 +10,7 @@ const AvatarStackGraphic = () => {
   const avatars = [
     { name: "Sarah", border: "#3b82f6", img: "/images/avatar1.webp" },
     { name: "Jessica", border: "#ec4899", img: "/images/avatar2.webp" },
-    { name: "Matty", border: "#a855f7", img: "/images/avatar3.webp" }
+    { name: "Matty", border: "#008cff", img: "/images/avatar3.webp" }
   ];
 
   return (
@@ -31,10 +31,10 @@ const AvatarStackGraphic = () => {
       {/* Matty Cursor (Purple) */}
       <div className="absolute top-12 right-12 flex flex-col items-start gap-1 z-20 animate-float-slow">
         <div className="flex items-center gap-1">
-          <svg className="w-3.5 h-3.5 text-purple-500 fill-current drop-shadow-md" viewBox="0 0 24 24">
+          <svg className="w-3.5 h-3.5 text-blue-500 fill-current drop-shadow-md" viewBox="0 0 24 24">
             <path d="M4.5 3v15.25l3.96-3.96 4.79 4.79 2.12-2.12-4.79-4.79h6.17L4.5 3z" />
           </svg>
-          <span className="text-[10px] text-white font-medium px-2 py-0.5 rounded-full bg-purple-500 shadow-md">
+          <span className="text-[10px] text-white font-medium px-2 py-0.5 rounded-full bg-blue-500 shadow-md">
             Matty
           </span>
         </div>
@@ -132,7 +132,7 @@ const CurrencyGraphic = () => {
     <div className="absolute inset-0 p-6 flex flex-col justify-center gap-3">
       {/* Row 1: Euro */}
       <div className="w-full flex items-center gap-4 border-b border-white/5 pb-2.5">
-        <div className="w-9 h-9 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center font-heading font-bold text-purple-400 shadow-md">
+        <div className="w-9 h-9 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center font-heading font-bold text-sky-400 shadow-md">
           €
         </div>
         <div className="h-1.5 w-20 bg-white/10 rounded-full" />

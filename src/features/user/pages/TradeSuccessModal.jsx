@@ -68,7 +68,7 @@ export function TradeSuccessModal({
           {/* Action button */}
           <button
             onClick={onClose}
-            className="w-full py-3.5 px-4 bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400 text-slate-950 font-black text-xs uppercase tracking-widest rounded-xl hover:opacity-95 active:scale-98 transition-all flex items-center justify-center cursor-pointer border-none shadow-[0_0_20px_rgba(34,211,238,0.25)]"
+            className="w-full py-3.5 px-4 bg-gradient-to-r from-[#4fd8ff] to-[#2f8bff] text-[#02040a] font-black text-xs uppercase tracking-widest rounded-xl hover:opacity-95 active:scale-98 transition-all flex items-center justify-center cursor-pointer border-none shadow-[0_0_20px_rgba(79,216,255,0.25)]"
           >
             View Portfolio
             <ArrowRight className="ml-2 h-4 w-4" />

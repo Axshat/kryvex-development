@@ -122,7 +122,7 @@ export default function AdminPrWithReq() {
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
       case "complete": return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
-      case "pending": return "bg-gold/15 text-gold border-gold/30";
+      case "pending": return "bg-[#4fd8ff]/10 text-[#4fd8ff] border-[#4fd8ff]/30";
       case "inprogress": return "bg-bull/15 text-bull-light border-bull/30";
       case "decline": return "bg-bear/15 text-bear border-bear/30";
       default: return "bg-[#060a14] text-muted border-white/10";
@@ -225,13 +225,13 @@ export default function AdminPrWithReq() {
 
           <div className="rounded-3xl bg-[#070b16] border border-white/10 p-5 shadow-xl">
             <p className="text-muted font-bold uppercase tracking-wider mb-1">Total Amount</p>
-            <p className="text-2xl font-black text-gold">${totalAmount.toFixed(2)}</p>
+            <p className="text-2xl font-black text-[#4fd8ff]">${totalAmount.toFixed(2)}</p>
             <p className="text-[10px] text-muted font-bold mt-1 uppercase">Total requested amount</p>
           </div>
 
           <div className="rounded-3xl bg-[#070b16] border border-white/10 p-5 shadow-xl">
             <p className="text-muted font-bold uppercase tracking-wider mb-1">Pending Approval</p>
-            <p className="text-2xl font-black text-gold">{pendingCount}</p>
+            <p className="text-2xl font-black text-[#4fd8ff]">{pendingCount}</p>
             <p className="text-[10px] text-muted font-bold mt-1 uppercase">Awaiting approval</p>
           </div>
 
@@ -266,7 +266,7 @@ export default function AdminPrWithReq() {
                     <option value="" className="bg-[#070b16] text-ink">All Status</option>
                     <option value="complete" className="bg-[#070b16] text-emerald-400">Complete</option>
                     <option value="decline" className="bg-[#070b16] text-bear">Decline</option>
-                    <option value="pending" className="bg-[#070b16] text-gold">Pending</option>
+                    <option value="pending" className="bg-[#070b16] text-[#4fd8ff]">Pending</option>
                     <option value="inprogress" className="bg-[#070b16] text-bull-light">In Progress</option>
                   </select>
                 </div>
@@ -328,7 +328,7 @@ export default function AdminPrWithReq() {
                           {item.status === "pending" && item?.bep20 && (
                             <button
                               onClick={() => setSelectedWithdrawal(item)}
-                              className="mt-2 text-[10px] uppercase tracking-wider font-heading font-black bg-gradient-to-r from-bull to-gold text-abyss px-3 py-1.5 rounded-xl shadow-lg transition-all self-start border-none cursor-pointer"
+                              className="mt-2 text-[10px] uppercase tracking-wider font-heading font-black bg-gradient-to-r from-bull to-[#2f8bff] text-abyss px-3 py-1.5 rounded-xl shadow-lg transition-all self-start border-none cursor-pointer"
                             >
                               Pay
                             </button>
@@ -338,7 +338,7 @@ export default function AdminPrWithReq() {
                       <td className="px-4 py-3.5 whitespace-nowrap border-r border-white/5 text-xs font-bold text-ink">
                         ${item?.amount?.toFixed(2) || "0.00"}
                       </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap border-r border-white/5 text-xs font-black text-gold">
+                      <td className="px-4 py-3.5 whitespace-nowrap border-r border-white/5 text-xs font-black text-[#4fd8ff]">
                         ${((item?.amount || 0) + (item?.deduction || 0)).toFixed(2)}
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap border-r border-white/5">
@@ -350,7 +350,7 @@ export default function AdminPrWithReq() {
                           >
                             <option value="complete" className="bg-[#070b16] text-emerald-400">Complete</option>
                             <option value="decline" className="bg-[#070b16] text-bear">Decline</option>
-                            <option value="pending" className="bg-[#070b16] text-gold">Pending</option>
+                            <option value="pending" className="bg-[#070b16] text-[#4fd8ff]">Pending</option>
                             <option value="inprogress" className="bg-[#070b16] text-bull-light">In Progress</option>
                           </select>
                         ) : (
@@ -383,7 +383,7 @@ export default function AdminPrWithReq() {
                           ) : (
                             <>
                               {item?.status !== "decline" && item?.status !== "complete" && (
-                                <button onClick={() => handleEdit(item)} className="text-gold hover:scale-110 transition-transform bg-transparent border-none cursor-pointer">
+                                <button onClick={() => handleEdit(item)} className="text-[#4fd8ff] hover:scale-110 transition-transform bg-transparent border-none cursor-pointer">
                                   <Edit className="w-4 h-4" />
                                 </button>
                               )}

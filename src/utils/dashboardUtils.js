@@ -143,7 +143,7 @@ export const getActiveSinceInfo = (createdAt) => {
   };
 };
 
-export const formatReferralLink = (referralCode, baseUrl = "https://toknix.live/registration") => {
+export const formatReferralLink = (referralCode, baseUrl = "https://kryvex.live/registration") => {
   return `${baseUrl}?referral=${referralCode}`;
 };
 

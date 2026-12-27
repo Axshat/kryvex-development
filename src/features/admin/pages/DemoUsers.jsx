@@ -2357,7 +2357,7 @@ const DemoUsers = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#05070e] p-4 sm:p-6 lg:p-8 text-slate-200">
+    <div className="min-h-screen bg-none p-4 sm:p-6 lg:p-8 text-slate-200">
       <div className="mx-auto max-w-[1600px] space-y-6">
         {/* ===================================================
             HEADER
@@ -2384,7 +2384,7 @@ const DemoUsers = () => {
               </div>
               <div>
                 <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-cyan-400/90 mb-1">
-                  <Sparkles size={12} /> TOKNIX Command Center
+                  <Sparkles size={12} /> Kryvex Command Center
                 </span>
                 <div className="flex flex-wrap items-center gap-3">
                   <h1 className="text-2xl font-black uppercase tracking-tight md:text-3xl nw-text-gradient">
@@ -2688,7 +2688,7 @@ const DemoUsers = () => {
                     {/* Right: Package + Status + Created + Actions */}
                     <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/[0.06]">
                       <div className="flex items-center gap-3">
-                        <div className="px-3 py-1.5 rounded-xl bg-black/35 border border-white/[0.07]">
+                        <div className="px-3 py-1.5 rounded-xl border border-white/[0.07]">
                           <span className="text-[9px] uppercase text-slate-400 block">Package</span>
                           <span className="font-black text-cyan-300 tabular-nums">{user.active_plan ?? 0}</span>
                         </div>

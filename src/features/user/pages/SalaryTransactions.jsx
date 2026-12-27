@@ -289,7 +289,7 @@ export default function SalaryTransactions() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ delay: index * 0.04 }}
-                    className="group flex flex-col md:flex-row md:items-center justify-between p-4 sm:p-5 rounded-2xl bg-black/30 hover:bg-white/[0.04] transition-all duration-300 gap-4 border border-white/10"
+                    className="group flex flex-col md:flex-row md:items-center justify-between p-4 sm:p-5 rounded-2xl hover:bg-white/[0.04] transition-all duration-300 gap-4 border border-white/10"
                   >
                     <div className="flex items-center gap-4 sm:gap-5">
                       <div

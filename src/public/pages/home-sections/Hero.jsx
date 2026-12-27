@@ -14,25 +14,25 @@ const services = [
       <svg viewBox="0 0 48 48" fill="none" className="w-8 h-8 sm:w-9 sm:h-9">
         <path
           d="M14 14V34M14 18H11V28H14M14 18H17V28H14"
-          stroke="#c026d3"
+          stroke="#4fb4ff"
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
         <path
           d="M24 10V36M24 15H21V29H24M24 15H27V29H24"
-          stroke="#eaff00"
+          stroke="#4fd8ff"
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
         <path
           d="M34 16V38M34 21H31V32H34M34 21H37V32H34"
-          stroke="#a855f7"
+          stroke="#008cff"
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
         <path
           d="M8 40H40"
-          stroke="#a855f7"
+          stroke="#008cff"
           strokeWidth="2"
           strokeLinecap="round"
           opacity="0.6"
@@ -53,17 +53,17 @@ const services = [
           width="32"
           height="28"
           rx="6"
-          stroke="#c026d3"
+          stroke="#4fb4ff"
           strokeWidth="2.4"
         />
         <path
           d="M12 26H17L20.5 17L25.5 31L29 22H36"
-          stroke="#eaff00"
+          stroke="#4fd8ff"
           strokeWidth="2.3"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="34.5" cy="15.5" r="2" fill="#eaff00" />
+        <circle cx="34.5" cy="15.5" r="2" fill="#4fd8ff" />
       </svg>
     ),
   },
@@ -80,19 +80,19 @@ const services = [
           width="34"
           height="23"
           rx="3.5"
-          stroke="#c026d3"
+          stroke="#4fb4ff"
           strokeWidth="2.4"
         />
         <path
           d="M14 25L20.5 19L25.5 23L34 15M34 15H28.5M34 15V20.5"
-          stroke="#eaff00"
+          stroke="#4fd8ff"
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M24 33V39M17 39H31"
-          stroke="#a855f7"
+          stroke="#008cff"
           strokeWidth="2.4"
           strokeLinecap="round"
         />
@@ -106,16 +106,16 @@ const services = [
     href: "#process",
     icon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-8 h-8 sm:w-9 sm:h-9">
-        <circle cx="24" cy="24" r="14" stroke="#c026d3" strokeWidth="2.3" />
-        <circle cx="24" cy="24" r="7.5" stroke="#a855f7" strokeWidth="1.9" opacity="0.7" />
+        <circle cx="24" cy="24" r="14" stroke="#4fb4ff" strokeWidth="2.3" />
+        <circle cx="24" cy="24" r="7.5" stroke="#008cff" strokeWidth="1.9" opacity="0.7" />
         <path
           d="M24 24L33 15"
-          stroke="#eaff00"
+          stroke="#4fd8ff"
           strokeWidth="2.3"
           strokeLinecap="round"
         />
-        <circle cx="24" cy="24" r="2.6" fill="#eaff00" />
-        <circle cx="33" cy="15" r="2" fill="#eaff00" />
+        <circle cx="24" cy="24" r="2.6" fill="#4fd8ff" />
+        <circle cx="33" cy="15" r="2" fill="#4fd8ff" />
       </svg>
     ),
   },
@@ -128,13 +128,13 @@ const services = [
       <svg viewBox="0 0 48 48" fill="none" className="w-8 h-8 sm:w-9 sm:h-9">
         <path
           d="M24 7L37 12.5V23.5C37 31.8 31.4 38.4 24 41C16.6 38.4 11 31.8 11 23.5V12.5L24 7Z"
-          stroke="#c026d3"
+          stroke="#4fb4ff"
           strokeWidth="2.4"
           strokeLinejoin="round"
         />
         <path
           d="M18.5 24L22.2 27.8L29.8 19.8"
-          stroke="#eaff00"
+          stroke="#4fd8ff"
           strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -151,23 +151,23 @@ const services = [
       <svg viewBox="0 0 48 48" fill="none" className="w-8 h-8 sm:w-9 sm:h-9">
         <path
           d="M24 8L38 16V32L24 40L10 32V16L24 8Z"
-          stroke="#c026d3"
+          stroke="#4fb4ff"
           strokeWidth="2.4"
           strokeLinejoin="round"
         />
         <path
           d="M10 16L24 24L38 16M24 24V40"
-          stroke="#a855f7"
+          stroke="#008cff"
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
         <path
           d="M17 12L31 20"
-          stroke="#eaff00"
+          stroke="#4fd8ff"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
-        <circle cx="24" cy="24" r="2.2" fill="#eaff00" />
+        <circle cx="24" cy="24" r="2.2" fill="#4fd8ff" />
       </svg>
     ),
   },
@@ -178,7 +178,7 @@ export default function Hero() {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
 
-  const spotlight = useMotionTemplate`radial-gradient(620px circle at ${mx}px ${my}px, rgba(192, 38, 211, 0.14), rgba(234, 255, 0, 0.04) 38%, transparent 70%)`;
+  const spotlight = useMotionTemplate`radial-gradient(620px circle at ${mx}px ${my}px, rgba(79, 216, 255, 0.14), rgba(79, 216, 255, 0.04) 38%, transparent 70%)`;
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -196,7 +196,7 @@ export default function Hero() {
       {/* Full-Width 16:9 Widescreen Background Image (Desktop & Tablet — zero sidebars/blur borders) */}
       <div
         className="pointer-events-none hidden sm:block absolute inset-x-0 top-10 md:top-12 bottom-0 -z-20 bg-cover bg-[position:center_22%] bg-no-repeat"
-        style={{ backgroundImage: "url('/images/baner-image-wide.jpg')" }}
+        style={{ backgroundImage: "url('/images/baner-image-wide.png')" }}
       />
 
       {/* Mobile Portrait Background Image */}
@@ -227,19 +227,19 @@ export default function Hero() {
           <br />
           CRYPTO
           <br />
-          <span className="text-[#eaff00] [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_16px_rgba(234,255,0,0.55)]">
+          <span className="text-[#4fd8ff] [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_16px_rgba(79,216,255,0.55)]">
             TRADING
           </span>
         </p>
 
         <div className="mt-1.5 flex items-center justify-end gap-1.5">
-          <span className="block w-1.5 h-1.5 rotate-45 bg-[#eaff00]" />
-          <span className="block w-9 h-[2px] bg-gradient-to-l from-[#eaff00] via-purple-400 to-transparent" />
+          <span className="block w-1.5 h-1.5 rotate-45 bg-[#4fd8ff]" />
+          <span className="block w-9 h-[2px] bg-gradient-to-l from-[#4fd8ff] via-sky-400 to-transparent" />
         </div>
 
         <Link
           to="/registration"
-          className="mt-2 group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.14em] bg-gradient-to-r from-purple-600 via-fuchsia-600 to-purple-600 text-white shadow-[0_0_20px_rgba(192,38,211,0.55)] hover:shadow-[0_0_26px_rgba(234,255,0,0.5)] hover:scale-[1.03] transition-all duration-300 whitespace-nowrap"
+          className="mt-2 group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.14em] bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 text-white shadow-[0_0_20px_rgba(79,216,255,0.55)] hover:shadow-[0_0_26px_rgba(79,216,255,0.5)] hover:scale-[1.03] transition-all duration-300 whitespace-nowrap"
         >
           Start Trading
           <HiOutlineArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -269,7 +269,7 @@ export default function Hero() {
 
           <h1 className="font-heading text-lg sm:text-xl lg:text-[26px] font-bold leading-[1.18] tracking-tight text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">
             Intelligent Crypto Trading &amp;{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-[#eaff00] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-sky-400 via-cyan-400 to-[#4fd8ff] bg-clip-text text-transparent">
               Market Insights
             </span>
           </h1>
@@ -287,10 +287,10 @@ export default function Hero() {
         transition={{ duration: 0.75, delay: 0.3 }}
         className="relative z-20 w-full px-4 sm:px-6 lg:px-8"
       >
-        <div className="relative rounded-2xl bg-[#07030e]/75 backdrop-blur-xl border border-purple-500/25 shadow-[0_-18px_55px_rgba(168,85,247,0.22)] overflow-hidden">
+        <div className="relative rounded-2xl bg-[#02040a]/75 backdrop-blur-xl border border-blue-500/25 shadow-[0_-18px_55px_rgba(0,140,255,0.22)] overflow-hidden">
           {/* Glowing Top Hairline Accent */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400/75 to-transparent" />
-          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-44 h-[2px] bg-gradient-to-r from-transparent via-[#eaff00]/80 to-transparent blur-[1px]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/75 to-transparent" />
+          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-44 h-[2px] bg-gradient-to-r from-transparent via-[#4fd8ff]/80 to-transparent blur-[1px]" />
 
           {/* 6-Item Responsive Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -309,7 +309,7 @@ export default function Hero() {
                 >
                   {/* Desktop Crisp Glowing Vertical Divider */}
                   {index !== 0 && (
-                    <span className="hidden lg:block pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-14 w-[1px] bg-gradient-to-b from-transparent via-white/35 to-transparent group-hover:via-purple-400/90 transition-colors duration-300" />
+                    <span className="hidden lg:block pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-14 w-[1px] bg-gradient-to-b from-transparent via-white/35 to-transparent group-hover:via-sky-400/90 transition-colors duration-300" />
                   )}
 
                   {/* Active / Hover Top Laser Bar */}
@@ -317,7 +317,7 @@ export default function Hero() {
                     <motion.span
                       layoutId="heroServiceBeam"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="pointer-events-none absolute inset-x-4 top-0 h-[2px] rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-400 to-[#eaff00] shadow-[0_0_14px_rgba(234,255,0,0.65)]"
+                      className="pointer-events-none absolute inset-x-4 top-0 h-[2px] rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-[#4fd8ff] shadow-[0_0_14px_rgba(79,216,255,0.65)]"
                     />
                   )}
 
@@ -328,7 +328,7 @@ export default function Hero() {
                     }`}
                     style={{
                       background:
-                        "radial-gradient(circle at 50% 35%, rgba(192,38,211,0.2) 0%, rgba(234,255,0,0.05) 45%, transparent 75%)",
+                        "radial-gradient(circle at 50% 35%, rgba(79,216,255,0.2) 0%, rgba(79,216,255,0.05) 45%, transparent 75%)",
                     }}
                   />
 
@@ -336,15 +336,15 @@ export default function Hero() {
                   <span
                     className={`pointer-events-none absolute top-2 left-2 w-2 h-2 border-t border-l transition-all duration-300 ${
                       isActive
-                        ? "border-[#eaff00]/85 opacity-100"
-                        : "border-purple-400/40 opacity-0 group-hover:opacity-100"
+                        ? "border-[#4fd8ff]/85 opacity-100"
+                        : "border-sky-400/40 opacity-0 group-hover:opacity-100"
                     }`}
                   />
                   <span
                     className={`pointer-events-none absolute bottom-2 right-2 w-2 h-2 border-b border-r transition-all duration-300 ${
                       isActive
-                        ? "border-purple-400/85 opacity-100"
-                        : "border-purple-400/40 opacity-0 group-hover:opacity-100"
+                        ? "border-sky-400/85 opacity-100"
+                        : "border-sky-400/40 opacity-0 group-hover:opacity-100"
                     }`}
                   />
 
@@ -352,8 +352,8 @@ export default function Hero() {
                   <span
                     className={`absolute top-2 right-2.5 text-[9px] font-mono tracking-widest transition-colors duration-300 ${
                       isActive
-                        ? "text-[#eaff00]"
-                        : "text-zinc-500 group-hover:text-purple-300"
+                        ? "text-[#4fd8ff]"
+                        : "text-zinc-500 group-hover:text-sky-300"
                     }`}
                   >
                     {service.id}
@@ -363,8 +363,8 @@ export default function Hero() {
                   <div
                     className={`relative z-10 mb-2 transition-all duration-300 ${
                       isActive
-                        ? "-translate-y-1 scale-110 drop-shadow-[0_0_14px_rgba(192,38,211,0.9)]"
-                        : "group-hover:-translate-y-1 group-hover:scale-110 drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]"
+                        ? "-translate-y-1 scale-110 drop-shadow-[0_0_14px_rgba(79,216,255,0.9)]"
+                        : "group-hover:-translate-y-1 group-hover:scale-110 drop-shadow-[0_0_8px_rgba(0,140,255,0.5)]"
                     }`}
                   >
                     {service.icon}
@@ -379,8 +379,8 @@ export default function Hero() {
                   <span
                     className={`relative z-10 mt-1 text-[9px] tracking-[0.12em] uppercase transition-all duration-300 ${
                       isActive
-                        ? "text-[#eaff00]/90 opacity-100"
-                        : "text-purple-300/65 opacity-75 group-hover:opacity-100"
+                        ? "text-[#4fd8ff]/90 opacity-100"
+                        : "text-sky-300/65 opacity-75 group-hover:opacity-100"
                     }`}
                   >
                     {service.tag}

@@ -209,7 +209,7 @@ export default function Rewards() {
             </div>
 
             {totalBusiness && (
-              <div className="p-4 rounded-2xl border border-white/10 bg-black/35 flex items-center justify-between gap-4 relative z-10 overflow-hidden">
+              <div className="p-4 rounded-2xl border border-white/10 flex items-center justify-between gap-4 relative z-10 overflow-hidden">
                 <div>
                   <p
                     className="text-[10px] font-mono uppercase tracking-widest"
@@ -654,7 +654,7 @@ export default function Rewards() {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="p-4 rounded-2xl border border-white/10 bg-black/35 flex flex-wrap items-center justify-between gap-4"
+                      className="p-4 rounded-2xl border border-white/10 flex flex-wrap items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-cyan-500/10 border border-cyan-400/20">
@@ -777,7 +777,7 @@ export default function Rewards() {
                     )}
                   </div>
 
-                  <div className="p-3.5 rounded-xl border border-white/10 bg-black/30 flex items-center gap-3 relative z-10">
+                  <div className="p-3.5 rounded-xl border border-white/10 flex items-center gap-3 relative z-10">
                     {qualifies ? (
                       <Check
                         className="w-5 h-5 shrink-0"
@@ -895,15 +895,15 @@ export default function Rewards() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5 font-mono text-xs pt-2 border-t border-white/[0.08]">
-                      <div className="p-2.5 rounded-xl bg-black/35 border border-white/[0.06]">
+                      <div className="p-2.5 rounded-xl border border-white/[0.06]">
                         <span className="text-[9px] uppercase text-slate-400 block">Salary</span>
                         <span className="text-sm font-black text-cyan-300">${money(salaryVal)}/day</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-black/35 border border-white/[0.06]">
+                      <div className="p-2.5 rounded-xl border border-white/[0.06]">
                         <span className="text-[9px] uppercase text-slate-400 block">Target / Leg</span>
                         <span className="text-sm font-black text-amber-300">{targetText(reward)}</span>
                       </div>
-                      <div className="col-span-2 p-2.5 rounded-xl bg-black/35 border border-emerald-500/20 flex items-center justify-between gap-2">
+                      <div className="col-span-2 p-2.5 rounded-xl border border-emerald-500/20 flex items-center justify-between gap-2">
                         <span className="text-[9px] uppercase text-slate-400">Reward Amount</span>
                         <span className="text-sm font-black text-emerald-300">
                           ${money(reward.reward_amount ?? 0)}

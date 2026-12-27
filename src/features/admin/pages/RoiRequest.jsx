@@ -227,7 +227,7 @@ export default function RoiRequest() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#05070e] text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
+    <div className="min-h-screen bg-none text-slate-200 p-4 sm:p-6 lg:p-8 font-sans antialiased">
       <div className="relative max-w-[1600px] mx-auto space-y-6">
         {/* Header */}
         <motion.div
@@ -249,7 +249,7 @@ export default function RoiRequest() {
             </div>
             <div>
               <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-cyan-400/90 mb-1">
-                <Sparkles size={12} /> TOKNIX Command Center
+                <Sparkles size={12} /> Kryvex Command Center
               </span>
               <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight nw-text-gradient">
                 ROI Withdrawal Requests
@@ -477,19 +477,19 @@ export default function RoiRequest() {
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-white/[0.06]">
-                      <div className="p-2.5 rounded-xl bg-black/35 border border-white/[0.06]">
+                      <div className="p-2.5 rounded-xl border border-white/[0.06]">
                         <span className="text-[9px] uppercase text-slate-400 font-bold block">Amount</span>
                         <span className="text-sm font-bold text-slate-100">${item?.amount?.toFixed(2) || "0.00"}</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-black/35 border border-white/[0.06]">
+                      <div className="p-2.5 rounded-xl border border-white/[0.06]">
                         <span className="text-[9px] uppercase text-slate-400 font-bold block">Deduction</span>
                         <span className="text-sm font-bold text-rose-400">-${item?.deduction?.toFixed(2) || "0.00"}</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-black/35 border border-white/[0.06]">
+                      <div className="p-2.5 rounded-xl border border-white/[0.06]">
                         <span className="text-[9px] uppercase text-slate-400 font-bold block">Total</span>
                         <span className="text-sm font-black text-amber-300">${((item?.amount || 0) + (item?.deduction || 0)).toFixed(2)}</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-black/35 border border-white/[0.06] text-[10px] text-slate-400">
+                      <div className="p-2.5 rounded-xl border border-white/[0.06] text-[10px] text-slate-400">
                         <div className="truncate">Req: {formatDateTime(item?.createdAT)}</div>
                         {item?.acceptat && <div className="truncate text-slate-200 font-bold">Act: {formatDateTime(item?.acceptat)}</div>}
                       </div>

@@ -88,7 +88,7 @@ export default function UserDirectMember() {
                       className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest"
                       style={{ color: "var(--nw-accent-tertiary)" }}
                     >
-                      <Sparkles size={12} /> TOKNIX NODE // MATRIX
+                      <Sparkles size={12} /> Kryvex NODE // MATRIX
                     </span>
                     <h3
                       className="text-2xl sm:text-3xl font-extrabold tracking-tight"
@@ -119,7 +119,7 @@ export default function UserDirectMember() {
                   value={searchQuery}
                   onChange={handleSearch}
                   placeholder="Search username..."
-                  className="w-full h-11 pl-10 pr-4 text-xs font-mono font-semibold text-slate-100 bg-black/35 border border-white/10 rounded-xl outline-none transition-all duration-200 placeholder:text-slate-500 focus:border-cyan-400/60"
+                  className="w-full h-11 pl-10 pr-4 text-xs font-mono font-semibold text-slate-100 border border-white/10 rounded-xl outline-none transition-all duration-200 placeholder:text-slate-500 focus:border-cyan-400/60"
                 />
               </div>
             </motion.div>

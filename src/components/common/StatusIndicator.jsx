@@ -1,5 +1,3 @@
-import React from 'react';
-
 const StatusIndicator = ({ status, activeText, inactiveText }) => {
   const isActive = status === 'active' || status === 'unblock';
 

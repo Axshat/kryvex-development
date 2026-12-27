@@ -94,7 +94,7 @@ export default function InvestmentDashboard() {
       case 'completed':
         return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
       case 'pending':
-        return 'bg-gold/15 text-gold border-gold/30';
+        return 'bg-[#4fd8ff]/10 text-[#4fd8ff] border-[#4fd8ff]/30';
       case 'cancelled':
         return 'bg-bear/15 text-bear border-bear/30';
       default:
@@ -186,7 +186,7 @@ export default function InvestmentDashboard() {
               </div>
               <button
                 type="submit"
-                className="px-6 py-3 bg-gradient-to-r from-bull via-bull-light to-gold text-abyss font-heading font-black rounded-2xl hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all border-none cursor-pointer uppercase tracking-wider"
+                className="px-6 py-3 bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] text-abyss font-heading font-black rounded-2xl hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all border-none cursor-pointer uppercase tracking-wider"
               >
                 Search
               </button>
@@ -214,7 +214,7 @@ export default function InvestmentDashboard() {
             <div className="mt-3 flex items-center gap-2 font-mono text-xs">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-bull/15 border border-bull/30">
                 <Filter className="w-3 h-3 text-bull-light" />
-                <span className="text-muted">Searching for: <span className="text-gold font-bold">{search}</span></span>
+                <span className="text-muted">Searching for: <span className="text-[#4fd8ff] font-bold">{search}</span></span>
               </div>
               <button
                 onClick={handleClearSearch}
@@ -282,7 +282,7 @@ export default function InvestmentDashboard() {
                 ) : (
                   investments.map((investment) => (
                     <tr key={investment.id} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-bold text-gold">
+                      <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 font-bold text-[#4fd8ff]">
                         #{investment.id}
                       </td>
                       <td className="px-5 py-3.5 border-r border-white/5">
@@ -301,7 +301,7 @@ export default function InvestmentDashboard() {
                       <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 text-xs font-bold text-ink">
                         {formatCurrency(investment.invested_amount)}
                       </td>
-                      <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 text-xs font-black text-gold">
+                      <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 text-xs font-black text-[#4fd8ff]">
                         {formatCurrency(investment.current_value)}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap border-r border-white/5 text-xs font-black text-emerald-400">
@@ -362,7 +362,7 @@ export default function InvestmentDashboard() {
                           key={page}
                           onClick={() => handlePageChange(page)}
                           className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all border-none cursor-pointer ${currentPage === page
-                              ? 'bg-gradient-to-r from-bull via-bull-light to-gold text-abyss shadow-lg'
+                              ? 'bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] text-abyss shadow-lg'
                               : 'text-muted hover:text-ink bg-[#060a14] border border-white/10'
                             }`}
                         >
@@ -414,7 +414,7 @@ export default function InvestmentDashboard() {
                 </div>
                 <div className="bg-[#060a14] rounded-2xl p-4 border border-white/10">
                   <p className="text-[10px] text-muted font-bold uppercase mb-1">Current Value</p>
-                  <p className="text-lg font-black text-gold">{formatCurrency(selectedInvestment.current_value)}</p>
+                  <p className="text-lg font-black text-[#4fd8ff]">{formatCurrency(selectedInvestment.current_value)}</p>
                 </div>
                 <div className="bg-[#060a14] rounded-2xl p-4 border border-white/10">
                   <p className="text-[10px] text-muted font-bold uppercase mb-1">Total Earned</p>
@@ -439,7 +439,7 @@ export default function InvestmentDashboard() {
                     </div>
                     <div>
                       <p className="text-muted font-bold">Investment Range</p>
-                      <p className="font-bold text-gold mt-1">
+                      <p className="font-bold text-[#4fd8ff] mt-1">
                         {formatCurrency(selectedInvestment.min)} - {formatCurrency(selectedInvestment.max)}
                       </p>
                     </div>
@@ -466,7 +466,7 @@ export default function InvestmentDashboard() {
                     </div>
                     <div>
                       <p className="text-muted font-bold">User ID</p>
-                      <p className="font-bold text-gold mt-1">#{selectedInvestment.user_id}</p>
+                      <p className="font-bold text-[#4fd8ff] mt-1">#{selectedInvestment.user_id}</p>
                     </div>
                   </div>
                 </div>

@@ -366,7 +366,7 @@ export default function AdminCashHandle({
                         <option value="working">Trade Wallet</option>
                       </select>
                       <p className="mt-2 text-xs font-mono text-muted">
-                        Current Balance: <span className="text-gold font-bold">${getCurrentBalance()}</span>
+                        Current Balance: <span className="text-[#4fd8ff] font-bold">${getCurrentBalance()}</span>
                       </p>
                     </div>
                   )}
@@ -387,11 +387,11 @@ export default function AdminCashHandle({
                       onChange={(e) => setAmount(e.target.value)}
                       placeholder="Enter amount"
                       required
-                      className="w-full bg-[#070b16] border border-white/10 rounded-2xl px-4 py-3 text-lg font-mono font-bold text-gold placeholder:text-muted/40 outline-none focus:border-bull-light transition-all"
+                      className="w-full bg-[#070b16] border border-white/10 rounded-2xl px-4 py-3 text-lg font-mono font-bold text-[#4fd8ff] placeholder:text-muted/40 outline-none focus:border-bull-light transition-all"
                     />
                     {cashHandle === "debit" && (
                       <p className="mt-2 text-[11px] font-mono text-muted">
-                        Max: <span className="text-gold font-bold">${maxamount}</span> | Min: <span className="text-bull-light font-bold">$31</span>
+                        Max: <span className="text-[#4fd8ff] font-bold">${maxamount}</span> | Min: <span className="text-bull-light font-bold">$31</span>
                       </p>
                     )}
                   </div>
@@ -409,7 +409,7 @@ export default function AdminCashHandle({
                     <button
                       type="submit"
                       disabled={otpLoading || loading}
-                      className="flex-1 py-3.5 rounded-2xl text-xs font-heading font-black uppercase tracking-wider bg-gradient-to-r from-bull via-bull-light to-gold text-abyss shadow-lg hover:shadow-[0_0_25px_rgba(0,240,255,0.3)] transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center"
+                      className="flex-1 py-3.5 rounded-2xl text-xs font-heading font-black uppercase tracking-wider bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] text-abyss shadow-lg hover:shadow-[0_0_25px_rgba(0,240,255,0.3)] transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center"
                     >
                       {otpLoading ? <Spinner /> : "Continue →"}
                     </button>
@@ -431,7 +431,7 @@ export default function AdminCashHandle({
                   <div className="text-center">
                     <h4 className="text-lg font-heading font-black text-ink uppercase tracking-tight">Verify Email</h4>
                     <p className="text-xs font-mono text-muted mt-1">
-                      Enter the 6-digit code sent to <strong className="text-gold">{admin?.email}</strong>
+                      Enter the 6-digit code sent to <strong className="text-[#4fd8ff]">{admin?.email}</strong>
                     </p>
                   </div>
 
@@ -460,7 +460,7 @@ export default function AdminCashHandle({
                         onKeyDown={(e) => handleOtpKeyDown(index, e)}
                         onPaste={index === 0 ? handleOtpPaste : undefined}
                         disabled={otpLoading || loading}
-                        className="w-11 h-14 text-center text-xl font-mono font-black bg-[#060a14] border border-white/10 rounded-2xl text-gold focus:border-bull-light outline-none transition-all disabled:opacity-50"
+                        className="w-11 h-14 text-center text-xl font-mono font-black bg-[#060a14] border border-white/10 rounded-2xl text-[#4fd8ff] focus:border-bull-light outline-none transition-all disabled:opacity-50"
                       />
                     ))}
                   </div>
@@ -469,7 +469,7 @@ export default function AdminCashHandle({
                   <div className="text-center text-xs font-mono">
                     {resendTimer > 0 ? (
                       <span className="text-muted">
-                        Resend code in <strong className="text-gold">{resendTimer}s</strong>
+                        Resend code in <strong className="text-[#4fd8ff]">{resendTimer}s</strong>
                       </span>
                     ) : (
                       <button
@@ -495,7 +495,7 @@ export default function AdminCashHandle({
                     <button
                       onClick={handleVerifyOTP}
                       disabled={otpLoading || loading || otp.some(d => !d)}
-                      className="flex-1 py-3.5 rounded-2xl text-xs font-heading font-black uppercase tracking-wider bg-gradient-to-r from-bull via-bull-light to-gold text-abyss shadow-lg hover:shadow-[0_0_25px_rgba(0,240,255,0.3)] transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center"
+                      className="flex-1 py-3.5 rounded-2xl text-xs font-heading font-black uppercase tracking-wider bg-gradient-to-r from-bull via-bull-light to-[#2f8bff] text-abyss shadow-lg hover:shadow-[0_0_25px_rgba(0,240,255,0.3)] transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center"
                     >
                       {otpLoading || loading ? <Spinner /> : "Verify & Process"}
                     </button>
