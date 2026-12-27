@@ -13,17 +13,13 @@ import {
   CreditCard,
   Download,
   TrendingDown,
-  Banknote,
   Upload,
   Plus,
   Settings,
   Bell,
   BellRing,
   Award,
-  FileText,
-  Currency,
-  ArrowRightLeft,
-  LayoutDashboard
+  ArrowRightLeft
 } from 'lucide-react'
 
 const Salaries = [

@@ -1,6 +1,6 @@
 // CandleChart.jsx
-import React, { useEffect, useRef, memo } from "react";
-import { Activity, TrendingUp, BarChart3, Maximize2, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, memo } from "react";
+import { BarChart3 } from "lucide-react";
 
 function CandleChart({ height }) {
   const container = useRef();

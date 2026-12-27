@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AlertCircle, Activity, RefreshCw, Search, Filter, X, Calendar, User, FileText, ChevronDown, ChevronUp, Server, Clock, Globe, Database } from 'lucide-react';
+import { AlertCircle, Activity, RefreshCw, Search, Filter, X, Calendar, User, FileText, ChevronDown, ChevronUp, Server, Globe } from 'lucide-react';
 import api from '../../../services/api/axiosInstance';
 
 export default function ActivityLogDashboard() {

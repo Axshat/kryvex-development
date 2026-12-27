@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { TrendingUp, TrendingDown, Users, DollarSign, Lock, Activity, AlertCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { TrendingUp, Users, DollarSign, Lock, Activity, AlertCircle } from 'lucide-react';
 
 export default function TokenDashboard() {
   const [data, setData] = useState(null);

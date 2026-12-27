@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import WagmiCryptoComponent from "../../../components/shared/WagmiCryptoComponent";
 import { useDispatch, useSelector } from "react-redux";
 import { getQrLink } from "../../../redux/qrSlice";

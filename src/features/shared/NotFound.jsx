@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { AlertTriangle, Lock, Home, ArrowLeft, RefreshCw } from "lucide-react";
+import { useState, useEffect } from "react";
 
 const NotFound = () => {
   const [particles, setParticles] = useState([]);

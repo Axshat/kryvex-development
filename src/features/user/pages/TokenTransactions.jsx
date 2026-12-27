@@ -1,8 +1,8 @@
 
 
 
-import React, { useState, useEffect } from 'react';
-import { Filter, ChevronDown, ChevronUp, Calendar, Loader2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Filter, ChevronDown, ChevronUp, Loader2 } from 'lucide-react';
 import { useSelector } from 'react-redux'
 
 const TokenTransactions = () => {

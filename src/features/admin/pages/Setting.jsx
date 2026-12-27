@@ -13,7 +13,6 @@ import {
   Settings, 
   RefreshCw, 
   Save, 
-  X, 
   TrendingUp, 
   Users, 
   Award, 
@@ -25,8 +24,7 @@ import {
   Headphones, 
   ArrowUpCircle,
   Shield,
-  CheckCircle,
-  Zap
+  CheckCircle
 } from "lucide-react";
 
 export default function Setting() {

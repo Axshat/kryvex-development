@@ -3,13 +3,11 @@ import { useDispatch, useSelector } from "react-redux";
 
 import {
   getAllWithdrawalByid,
-  deleteWithdrawal,
   clearErrors,
   clearMessage,
 } from "../../../redux/withdrawalSlice";
 import { getMyProfile } from "../../../redux/userSlice"; // ✅ FIXED
 import {
-  Banknote,
   CalendarIcon,
   ClockIcon,
   CreditCard,
@@ -23,7 +21,6 @@ import ErrorAlert from "../../../components/common/ErrorAlert";
 import PrincipleWithdrawal from "../../../components/modals/PrincipleWithdrawal";
 import BebModal from "../../../components/modals/BebModal";
 import { selectUser } from "../../../redux/authSlice";
-import { has72HoursPassed } from "../../../components/common/Timer";
 
 export default function UserCompoundWithdrawal() {
   const dispatch = useDispatch();

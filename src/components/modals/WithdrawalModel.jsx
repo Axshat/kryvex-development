@@ -14,7 +14,7 @@ import {
   clearOtpMessage,
   resetOtpState,
 } from "../../redux/otpSlice";
-import { X, ShieldCheck, Info, AlertTriangle, ArrowRight, ArrowLeft, Mail, Lock, Sparkles, Coins, Zap } from "lucide-react";
+import { X, ShieldCheck, Info, AlertTriangle, Mail, Coins } from "lucide-react";
 
 export const calculateMaxWithdrawal = (user, transactions, currentDate, dispatch) => {
   const EARNING_MULTIPLIER = 4;

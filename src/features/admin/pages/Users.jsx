@@ -13,12 +13,11 @@ import SearchInput from "../../../components/common/SearchInput";
 import UserTable from "../../../components/common/UserTable";
 import SuccessAlert from "../../../components/common/SuccessAlert";
 import ErrorAlert from "../../../components/common/ErrorAlert";
-import Loader from "../../../components/common/Loader";
 import AdminCashHandle from "../components/AdminCashHandle";
 // display business modal
 import AdminDisplayBusiness from "./AdminDisplayBusiness";
 import { motion } from "framer-motion";
-import { Users as UsersIcon, ShieldCheck, Wallet, TrendingUp, Sparkles } from "lucide-react";
+import { Users as UsersIcon } from "lucide-react";
 
 function MiniSparkline({ color, points = "0,28 24,20 48,24 72,12 96,16 130,6" }) {
   const safeId = color.replace(/[^a-zA-Z0-9]/g, "");

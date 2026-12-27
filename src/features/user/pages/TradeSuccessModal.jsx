@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { ArrowRight, X, Clock, TrendingUp, Zap, Coins, Wallet } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { FaHome } from "react-icons/fa";
 export function TradeSuccessModal({
   isOpen,

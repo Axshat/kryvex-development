@@ -28,9 +28,9 @@
 
 
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import CandleChart from "../../../components/charts/CandleChart";
-import { ChevronLeft, ChevronRight, Calendar, TrendingUp, TrendingDown, Maximize2, Minimize2 } from "lucide-react";
+import { Calendar, TrendingUp, TrendingDown, Maximize2, Minimize2 } from "lucide-react";
 
 const Tradings = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);

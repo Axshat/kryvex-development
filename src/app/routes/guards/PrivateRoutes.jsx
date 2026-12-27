@@ -1,5 +1,5 @@
 import { useSelector } from "react-redux";
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { selectUser } from "../../../redux/authSlice";
 import UserLayout from "../../../features/user/layout/UserLayout";
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { Users, ShieldCheck, Zap, Fingerprint, DollarSign } from "lucide-react";
 import { SpotlightCard } from "../../../../../public/components/MotionPrimitives";

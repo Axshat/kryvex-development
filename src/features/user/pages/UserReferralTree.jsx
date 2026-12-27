@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, memo } from "react";
+import { useState, useEffect, useMemo, useRef, memo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { motion } from "framer-motion";
 import { getTreeData } from "../../../redux/referralSlice";

@@ -11,7 +11,6 @@ import {
   Shield,
   Briefcase,
   DollarSign,
-  Wallet,
   Link as LinkIcon,
   Network,
   Save,

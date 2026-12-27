@@ -1,23 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import axiosInstance from '../../../services/api/axiosInstance';
 import {
-  Search,
   Filter,
   X,
   ChevronLeft,
   ChevronRight,
-  Download,
   TrendingUp,
   Users,
   DollarSign,
   Activity,
   RefreshCw,
   Award,
-  Calendar,
-  Wallet,
   CheckCircle,
-  AlertCircle,
-  Clock
+  AlertCircle
 } from 'lucide-react';
 
 const STATUS_OPTIONS = [

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, TrendingUp, DollarSign, Activity, X, Check, AlertCircle } from 'lucide-react';
 
 const TokenManager = () => {

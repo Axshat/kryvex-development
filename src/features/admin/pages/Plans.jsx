@@ -1,8 +1,7 @@
 
-import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Layers, Sparkles, TrendingUp, Award, Percent } from "lucide-react";
+import { Layers } from "lucide-react";
 import Loader from "../../../components/common/Loader";
 import { usePlans } from "../hooks/usePlans";
 

@@ -24,7 +24,6 @@ import {
   CheckCircle,
   XCircle,
   Clock,
-  DollarSign,
   X,
   Timer,
   TrendingDown,

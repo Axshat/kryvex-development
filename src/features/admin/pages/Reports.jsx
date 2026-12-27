@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllDeposite } from "../../../redux/depositSlice";
 import { getAllUsers } from "../../../redux/userSlice";
 import { getAllWithdrawal } from "../../../redux/withdrawalSlice";
-import Loader from "../../../components/common/Loader";
 import SuccessAlert from "../../../components/common/SuccessAlert";
 import ErrorAlert from "../../../components/common/ErrorAlert";
-import { Search, ChevronLeft, ChevronRight, RefreshCw, FileText, Users, DollarSign, Clock, Sparkles, ArrowUpRight, ArrowDownLeft } from "lucide-react";
+import { Search, RefreshCw, FileText, Users, Clock, ArrowUpRight, ArrowDownLeft } from "lucide-react";
 import { motion } from "framer-motion";
 
 function MiniSparkline({ color, points = "0,28 24,20 48,24 72,12 96,16 130,6" }) {

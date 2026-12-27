@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { XMarkIcon } from '@heroicons/react/20/solid';
 
 export default function Banner({ text = "The information provided on this website is for general informational and educational purposes only. It does not constitute financial, investment, trading, legal, or tax advice, and should not be relied upon as a basis for any financial decision.!" }) {

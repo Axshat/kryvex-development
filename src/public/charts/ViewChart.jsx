@@ -1,6 +1,6 @@
 // ViewChart.jsx
-import React, { useEffect, useRef, memo } from "react";
-import { Activity, ShieldCheck, Gauge, Zap, ChevronRight } from "lucide-react";
+import { useEffect, useRef, memo } from "react";
+import { Gauge, Zap, ChevronRight } from "lucide-react";
 
 function ViewChart() {
   const container = useRef();

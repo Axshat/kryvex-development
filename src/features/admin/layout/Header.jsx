@@ -1,5 +1,5 @@
 import { Disclosure } from "@headlessui/react";
-import { Bell, Menu, X, ChevronRight, Home, User, Settings } from "lucide-react";
+import { Bell, Menu, ChevronRight, Home } from "lucide-react";
 import { useState } from "react";
 
 export const Header = ({ setSidebarOpen, PageName }) => {

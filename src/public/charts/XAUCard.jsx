@@ -1,6 +1,6 @@
 
 // XAUCard.jsx
-import React, { useEffect, useRef, memo } from "react";
+import { useEffect, useRef, memo } from "react";
 
 function XAUCard() {
   const container = useRef();

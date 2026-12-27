@@ -1,5 +1,5 @@
 // CrossChart.jsx
-import React, { useEffect, useRef, memo } from "react";
+import { useEffect, useRef, memo } from "react";
 
 function CrossChart() {
   const containerRef = useRef(null);

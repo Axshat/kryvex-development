@@ -1,9 +1,9 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "framer-motion";
 import { fetchRewards } from "../../../redux/rewardSlice";
 import { useNavigate } from "react-router-dom";
-import { Trophy, Clock, DollarSign, Target, ChevronRight, ShieldCheck, ShieldAlert, Zap } from "lucide-react";
+import { Trophy, Clock, DollarSign, Target, ChevronRight, ShieldCheck, ShieldAlert } from "lucide-react";
 import Loader from "../../../components/common/Loader";
 
 const RewardsList = () => {

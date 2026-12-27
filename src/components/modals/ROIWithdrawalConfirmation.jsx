@@ -14,7 +14,7 @@ import {
   clearOtpMessage,
   resetOtpState,
 } from "../../redux/otpSlice";
-import { X, ShieldCheck, Info, AlertTriangle, ArrowRight, ArrowLeft, Mail, Lock, Zap } from "lucide-react";
+import { X, ShieldCheck, Info, AlertTriangle, Mail, Lock, Zap } from "lucide-react";
 
 export default function ROIWithdrawalConfirmation({ openModel, modelClose }) {
   const dispatch = useDispatch();

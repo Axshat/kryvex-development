@@ -1,5 +1,5 @@
 // Dashboard.jsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { getMyProfile, selectMyProfile } from "../../../redux/userSlice";
 import { getTreeData } from "../../../redux/referralSlice";
@@ -11,7 +11,6 @@ import CustomersOverview from "./dashboard-page/components/UserOverview";
 import IncomeDetails from "./dashboard-page/components/IncomeDetails";
 import TradeNow from "./dashboard-page/components/TradeNow";
 import UserTransactions from "./dashboard-page/components/UserTransactions";
-import Loader from "../../../components/common/Loader";
 import ViewChart from "../../../components/charts/ViewChart";
 import CandleChart from "../../../components/charts/CandleChart";
 import EURCard from "../../../components/charts/EURCard";

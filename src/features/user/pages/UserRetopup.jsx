@@ -1,7 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import Loader from "../../../components/common/Loader";
-import { AiFillDelete } from "react-icons/ai";
 import SuccessAlert from "../../../components/common/SuccessAlert";
 import ErrorAlert from "../../../components/common/ErrorAlert";
 import Confirmation from "../../../components/modals/Confirmation";

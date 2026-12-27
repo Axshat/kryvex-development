@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { AlertTriangle, Lock, Home, ArrowLeft, RefreshCw } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Lock, ArrowLeft } from "lucide-react";
 const Unauthorized = () => {
   const [glitchEffect, setGlitchEffect] = useState(false);
   const [isAnimating, setIsAnimating] = useState(true);

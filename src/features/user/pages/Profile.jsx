@@ -681,7 +681,6 @@ import {
   X,
   Layers,
   Zap,
-  Coins,
   TrendingUp,
   Network,
 } from "lucide-react";

@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   createPayment,
   getCurrencies,
-  getMinAmount,
   getPaymentStatus,
 } from "../../../services/api/api";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import PaymentQRCode from "./GateWayQr";
 
 // --- ANIMATION VARIANTS: Element level interactivity ---

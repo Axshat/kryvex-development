@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Search, ChevronLeft, ChevronRight, TrendingUp, AlertCircle, Eye, Calendar, DollarSign, RefreshCw, Filter, X, User, Wallet, PieChart, Award } from 'lucide-react';
+import { Search, ChevronLeft, ChevronRight, TrendingUp, AlertCircle, Eye, Calendar, RefreshCw, Filter, X, User, Wallet, PieChart, Award } from 'lucide-react';
 import api from "../../../services/api/axiosInstance";
 
 export default function InvestmentDashboard() {

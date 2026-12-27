@@ -15,7 +15,7 @@ import {
 } from "../../../redux/depositSlice";
 import Confirmation from "../../../components/modals/Confirmation";
 import { getAllUsers } from "../../../redux/userSlice";
-import { Check, Edit, Eye, TimerReset, Trash, RefreshCw, Filter, Search, DollarSign, Clock, AlertCircle, CheckCircle, XCircle, User, Sparkles, Layers } from "lucide-react";
+import { Check, Eye, TimerReset, RefreshCw, Filter, Search, DollarSign, Clock, CheckCircle, XCircle, Sparkles, Layers } from "lucide-react";
 import { motion } from "framer-motion";
 
 function MiniSparkline({ color, points = "0,28 24,20 48,24 72,12 96,16 130,6" }) {

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getMyProfile, clearErrors, clearMessage } from "../../../redux/userSlice";
 import { getTreeData } from "../../../redux/referralSlice";

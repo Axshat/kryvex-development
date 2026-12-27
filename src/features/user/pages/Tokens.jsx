@@ -1,9 +1,8 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import {
   TrendingUp,
-  Zap,
   Wallet,
   X,
   AlertCircle,
@@ -13,7 +12,7 @@ import {
   DollarSign,
   ShoppingCart,
 } from "lucide-react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 
 const Tokens = () => {
   const [tokens, setTokens] = useState([]);

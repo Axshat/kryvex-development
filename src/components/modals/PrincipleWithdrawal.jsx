@@ -5,11 +5,9 @@ import {
 import {
   sendOTP,
   verifyOTP,
-  clearOtpErrors,
-  clearOtpMessage,
 } from "../../redux/otpSlice";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Spinner from "../common/Spinner";
 import { getMyProfile } from "../../redux/userSlice";

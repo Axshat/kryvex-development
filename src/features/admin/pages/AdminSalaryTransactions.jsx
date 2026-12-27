@@ -1,19 +1,16 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import Loader from "../../../components/common/Loader";
 import {
   getSalaryTransactions,
   clearErrors,
   clearMessage,
 } from "../../../redux/transactionSlice";
 import {
-  Search,
   Filter,
   X,
   ChevronLeft,
   ChevronRight,
   TrendingUp,
-  Sparkles,
   DollarSign,
   Layers,
   Clock,
