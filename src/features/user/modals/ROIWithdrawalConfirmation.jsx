@@ -1,86 +1,92 @@
-import { useState, useEffect } from "react";
-import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
-import { useSelector, useDispatch } from "react-redux";
-import Spinner from "../common/Spinner";
-import { getMyProfile } from "../../redux/userSlice";
 import {
-  addWithdrawal,
+  addROIWithdrawal,
   getAllWithdrawalByid,
-} from "../../redux/withdrawalSlice";
+} from "../../../redux/withdrawalSlice";
+import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
+import { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import Spinner from "../../../components/common/Spinner";
+import { getMyProfile } from "../../../redux/userSlice";
 import {
   sendOTP,
   verifyOTP,
   clearOtpErrors,
   clearOtpMessage,
   resetOtpState,
-} from "../../redux/otpSlice";
-import { X, ShieldCheck, Info, AlertTriangle, Mail, Coins } from "lucide-react";
+} from "../../../redux/otpSlice";
+import { X, ShieldCheck, Info, AlertTriangle, Mail, Lock, Zap } from "lucide-react";
 
-export const calculateMaxWithdrawal = (user, transactions, currentDate, dispatch) => {
-  const EARNING_MULTIPLIER = 4;
-  const WITHDRAWAL_PERCENTAGE = 0.5;
-  const totalLimit = user.active_plan * EARNING_MULTIPLIER;
-  const maxWithdrawableTotal = totalLimit * WITHDRAWAL_PERCENTAGE;
-  const totalWithdrawals = transactions
-    .filter((item) => item.status !== "decline")
-    .reduce((acc, item) => acc + (item.amount || 0) + (item.deduction || 0), 0);
-  const remainingWithdrawalLimit = Math.max(0, maxWithdrawableTotal - totalWithdrawals);
-  let availableForWithdrawal = Math.min(remainingWithdrawalLimit, user.working);
-  return {
-    canWithdrawFullBalance: true,
-    maxAmount: availableForWithdrawal,
-    remainingLimit: remainingWithdrawalLimit,
-    alreadyWithdrawn: totalWithdrawals,
-    totalLimit: totalLimit,
-    remainingFromTotal: totalLimit - totalWithdrawals,
-  };
-};
-
-export default function UserWithdrawalModel({ openModel, modelClose }) {
+export default function ROIWithdrawalConfirmation({ openModel, modelClose }) {
   const dispatch = useDispatch();
   const { auth } = useSelector((state) => state.auth);
-  const { loading, error, message } = useSelector((state) => state.otp);
-  const { myprofile: singleuser } = useSelector((state) => state.users);
   const { singleWithdrawal } = useSelector((state) => state.allwithdrawal);
-  const withdrawalState = useSelector((state) => state.withdrawal || state.allwithdrawal || state.staff || {});
+  const { loading, success, error: otpErr, message } = useSelector((state) => state.otp);
+  const { myprofile: singleuser } = useSelector((state) => state.users);
+
+  const withdrawalState = useSelector(
+    (state) => state.withdrawal || state.allwithdrawal || state.staff || {},
+  );
   const withdrawalError = withdrawalState.error;
   const withdrawalLoading = withdrawalState.loading;
   const withdrawalMessage = withdrawalState.message;
 
   const [values, setValues] = useState({});
-  const [check, setCheck] = useState(null);
-  const [maxAmount, setMaxAmount] = useState(0);
-  const [errorMessage, setErrorMessage] = useState("");
   const [isOTPRequested, setIsOTPRequested] = useState(false);
   const [otp, setOtp] = useState("");
+  const [maxAmount, setMaxAmount] = useState(0);
   const [agreeToBep20, setAgreeToBep20] = useState(false);
   const [bep20Address, setBep20Address] = useState("");
   const [hasPendingWithdrawal, setHasPendingWithdrawal] = useState(false);
 
-  useEffect(() => { dispatch(getMyProfile()); dispatch(getAllWithdrawalByid()); }, [dispatch]);
+  // ✅ NEW: Plan activation ke 15 din tak ROI withdrawal lock rehta hai
+  const MIN_ACTIVATION_DAYS = 15;
+  const [daysSinceActivation, setDaysSinceActivation] = useState(null); // null = not known yet
+  const isActivationLocked =
+    daysSinceActivation !== null && daysSinceActivation < MIN_ACTIVATION_DAYS;
+  const daysRemaining =
+    daysSinceActivation !== null
+      ? Math.max(MIN_ACTIVATION_DAYS - daysSinceActivation, 0)
+      : null;
+
+  useEffect(() => {
+    dispatch(getMyProfile());
+    dispatch(getAllWithdrawalByid());
+    if (otpErr) { const t = setTimeout(() => dispatch(clearOtpErrors()), 3000); return () => clearTimeout(t); }
+    if (success) { const t = setTimeout(() => dispatch(clearOtpMessage()), 3000); return () => clearTimeout(t); }
+  }, [dispatch, otpErr, success]);
 
   useEffect(() => {
     if (singleuser) {
-      setMaxAmount(singleuser?.working || 0);
+      const nonWorking = parseFloat(singleuser?.non_working) || 0;
+      setMaxAmount(nonWorking);
       const wa = singleuser?.wallet_address || singleuser?.bep20_address || "";
       if (wa) setBep20Address(wa);
+
+      // ✅ NEW: activation_date se days-since-activation nikalna
+      const activationDateRaw = singleuser?.activation_date;
+      if (activationDateRaw) {
+        const activationDate = new Date(activationDateRaw);
+        const now = new Date();
+        const diffDays = Math.floor((now - activationDate) / (1000 * 60 * 60 * 24));
+        setDaysSinceActivation(diffDays);
+      }
     }
     if (Array.isArray(singleWithdrawal)) {
       setHasPendingWithdrawal(
-        singleWithdrawal.some((w) => w.status === "pending" && (w.type === "ROI" || w.type === "working"))
+        singleWithdrawal.some(
+          (w) => w.status === "pending" && (w.type === "ROI" || w.type === "working"),
+        ),
       );
     }
   }, [singleuser, singleWithdrawal]);
 
   useEffect(() => {
-    if (error) { const t = setTimeout(() => dispatch(clearOtpErrors()), 5000); return () => clearTimeout(t); }
-    if (message) { const t = setTimeout(() => dispatch(clearOtpMessage()), 5000); return () => clearTimeout(t); }
-  }, [dispatch, error, message]);
-
-  useEffect(() => {
     if (!openModel) {
-      setIsOTPRequested(false); setOtp(""); setValues({});
-      setAgreeToBep20(false); setBep20Address("");
+      setIsOTPRequested(false);
+      setOtp("");
+      setValues({});
+      setAgreeToBep20(false);
+      setBep20Address("");
       dispatch(resetOtpState());
     }
   }, [openModel, dispatch]);
@@ -89,18 +95,30 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
     values.amount &&
     agreeToBep20 &&
     bep20Address &&
+    parseFloat(values.amount) >= 10 &&
+    parseFloat(values.amount) <= maxAmount &&
+    maxAmount > 0 &&
     !loading &&
-    !hasPendingWithdrawal;
+    !hasPendingWithdrawal &&
+    !isActivationLocked; // ✅ NEW
 
-  const handleChange = (e) => { const { name, value } = e.target; setValues((p) => ({ ...p, [name]: value })); };
-  const handleOTPChange = (e) => { const v = e.target.value.replace(/\D/g, ""); if (v.length <= 6) setOtp(v); };
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setValues((p) => ({ ...p, [name]: value }));
+  };
+
+  const handleOTPChange = (e) => {
+    const v = e.target.value.replace(/\D/g, "");
+    if (v.length <= 6) setOtp(v);
+  };
 
   const requestOTP = async () => {
     if (hasPendingWithdrawal) { alert("You have a pending withdrawal. Please wait."); return; }
+    if (isActivationLocked) { alert(`ROI withdrawal is allowed only after ${MIN_ACTIVATION_DAYS} days of plan activation. ${daysRemaining} day(s) remaining.`); return; } // ✅ NEW
     try {
       const result = await dispatch(sendOTP({ userId: auth?.id, email: singleuser?.email }));
       if (result.meta.requestStatus === "fulfilled") setIsOTPRequested(true);
-    } catch (e) { console.error(e); }
+    } catch (e) { console.error("❌ ROI - Failed to send OTP:", e); }
   };
 
   const verifyAndSubmit = async (e) => {
@@ -108,20 +126,32 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
     try {
       const result = await dispatch(verifyOTP({ userId: auth?.id, otp }));
       if (result.meta.requestStatus === "fulfilled") {
-        const allValues = { amount: values.amount, bep20usdt: bep20Address, user_id: auth?.id, check };
-        const wr = await dispatch(addWithdrawal({ values: allValues }));
-        if (wr.type === "withdrawal/add/rejected") return;
+        const allValues = {
+          ...values,
+          bep20usdt: bep20Address,
+          user_id: auth?.id,
+          type: "ROI",
+          income_type: "non_working",
+        };
+        const wr = await dispatch(addROIWithdrawal({ values: allValues }));
+        if (wr.type === "withdrawal/addROI/rejected") return;
         if (wr.meta.requestStatus === "fulfilled") {
-          modelClose(); setOtp(""); setIsOTPRequested(false);
-          setValues({}); setAgreeToBep20(false); setBep20Address("");
+          modelClose();
+          setOtp("");
+          setIsOTPRequested(false);
+          setValues({});
+          setAgreeToBep20(false);
+          setBep20Address("");
         }
       }
-    } catch (e) { console.error(e); }
+    } catch (e) { console.error("❌ ROI - An error occurred:", e); }
   };
 
   const getButtonLabel = () => {
     if (loading) return <Spinner />;
     if (hasPendingWithdrawal) return "Pending Withdrawal Exists";
+    if (isActivationLocked) return `Available in ${daysRemaining} day${daysRemaining === 1 ? "" : "s"}`; // ✅ NEW
+    if (maxAmount <= 0) return "No Amount Available";
     return "REQUEST OTP →";
   };
 
@@ -155,20 +185,20 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
                     color: "var(--nw-bg-primary)",
                   }}
                 >
-                  <Coins className="w-6 h-6" />
+                  <Zap className="w-6 h-6" />
                 </div>
                 <div>
                   <h3 className="text-2xl font-extrabold text-slate-100 tracking-tight">
-                    Withdraw Income
+                    Withdraw ROI
                   </h3>
                   <p className="text-[10px] font-mono font-bold text-cyan-300 uppercase tracking-widest mt-0.5">
-                    Encrypted Settlement
+                    Secure Yield Engine
                   </p>
                 </div>
               </div>
 
               <div className="mt-6 flex items-center justify-between p-4 rounded-2xl bg-black/35 border border-white/10">
-                <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest">Available Balance</span>
+                <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest">ROI Wallet</span>
                 <div className="flex items-center gap-3">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
@@ -194,9 +224,9 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
                   {withdrawalMessage}
                 </div>
               )}
-              {error && (
+              {otpErr && (
                 <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm font-bold text-rose-600">
-                  {error}
+                  {otpErr}
                 </div>
               )}
               {withdrawalError && (
@@ -214,6 +244,19 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
                   </div>
                 </div>
               )}
+              {/* ✅ NEW: Activation lock notice */}
+              {!hasPendingWithdrawal && isActivationLocked && (
+                <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-sm flex items-start gap-3">
+                  <Lock className="w-5 h-5 shrink-0 text-indigo-500 mt-0.5" />
+                  <div>
+                    <p className="font-black text-indigo-700 uppercase tracking-wider">Withdrawal Locked</p>
+                    <p className="text-indigo-600/80 mt-0.5">
+                      ROI withdrawal unlocks {MIN_ACTIVATION_DAYS} days after plan activation.{" "}
+                      <strong className="text-indigo-700">{daysRemaining} day{daysRemaining === 1 ? "" : "s"} remaining.</strong>
+                    </p>
+                  </div>
+                </div>
+              )}
 
               {/* 2-COLUMN BOXES */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -226,13 +269,14 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
                     type="text"
                     value={bep20Address}
                     onChange={(e) => setBep20Address(e.target.value)}
+                    disabled={true}
                     placeholder="0x..."
-                    className="w-full px-4 py-3.5 text-sm font-mono font-bold text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/50 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all"
+                    className="w-full px-4 py-3.5 text-sm font-mono font-bold text-slate-500 rounded-xl bg-slate-100/50 border border-slate-200 outline-none transition-all cursor-not-allowed opacity-80"
                   />
-                  <div className="absolute top-[28px] bottom-0 left-0 w-1 bg-white/10 group-focus-within:bg-cyan-400 rounded-l-xl transition-colors" />
+                  <div className="absolute top-[28px] bottom-0 left-0 w-1 bg-slate-200 rounded-l-xl transition-colors" />
                   <div className="text-[10px] text-slate-400 px-1 pt-1 space-y-0.5 flex justify-between">
-                    <span>Min: <strong className="text-slate-200">$10</strong></span>
-                    <span>Fee: <strong className="text-rose-400">10%</strong></span>
+                    <span>Min: <strong className="text-slate-600">$10</strong></span>
+                    <span>Fee: <strong className="text-[#ED1C24]">10%</strong></span>
                   </div>
                 </div>
 
@@ -249,7 +293,8 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
                     placeholder="Enter amount"
                     min={10}
                     max={maxAmount}
-                    className="w-full px-4 py-3.5 text-sm font-mono font-black text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/50 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all"
+                    disabled={hasPendingWithdrawal || maxAmount <= 0 || isActivationLocked}
+                    className="w-full px-4 py-3.5 text-sm font-mono font-black text-slate-100 rounded-xl bg-[#070b16] border border-white/10 focus:border-cyan-400/50 focus:ring-4 focus:ring-cyan-400/10 outline-none transition-all disabled:opacity-50"
                   />
                   <div className="absolute top-[28px] bottom-0 left-0 w-1 bg-white/10 group-focus-within:bg-cyan-400 rounded-l-xl transition-colors" />
                   <div className="text-[10px] text-slate-400 px-1 pt-1">
@@ -266,7 +311,8 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
                       type="checkbox"
                       checked={agreeToBep20}
                       onChange={(e) => setAgreeToBep20(e.target.checked)}
-                      className="mt-0.5 accent-cyan-400 w-4 h-4 shrink-0 rounded"
+                      disabled={hasPendingWithdrawal || isActivationLocked}
+                      className="mt-0.5 accent-cyan-400 w-4 h-4 shrink-0 rounded disabled:opacity-50"
                     />
                     <span className="text-xs text-slate-300 leading-relaxed font-medium">
                       I confirm my BEP-20 USDT address is correct. Incorrect address may result in permanent loss of funds.
@@ -326,8 +372,8 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
                       type="submit"
                       disabled={otp.length !== 6 || loading || withdrawalLoading}
                       onClick={verifyAndSubmit}
-                      className={`w-full py-4 rounded-xl font-black text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 ${otp.length === 6 && !loading && !withdrawalLoading
-                        ? "text-slate-950 bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400 shadow-[0_0_20px_rgba(34,211,238,0.25)] hover:opacity-95 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                      className={`w-full py-4.5 rounded-2xl font-black text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 ${otp.length === 6 && !loading && !withdrawalLoading
+                        ? "text-slate-950 bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400 shadow-[0_0_20px_rgba(34,211,238,0.25)] hover:opacity-95 hover:-translate-y-1 active:scale-[0.98] cursor-pointer"
                         : "bg-white/[0.04] border border-white/10 text-slate-500 opacity-70 cursor-not-allowed"
                         }`}
                     >
@@ -349,7 +395,7 @@ export default function UserWithdrawalModel({ openModel, modelClose }) {
             {/* Footer Badge */}
             <div className="py-4 border-t border-white/10 text-[10px] text-slate-400 text-center flex items-center justify-center gap-2 bg-white/[0.02]">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span className="font-black uppercase tracking-widest text-slate-400">Kryvex · SECURE WITHDRAWAL ENGINE</span>
+              <span className="font-black uppercase tracking-widest text-slate-400">Kryvex · SECURE YIELD ENGINE</span>
             </div>
           </DialogPanel>
         </div>

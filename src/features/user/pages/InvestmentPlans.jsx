@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Loader from "../../../components/common/Loader";
-import UserPlanConfirmation from "../../../components/modals/UserPlanConfirmation";
+import UserPlanConfirmation from "../modals/UserPlanConfirmation";
 import SuccessAlert from "../../../components/common/SuccessAlert";
 import ErrorAlert from "../../../components/common/ErrorAlert";
 import { getAllPlans } from "../../../redux/planSlice";

@@ -3,8 +3,8 @@ import {
   DialogBackdrop,
   DialogPanel,
 } from "@headlessui/react";
-import { addTopup, clearErrors, clearMessage } from "../../redux/topupSlice";
-import { getMyProfile } from "../../redux/userSlice";
+import { addTopup, clearErrors, clearMessage } from "../../../redux/topupSlice";
+import { getMyProfile } from "../../../redux/userSlice";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Coins, Calendar, X, Zap, Sparkles, Wallet, AlertCircle } from "lucide-react";

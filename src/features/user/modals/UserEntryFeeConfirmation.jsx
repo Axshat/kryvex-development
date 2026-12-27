@@ -8,8 +8,8 @@ import {
   entryPlanActivation,
   clearErrors,
   clearMessage,
-} from "../../redux/topupSlice";
-import { getMyProfile } from "../../redux/userSlice";
+} from "../../../redux/topupSlice";
+import { getMyProfile } from "../../../redux/userSlice";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 

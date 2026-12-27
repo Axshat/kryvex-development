@@ -21,10 +21,10 @@ import {
 import Loader from "../../../components/common/Loader";
 import SuccessAlert from "../../../components/common/SuccessAlert";
 import ErrorAlert from "../../../components/common/ErrorAlert";
-import WithdrawalModel from "../../../components/modals/WithdrawalModel";
-import ROIWithdrawalConfirmation from "../../../components/modals/ROIWithdrawalConfirmation";
-import PrincipleWithdrawal from "../../../components/modals/PrincipleWithdrawal";
-import BebModal from "../../../components/modals/BebModal";
+import WithdrawalModel from "../modals/WithdrawalModel";
+import ROIWithdrawalConfirmation from "../modals/ROIWithdrawalConfirmation";
+import PrincipleWithdrawal from "../modals/PrincipleWithdrawal";
+import BebModal from "../modals/BebModal";
 import { selectUser } from "../../../redux/authSlice";
 
 const getStatusBadge = (status) => {

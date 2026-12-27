@@ -1,9 +1,9 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { getMyProfile } from "../../redux/userSlice";
-import { getAllPlans } from "../../redux/planSlice";
-import { addReTopup, clearErrors, clearMessage } from "../../redux/topupSlice";
+import { getMyProfile } from "../../../redux/userSlice";
+import { getAllPlans } from "../../../redux/planSlice";
+import { addReTopup, clearErrors, clearMessage } from "../../../redux/topupSlice";
 import { AlertCircle, Coins, Info, X, Zap, ChevronDown, Sparkles, ShieldCheck, Wallet } from "lucide-react";
 
 // user_plans.business column = the user's fund.

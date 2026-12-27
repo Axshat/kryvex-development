@@ -1,9 +1,9 @@
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import Spinner from "../../components/common/Spinner";
-import { getUserbyemail } from "../../redux/userSlice";
-import { addTopup, clearErrors, clearMessage } from "../../redux/topupSlice";
+import Spinner from "../../../components/common/Spinner";
+import { getUserbyemail } from "../../../redux/userSlice";
+import { addTopup, clearErrors, clearMessage } from "../../../redux/topupSlice";
 import { X, ShieldCheck, Mail, Layers, DollarSign, Zap } from "lucide-react";
 
 export default function UserRetopupModel({ openModel, modelClose }) {

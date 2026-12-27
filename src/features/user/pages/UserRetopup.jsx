@@ -11,7 +11,7 @@ import {
   clearMessage,
 } from "../../../redux/topupSlice";
 import { getAllPlans } from "../../../redux/planSlice";
-import UserRetopupModel from "../../../components/modals/UserRetopupModel";
+import UserRetopupModel from "../modals/UserRetopupModel";
 import { getMyProfile } from "../../../redux/userSlice";
 
 export default function UserRetopup() {

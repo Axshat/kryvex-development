@@ -12,7 +12,7 @@ import {
 } from "../../../redux/topupSlice";
 import { getAllPlans } from "../../../redux/planSlice";
 import { selectUser } from "../../../redux/authSlice";
-import UserTopupModel from "../../../components/modals/UserTopupModel";
+import UserTopupModel from "../modals/UserTopupModel";
 import {
   Search,
   Plus,

@@ -18,8 +18,8 @@ import Loader from "../../../components/common/Loader";
 import SuccessAlert from "../../../components/common/SuccessAlert";
 import ErrorAlert from "../../../components/common/ErrorAlert";
 
-import PrincipleWithdrawal from "../../../components/modals/PrincipleWithdrawal";
-import BebModal from "../../../components/modals/BebModal";
+import PrincipleWithdrawal from "../modals/PrincipleWithdrawal";
+import BebModal from "../modals/BebModal";
 import { selectUser } from "../../../redux/authSlice";
 
 export default function UserCompoundWithdrawal() {

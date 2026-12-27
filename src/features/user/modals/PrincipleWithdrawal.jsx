@@ -1,18 +1,18 @@
 import {
   getAllWithdrawalByid,
   WithdrawalPrinciple,
-} from "../../redux/withdrawalSlice";
+} from "../../../redux/withdrawalSlice";
 import {
   sendOTP,
   verifyOTP,
-} from "../../redux/otpSlice";
+} from "../../../redux/otpSlice";
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import Spinner from "../common/Spinner";
-import { getMyProfile } from "../../redux/userSlice";
-import api from '../../services/api/axiosInstance';
-import { selectUser } from "../../redux/authSlice";
+import Spinner from "../../../components/common/Spinner";
+import { getMyProfile } from "../../../redux/userSlice";
+import api from '../../../services/api/axiosInstance';
+import { selectUser } from "../../../redux/authSlice";
 
 export default function PrincipleWithdrawal({ openModel, modelClose }) {
   const dispatch = useDispatch();
