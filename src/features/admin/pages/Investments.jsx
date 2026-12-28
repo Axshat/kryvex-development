@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 import { useState, useEffect } from 'react';
 import { Search, ChevronLeft, ChevronRight, TrendingUp, AlertCircle, Eye, Calendar, RefreshCw, Filter, X, User, Wallet, PieChart, Award } from 'lucide-react';
 import api from "../../../services/api/axiosInstance";
@@ -391,8 +392,9 @@ export default function InvestmentDashboard() {
 
       {/* Detail Modal */}
       {selectedInvestment && (
-        <div className="fixed inset-0 bg-[#060a14]/80 backdrop-blur-md flex items-center justify-center p-4 z-50" onClick={() => setSelectedInvestment(null)}>
-          <div className="bg-[#070b16] rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-white/10 font-mono text-xs" onClick={(e) => e.stopPropagation()}>
+        <div className="kx-overlay kx-overlay--detail fixed inset-0 bg-[#060a14]/80 backdrop-blur-md flex items-center justify-center p-4 z-50" onClick={() => setSelectedInvestment(null)}>
+          <div className="kx-notepad-host bg-[#070b16] rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-white/10 font-mono text-xs" onClick={(e) => e.stopPropagation()}>
+<NotepadBinding />
             <div className="bg-[#060a14] p-6 border-b border-white/10 flex justify-between items-start">
               <div>
                 <h2 className="text-lg font-heading font-black uppercase tracking-tight text-ink">Investment Details</h2>

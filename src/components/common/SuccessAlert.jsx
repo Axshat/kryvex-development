@@ -1,3 +1,4 @@
+import NotepadBinding from "./NotepadBinding";
 import { useState, useEffect } from "react";
 import { Check, X, Zap } from "lucide-react";
 
@@ -133,15 +134,15 @@ export default function SuccessAlert({ message }) {
   if (!open) return null;
 
   return (
-    <div className="zyn-sa fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="zyn-sa kx-overlay kx-overlay--success fixed inset-0 z-50 flex items-center justify-center p-4">
       <GlobalStyle />
 
       {/* Backdrop */}
       <div
         className="absolute inset-0"
         style={{
-          background: "rgba(15, 23, 42, 0.4)",
-          backdropFilter: "blur(4px)",
+          background: "rgba(0, 0, 0, 0.75)",
+          backdropFilter: "blur(12px)",
           opacity: isAnimating ? 1 : 0,
           transition: "opacity 0.4s ease",
         }}
@@ -150,13 +151,14 @@ export default function SuccessAlert({ message }) {
 
       {/* Panel */}
       <div
-        className={`zyn-sa-panel zyn-sa-grid relative w-full max-w-sm rounded-3xl overflow-hidden ${isClosing ? "zyn-sa-out" : ""}`}
+        className={`kx-notepad-host zyn-sa-panel zyn-sa-grid relative w-full max-w-sm rounded-3xl overflow-hidden ${isClosing ? "zyn-sa-out" : ""}`}
         style={{
           background: `linear-gradient(180deg, ${Z.surface} 0%, ${Z.surfaceDeep} 100%)`,
           border: `1px solid ${Z.line}`,
           boxShadow: `0 0 60px ${Z.primaryGlow}, 0 0 24px ${Z.accentGlow}, 0 20px 45px rgba(0,0,0,0.5)`,
         }}
       >
+<NotepadBinding />
         {/* Top gradient bar */}
         <div className="h-[2px]" style={{ background: `linear-gradient(90deg, ${Z.primary}, ${Z.accent})` }} />
 
@@ -174,7 +176,8 @@ export default function SuccessAlert({ message }) {
         {/* Close btn */}
         <button
           onClick={handleCloseAndReload}
-          className="zyn-sa-close absolute top-4 right-4 z-10 w-8 h-8 rounded-full flex items-center justify-center"
+          aria-label="Close success alert"
+          className="zyn-sa-close absolute top-4 right-4 z-10 w-8 h-8 rounded-xl flex items-center justify-center border border-white/10 cursor-pointer"
           style={{ background: "rgba(148,197,255,0.06)", color: Z.muted }}
         >
           <X className="w-4 h-4" />
@@ -215,7 +218,7 @@ export default function SuccessAlert({ message }) {
           {/* Continue button */}
           <button
             onClick={handleCloseAndReload}
-            className="zyn-sa-btn w-full py-4 rounded-xl font-black flex items-center justify-center gap-2 cursor-pointer border-none"
+            className="zyn-sa-btn w-full py-3.5 rounded-2xl font-black flex items-center justify-center gap-2 cursor-pointer border-none"
             style={{ background: "linear-gradient(90deg, #22d3ee, #6366f1, #f59e0b)", color: "#05070e", fontSize: "14px", textTransform: "uppercase" }}
           >
             <Zap className="w-4 h-4" />

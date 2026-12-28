@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../../components/common/NotepadBinding";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -342,8 +343,9 @@ const MyBankDetails = () => {
 
       {/* Delete confirmation modal */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060a14]/80 backdrop-blur-md px-4 font-mono text-xs">
-          <div className="w-full max-w-sm rounded-3xl bg-[#070b16] border border-white/10 p-6 shadow-2xl">
+        <div className="kx-overlay kx-overlay--bank fixed inset-0 z-50 flex items-center justify-center bg-[#060a14]/80 backdrop-blur-md px-4 font-mono text-xs">
+          <div className="kx-notepad-host w-full max-w-sm rounded-3xl bg-[#070b16] border border-white/10 p-6 shadow-2xl">
+<NotepadBinding />
             <h3 className="text-base font-heading font-black text-ink uppercase mb-2">Delete bank details?</h3>
             <p className="text-muted text-xs mb-6">
               This will remove your saved bank account. You'll need to add it again before requesting a withdrawal.

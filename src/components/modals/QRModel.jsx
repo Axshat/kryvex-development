@@ -1,4 +1,4 @@
-import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
+import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Spinner from "../../components/common/Spinner";
@@ -46,12 +46,25 @@ export default function QRModel({ openModel, modelClose }) {
 
   return (
     <Dialog open={openModel} onClose={modelClose} className="relative z-50 font-sans">
-      <DialogBackdrop className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300" />
+      <DialogBackdrop transition className="fixed inset-0 bg-slate-950/75 backdrop-blur-lg transition-opacity duration-300 data-[closed]:opacity-0" />
 
       <div className="fixed inset-0 z-50 w-screen overflow-y-auto">
         <div className="flex items-center justify-center min-h-full p-4">
-          <DialogPanel className="relative w-full max-w-lg nw-glow-border rounded-2xl bg-[#070b16] border border-white/10 overflow-hidden shadow-2xl transition-all">
-            <div className="h-[2px] w-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400" />
+          <DialogPanel
+            transition
+            className="kx-dialog kx-dialog--scan relative w-full max-w-lg rounded-3xl p-[1.5px] bg-gradient-to-br from-amber-300/70 via-cyan-400/60 to-emerald-400/70 shadow-[0_0_55px_-10px_rgba(34,211,238,0.4)] transition-all duration-300 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 data-[closed]:translate-y-4"
+          >
+            <div className="relative overflow-hidden rounded-[22px] bg-[#0d1526] bg-[linear-gradient(to_bottom,transparent_31px,rgba(56,189,248,0.08)_32px)] bg-[length:100%_32px]">
+              {/* Notepad Spiral Rings */}
+              <div className="relative z-20 flex items-center justify-around px-8 pt-2.5 pb-1.5 bg-slate-950/60 border-b border-amber-300/20">
+                {[...Array(8)].map((_, i) => (
+                  <div key={i} className="flex flex-col items-center">
+                    <span className="w-2.5 h-5 rounded-full bg-gradient-to-b from-amber-200 via-cyan-300 to-slate-400 shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
+                    <span className="w-3.5 h-1.5 -mt-1 rounded-full bg-slate-950 border border-white/20" />
+                  </div>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-cyan-400/20 blur-3xl animate-pulse" />
 
             {/* Split Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
@@ -60,11 +73,11 @@ export default function QRModel({ openModel, modelClose }) {
                   <QrCode className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-slate-100 uppercase tracking-tight">
-                    Payment Setting Form
-                  </h3>
+                  <DialogTitle as="h3" className="text-base font-extrabold text-slate-100 uppercase tracking-tight">
+                    Payment settings
+                  </DialogTitle>
                   <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-300">
-                    Wallet Address Configuration
+                    Configure your payment wallet addresses
                   </p>
                 </div>
               </div>
@@ -156,6 +169,7 @@ export default function QRModel({ openModel, modelClose }) {
                   </button>
                 </div>
               </form>
+            </div>
             </div>
           </DialogPanel>
         </div>

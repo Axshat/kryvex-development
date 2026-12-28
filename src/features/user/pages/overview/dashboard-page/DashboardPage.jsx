@@ -172,8 +172,8 @@ export default function Dashboard() {
           </div>
         </div>
       </section>
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div className="xl:col-span-9 grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        <div className="xl:col-span-9 grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-4 h-full">
           {/* Income limit */}
           <section className="income-limit-card relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-[#36536c] p-5 text-[#eaf6ff] sm:p-6 lg:col-span-7">
             <div className="relative z-10 flex items-start justify-between gap-3">
@@ -237,7 +237,7 @@ export default function Dashboard() {
                   View earnings
                 </Link>
               </div>
-              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+              <div className="flex-1 grid grid-cols-1 gap-2.5 md:grid-cols-2">
                 {incomes.map(([label, value, to], i) => (
                   <Link
                     key={label}
@@ -311,7 +311,7 @@ export default function Dashboard() {
                 key={label}
                 className="relative overflow-hidden rounded-2xl border border-[#70404e] bg-gradient-to-br from-[#261b30] to-[#101a2d] p-4 shadow-[0_8px_24px_rgba(2,4,10,0.3)]"
               >
-                <div aria-hidden="true" className="absolute inset-y-4 left-0 w-0.5 rounded-r-full bg-[#fb7185]" />
+                <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-[#fb7185]" />
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#fb7185]/30 bg-[#fb7185]/10 text-[#fda4af]">
                     <Icon className="dashboard-icon h-5 w-5" aria-hidden="true" />

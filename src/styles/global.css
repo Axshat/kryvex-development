@@ -886,3 +886,363 @@ h6 {
 .nweb-user-shell table thead {
   background-color: rgba(9, 19, 42, 0.96) !important;
 }
+/* Dialog layouts */
+.kx-dialog {
+  --kx-accent: #68d9ef;
+  --kx-edge: rgba(115, 202, 225, .24);
+  --kx-radius: 24px;
+  --kx-width: 460px;
+  position: relative;
+  width: 100% !important;
+  max-width: var(--kx-width) !important;
+  border: 1px solid var(--kx-edge) !important;
+  border-radius: var(--kx-radius) !important;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--kx-accent) 12%, transparent), transparent 45%), #101925 !important;
+  box-shadow: 0 24px 80px #0009, 0 1px 0 #ffffff12 inset !important;
+  color: #e9f2f8;
+  max-height: min(90dvh, 960px);
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: #41566b transparent;
+}
+.kx-dialog--confirm { --kx-accent: #fb7185; --kx-edge: #713546; --kx-radius: 28px 8px 28px 8px; --kx-width: 420px; }
+.kx-dialog--error { --kx-accent: #ff8c83; --kx-edge: #713e40; --kx-radius: 12px 32px 12px 32px; --kx-width: 440px; }
+.kx-dialog--success { --kx-accent: #5ee5b4; --kx-edge: #28624f; --kx-radius: 36px; --kx-width: 440px; }
+.kx-dialog--scan, .kx-dialog--wallet { --kx-accent: #8ab9ff; --kx-radius: 32px 32px 12px 12px; --kx-width: 510px; }
+.kx-dialog--plan, .kx-dialog--fee { --kx-accent: #b8a3ff; --kx-edge: #514775; --kx-radius: 12px 36px 12px 36px; --kx-width: 540px; }
+.kx-dialog--withdraw { --kx-accent: #69d9cf; --kx-radius: 30px 30px 14px 14px; --kx-width: 560px; }
+.kx-dialog--income { --kx-accent: #f4c77a; --kx-edge: #655137; --kx-radius: 14px 30px 30px 14px; --kx-width: 560px; }
+.kx-dialog--topup { --kx-radius: 24px 8px 24px 8px; --kx-width: 510px; }
+.kx-dialog--retopup { --kx-accent: #a4b6ff; --kx-radius: 8px 28px 28px 8px; --kx-width: 500px; }
+.kx-dialog--notice { --kx-accent: #f5c97e; --kx-radius: 8px 8px 28px 28px; --kx-width: 500px; }
+.kx-dialog > div:has(> div > h3), .kx-dialog > div:has(> h3) {
+  background-color: color-mix(in srgb, var(--kx-accent) 5%, transparent) !important;
+}
+.kx-dialog h3, .kx-dialog [data-headlessui-state] h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -.025em !important;
+  text-transform: none !important;
+  font-weight: 700;
+}
+.kx-dialog button:not(:disabled), .kx-overlay button:not(:disabled) { transition: background-color .18s, border-color .18s, transform .18s; }
+.kx-dialog button:focus-visible, .kx-overlay button:focus-visible,
+.kx-dialog input:focus-visible, .kx-overlay input:focus-visible { outline: 2px solid var(--kx-accent, #68d9ef); outline-offset: 3px; }
+.kx-dialog--success > div { text-align: center; }
+.kx-dialog--withdraw > div:has(> .mt-6), .kx-dialog--income > div:has(> .mt-6) {
+  background: linear-gradient(120deg, #ffffff05, transparent) !important;
+}
+.kx-dialog--plan > div:has(> .space-y-4) { padding: 24px !important; }
+.kx-overlay { overflow-y: auto; overscroll-behavior: contain; --kx-accent: #68d9ef; --kx-radius: 24px; }
+.kx-overlay > div:not(.fixed):not(.absolute) {
+  border-radius: var(--kx-radius) !important;
+  border-color: color-mix(in srgb, var(--kx-accent) 25%, #263648) !important;
+  background-color: #101925 !important;
+  box-shadow: 0 24px 70px #0008 !important;
+  max-height: 90dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.kx-overlay--bank { --kx-radius: 12px 28px 12px 28px; --kx-accent: #9db7ff; }
+.kx-overlay--asset { --kx-radius: 28px 8px 28px 8px; --kx-accent: #f0c379; }
+.kx-overlay--scan { --kx-radius: 12px 28px 28px 12px; --kx-accent: #87baff; }
+.kx-overlay--withdraw, .kx-overlay--income { --kx-radius: 28px 28px 12px 12px; }
+.kx-overlay--plan { --kx-radius: 12px 32px 12px 32px; --kx-accent: #b8a3ff; }
+.kx-overlay--verify, .kx-overlay--business { --kx-radius: 32px 12px 32px 12px; }
+.kx-overlay--detail, .kx-overlay--notice { --kx-radius: 10px 10px 28px 28px; }
+.kx-overlay h2, .kx-overlay h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
+@media (max-width: 540px) {
+  .kx-dialog { max-height: 86dvh; border-radius: 22px 22px 12px 12px !important; }
+  .kx-overlay > div:not(.fixed):not(.absolute) { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kx-dialog *, .kx-overlay * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Separate the title, working area and actions according to the task. */
+.kx-dialog > div:has(> div > h3), .kx-dialog > div:has(> h3) {
+  padding-block: 22px !important;
+  border-bottom: 1px solid var(--kx-edge) !important;
+}
+.kx-dialog--confirm > div:has(> div > h3), .kx-dialog--error > div:has(> div > h3) {
+  border-left: 4px solid var(--kx-accent);
+}
+.kx-dialog--success > div:has(> div > h3) {
+  padding-top: 30px !important;
+  justify-content: center;
+}
+.kx-dialog--success > div:has(> div > h3) > div {
+  flex-direction: column;
+  text-align: center;
+}
+.kx-dialog--scan > div:has(> div > h3), .kx-dialog--wallet > div:has(> div > h3) {
+  background: linear-gradient(120deg, #203654, #152231) !important;
+}
+.kx-dialog--plan > div:has(> div > h3), .kx-dialog--fee > div:has(> div > h3) {
+  border-top: 3px solid var(--kx-accent);
+}
+.kx-dialog--topup input:not([type=checkbox]), .kx-dialog--retopup input:not([type=checkbox]),
+.kx-dialog--withdraw input:not([type=checkbox]), .kx-dialog--income input:not([type=checkbox]) {
+  min-height: 46px;
+  border-color: #42566b !important;
+  background-color: #0a121d !important;
+}
+.kx-dialog--topup input:focus, .kx-dialog--retopup input:focus,
+.kx-dialog--withdraw input:focus, .kx-dialog--income input:focus { border-color: var(--kx-accent) !important; }
+.kx-dialog > div:has(> button + button) { gap: 10px; }
+@media (max-width: 540px) {
+  .kx-dialog > div:has(> button + button) { flex-wrap: wrap; }
+  .kx-dialog > div:has(> button + button) > button { flex: 1 1 auto; justify-content: center; }
+}
+
+.kx-overlay--warning { --kx-radius: 12px 30px 12px 30px; --kx-accent: #f4c77a; }
+.kx-overlay--success { --kx-radius: 36px; --kx-accent: #5ee5b4; }
+.kx-overlay--warning > div:not(.fixed):not(.absolute) > div:nth-child(3) { background: #151f2c; }
+.kx-overlay--success > div:not(.fixed):not(.absolute) { background: radial-gradient(ellipse at top, #20483e, #101925 65%) !important; }
+/* Keep the task surfaces above the legacy portal theme. */
+#headlessui-portal-root [role="dialog"] .kx-dialog {
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--kx-accent) 12%, transparent), transparent 45%), #101925 !important;
+  border-color: var(--kx-edge) !important;
+  box-shadow: 0 24px 80px #0009, 0 1px 0 #ffffff12 inset !important;
+}
+.kx-dialog--confirm > div:has(> button + button),
+.kx-dialog--error > div:has(> button + button) { justify-content: stretch; }
+.kx-dialog--confirm > div:has(> button + button) > button,
+.kx-dialog--error > div:has(> button + button) > button { flex: 1; justify-content: center; }
+.kx-dialog--success > div:has(> div > h3) > div > div:first-child {
+  width: 64px; height: 64px; border-radius: 50%; margin-inline: auto;
+}
+.kx-dialog--scan > div:has(> div > h3), .kx-dialog--wallet > div:has(> div > h3) {
+  border-bottom: 1px solid #557aa0 !important;
+}
+.kx-dialog--withdraw > div:has(> .mt-6), .kx-dialog--income > div:has(> .mt-6) {
+  border-bottom: 1px solid var(--kx-edge);
+}
+.kx-dialog--plan > div:has(> div) > div:has(> .flex):first-child,
+.kx-dialog--topup > div:has(> .flex):first-child {
+  border-radius: 16px;
+}
+.kx-dialog button:not(:disabled):active, .kx-overlay button:not(:disabled):active { transform: translateY(1px); }
+.rewards-dialog {
+  border-radius: 12px 32px 12px 32px;
+  background: radial-gradient(ellipse at top, #284a48, #102039 70%);
+  padding: 32px;
+}
+.rewards-dialog-icon { border-radius: 50%; }
+/* Readable supporting text and distinct task headers. */
+.kx-dialog h3 + p {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.5;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.kx-dialog--plan h3, .kx-dialog--fee h3 { font-size: 24px; }
+.kx-dialog--confirm h3, .kx-dialog--error h3 { font-size: 22px; }
+.kx-dialog--scan h3, .kx-dialog--wallet h3 { font-size: 21px; }
+.kx-dialog--topup h3, .kx-dialog--retopup h3 { font-size: 22px; }
+@media (min-width: 700px) {
+  .kx-dialog--scan { --kx-width: 560px; }
+  .kx-overlay--scan > div:not(.fixed):not(.absolute) { border-top: 3px solid var(--kx-accent) !important; }
+}
+.kx-overlay--error { --kx-radius: 12px 32px 12px 32px; --kx-accent: #fb7185; }
+.kx-overlay--error > div:not(.fixed):not(.absolute) { border-left: 3px solid #fb7185; }
+.kx-overlay--success .zyn-sa-panel { border-radius: 36px !important; }
+.kx-loader > div.relative.z-10 {
+  padding: 24px 36px;
+  border: 1px solid #426078;
+  border-radius: 32px 10px 32px 10px;
+  background: #101925a8;
+  box-shadow: 0 20px 70px #0006;
+}
+.kx-wallet-flow > div:not(.fixed) {
+  border-radius: 12px 32px 12px 32px !important;
+  border: 1px solid #dbe3ee;
+  box-shadow: 0 24px 70px #14243b55;
+}
+.kx-wallet-flow > div > .p-6 > div:first-child {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Purchase confirmation shares the withdrawal notepad appearance. */
+#headlessui-portal-root [role="dialog"] .plan-confirmation,
+.plan-confirmation {
+  display: block;
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: 1px solid #598997;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 100% 0%, #fbbf241c, transparent 38%),
+    radial-gradient(ellipse at 0% 100%, #22d3ee18, transparent 45%),
+    repeating-linear-gradient(to bottom, transparent 0 31px, #38bdf814 31px 32px),
+    #0d1526 !important;
+  color: #edf5ff;
+  box-shadow: 0 0 45px -12px #22d3ee80, 0 24px 80px #0008;
+  text-align: left;
+  scrollbar-width: thin;
+  scrollbar-color: #455b72 transparent;
+}
+.plan-confirmation__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #304054;
+  background: #0d1526a8;
+}
+.plan-confirmation__header > div { min-width: 0; }
+.plan-confirmation__header h3 {
+  font: 700 22px/1.2 'Space Grotesk', sans-serif;
+  text-transform: none;
+  color: #edf5ff;
+}
+.plan-confirmation__header p {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  font: 500 12px/1.5 'Inter', sans-serif;
+  color: #a9c4da;
+}
+.plan-confirmation__header > button { flex-shrink: 0; }
+.plan-confirmation__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+.plan-confirmation__balance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #345064;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #06b6d426, #0ea5e918, #6366f126);
+}
+.plan-confirmation__balance > div { min-width: 0; }
+.plan-confirmation__balance p { overflow-wrap: anywhere; }
+.plan-confirmation__limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.plan-confirmation__limits > div { overflow-wrap: anywhere; }
+.plan-confirmation__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  border-top: 1px solid #304054;
+  background: #142132;
+}
+.plan-confirmation button:focus-visible,
+.plan-confirmation input:focus-visible,
+.plan-confirmation select:focus-visible {
+  outline: 2px solid #69d8ef;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .plan-confirmation { border-radius: 18px; }
+  .plan-confirmation__header, .plan-confirmation__body, .plan-confirmation__footer { padding: 16px; }
+  .plan-confirmation__footer > div { width: 100%; }
+  .plan-confirmation__footer button { flex: 1; justify-content: center; }
+}
+
+.plan-confirmation__spirals {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 12px 24px 8px;
+  border-bottom: 1px solid #fbbf2433;
+  background: #02061799;
+}
+.plan-confirmation__ring {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 20px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #fde68a, #67e8f9 52%, #94a3b8);
+  box-shadow: 0 0 8px #22d3ee80;
+}
+.plan-confirmation__ring::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 6px;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  background: #020617;
+}
+.plan-confirmation__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  color: #020617;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8, #6366f1);
+  box-shadow: 0 0 18px #22d3ee66;
+}
+.plan-confirmation__icon svg { width: 24px; height: 24px; }
+@media (max-width: 480px) {
+  .plan-confirmation__spirals { padding-inline: 12px; }
+}
+
+/* Shared notebook binding for dialogs that do not have their own rings. */
+.kx-notepad-host {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #38bdf814 31px 32px) !important;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+.kx-notepad-binding {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 12px 16px 8px;
+  margin-bottom: 16px;
+  background: #02061799;
+  border-bottom: 1px solid #fbbf2433;
+  pointer-events: none;
+}
+.kx-notepad-binding__ring {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 20px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #fde68a, #67e8f9 52%, #94a3b8);
+  box-shadow: 0 0 8px #22d3ee80;
+}
+.kx-notepad-binding__ring::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 6px;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  background: #020617;
+}
+.kx-wallet-flow .kx-notepad-host {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #64748b14 31px 32px) !important;
+}
+@media (max-width: 480px) {
+  .kx-notepad-binding { padding-inline: 8px; }
+}
+#headlessui-portal-root [role="dialog"] .kx-notepad-host {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #38bdf814 31px 32px) !important;
+}
+.kx-loader .kx-notepad-binding { min-width: 220px; border-radius: 12px 12px 0 0; }
+.rewards-dialog .kx-notepad-binding { border-radius: 12px; }

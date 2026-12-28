@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../../components/common/NotepadBinding";
 import { useSelector, useDispatch } from "react-redux";
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { IoNotifications } from "react-icons/io5";
@@ -42,8 +43,9 @@ export default function NotificationPopup() {
         <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
           <DialogPanel
             transition
-            className="relative transform overflow-hidden rounded-3xl nw-glow-border nw-glass px-5 pb-5 pt-6 text-left shadow-2xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
+            className="kx-notepad-host kx-dialog kx-dialog--notice relative transform overflow-hidden rounded-3xl nw-glow-border nw-glass px-5 pb-5 pt-6 text-left shadow-2xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
           >
+<NotepadBinding />
             <div className="sm:flex sm:items-start">
               <div className="mx-auto flex size-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-400/30 sm:mx-0 sm:size-11">
                 <IoNotifications aria-hidden="true" className="size-6 text-cyan-300" />

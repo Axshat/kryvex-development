@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 import { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, TrendingUp, DollarSign, Activity, X, Check, AlertCircle } from 'lucide-react';
 
@@ -259,8 +260,9 @@ const TokenManager = () => {
 
         {/* Modal Layer */}
         {showModal && (
-          <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div className="nw-glow-border bg-[#0b101d] border border-white/10 rounded-3xl p-6 max-w-md w-full shadow-2xl relative overflow-hidden">
+          <div className="kx-overlay kx-overlay--asset fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div className="kx-notepad-host nw-glow-border bg-[#0b101d] border border-white/10 rounded-3xl p-6 max-w-md w-full shadow-2xl relative overflow-hidden">
+<NotepadBinding />
               <div className="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
                 <h2 className="text-xl font-bold text-slate-100 tracking-tight">
                   {modalMode === 'create' ? "Create Asset Token" : "Update Asset Settings"}

@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 import { Link } from "react-router-dom";
 import AdminPagination from "../../../components/common/AdminPagination";
 import { useState, useEffect, useMemo } from "react";
@@ -409,8 +410,9 @@ export default function AdminPrWithReq() {
       </div>
 
       {selectedWithdrawal && (
-        <div className="fixed inset-0 z-50 bg-[#060a14]/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#070b16] rounded-3xl shadow-2xl border border-white/10 w-full max-w-md p-6 relative">
+        <div className="kx-overlay kx-overlay--withdraw fixed inset-0 z-50 bg-[#060a14]/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="kx-notepad-host bg-[#070b16] rounded-3xl shadow-2xl border border-white/10 w-full max-w-md p-6 relative">
+<NotepadBinding />
             <button
               onClick={() => setSelectedWithdrawal(null)}
               className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 border border-white/10 hover:border-bull-light flex items-center justify-center text-muted hover:text-ink transition-all cursor-pointer"

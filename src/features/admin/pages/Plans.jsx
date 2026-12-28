@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -355,13 +356,14 @@ export default function Plans() {
 
       {/* Edit Plan Modal */}
       {editingPlan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="kx-overlay kx-overlay--plan fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
             className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={closeEdit}
           />
 
-          <div className="nw-glow-border relative w-full max-w-md bg-[#0b101d] border border-white/10 rounded-3xl shadow-2xl p-6">
+          <div className="kx-notepad-host nw-glow-border relative w-full max-w-md bg-[#0b101d] border border-white/10 rounded-3xl shadow-2xl p-6">
+<NotepadBinding />
             <div className="flex items-center justify-between mb-5 border-b border-white/10 pb-4">
               <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2.5">
                 <span className="w-1.5 h-5 rounded-full bg-gradient-to-b from-cyan-400 to-indigo-500" />

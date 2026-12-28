@@ -2,7 +2,7 @@ import {
   addROIWithdrawal,
   getAllWithdrawalByid,
 } from "../../../redux/withdrawalSlice";
-import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
+import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Spinner from "../../../components/common/Spinner";
@@ -157,11 +157,26 @@ export default function ROIWithdrawalConfirmation({ openModel, modelClose }) {
 
   return (
     <Dialog open={openModel} onClose={modelClose} className="relative z-50 font-sans">
-      <DialogBackdrop className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity" />
+      <DialogBackdrop transition className="fixed inset-0 bg-slate-950/75 backdrop-blur-lg transition-opacity duration-300 data-[closed]:opacity-0" />
 
       <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
         <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-          <DialogPanel className="relative transform overflow-hidden rounded-3xl nw-glow-border nw-glass text-left transition-all sm:my-8 sm:w-full sm:max-w-lg">
+          <DialogPanel
+            transition
+            className="kx-dialog kx-dialog--income relative transform rounded-3xl p-[1.5px] bg-gradient-to-br from-amber-300/70 via-cyan-400/60 to-emerald-400/70 shadow-[0_0_55px_-10px_rgba(34,211,238,0.4)] text-left transition-all duration-300 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 data-[closed]:translate-y-4 sm:my-8 sm:w-full sm:max-w-lg"
+          >
+            <div className="relative overflow-hidden rounded-[22px] bg-[#0d1526] bg-[linear-gradient(to_bottom,transparent_31px,rgba(56,189,248,0.08)_32px)] bg-[length:100%_32px]">
+              {/* Notepad Spiral Rings */}
+              <div className="relative z-20 flex items-center justify-around px-8 pt-3 pb-2 bg-slate-950/60 border-b border-amber-300/20">
+                {[...Array(8)].map((_, i) => (
+                  <div key={i} className="flex flex-col items-center">
+                    <span className="w-2.5 h-5 rounded-full bg-gradient-to-b from-amber-200 via-cyan-300 to-slate-400 shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
+                    <span className="w-3.5 h-1.5 -mt-1 rounded-full bg-slate-950 border border-white/20" />
+                  </div>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-amber-400/15 blur-3xl animate-pulse" />
+              <div className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl animate-pulse" />
 
             {/* Header */}
             <div className="px-6 sm:px-8 pt-8 pb-6 border-b border-white/10 relative z-10">
@@ -188,11 +203,11 @@ export default function ROIWithdrawalConfirmation({ openModel, modelClose }) {
                   <Zap className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-extrabold text-slate-100 tracking-tight">
+                  <DialogTitle as="h3" className="text-2xl font-extrabold text-slate-100 tracking-tight">
                     Withdraw ROI
-                  </h3>
+                  </DialogTitle>
                   <p className="text-[10px] font-mono font-bold text-cyan-300 uppercase tracking-widest mt-0.5">
-                    Secure Yield Engine
+                    Review your withdrawal details
                   </p>
                 </div>
               </div>
@@ -394,6 +409,7 @@ export default function ROIWithdrawalConfirmation({ openModel, modelClose }) {
             <div className="py-4 border-t border-white/10 text-[10px] text-slate-400 text-center flex items-center justify-center gap-2 bg-white/[0.02]">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span className="font-black uppercase tracking-widest text-slate-400">Kryvex · SECURE YIELD ENGINE</span>
+            </div>
             </div>
           </DialogPanel>
         </div>

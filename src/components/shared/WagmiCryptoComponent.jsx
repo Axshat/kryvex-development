@@ -1,3 +1,4 @@
+import NotepadBinding from "../common/NotepadBinding";
 import { useState, useEffect, useRef } from "react";
 import {
   useAccount,
@@ -478,8 +479,9 @@ const WagmiCryptoComponent = ({
 
   // Modal for withdrawal
   const renderWithdrawalModal = () => (
-    <div className="fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto text-left">
+    <div className="kx-wallet-flow fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="kx-notepad-host bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto text-left">
+<NotepadBinding />
         <div className={`h-1.5 ${GRADIENT}`} />
         <div className="p-6">
           {/* Modal Header */}

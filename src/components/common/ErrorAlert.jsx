@@ -1,3 +1,4 @@
+import NotepadBinding from "./NotepadBinding";
 
 
 import { useState, useEffect } from 'react'
@@ -27,16 +28,17 @@ export default function ErrorAlert({error}) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="kx-overlay kx-overlay--error fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/80 backdrop-blur-md animate-in fade-in duration-300"
+        className="absolute inset-0 bg-black/75 backdrop-blur-md transition-opacity duration-300"
         onClick={() => setOpen(false)}
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-lg transform transition-all duration-300 animate-in zoom-in-95">
-        <div className="nw-glow-border relative overflow-hidden rounded-3xl bg-[#0b101d] shadow-[0_24px_60px_rgba(0,0,0,0.75)] border border-rose-500/30">
+      <div className="relative w-full max-w-lg transform transition-all duration-300">
+        <div className="kx-notepad-host nw-glow-border relative overflow-hidden rounded-3xl bg-[#0b101d] shadow-[0_24px_60px_rgba(0,0,0,0.75)] border border-rose-500/30">
+<NotepadBinding />
           {/* Ambient glow */}
           <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full blur-3xl bg-rose-500/20" />
           <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full blur-3xl bg-amber-500/10" />
@@ -69,6 +71,7 @@ export default function ErrorAlert({error}) {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
+                aria-label="Close error alert"
                 className="p-2.5 text-slate-400 hover:text-white transition-all bg-white/[0.04] hover:bg-white/10 rounded-xl border border-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -101,7 +104,7 @@ export default function ErrorAlert({error}) {
                 type="button"
                 onClick={handleRetry}
                 disabled={isAnimating}
-                className="flex items-center gap-2 px-5 py-3 text-xs font-mono font-black uppercase tracking-wider text-white bg-gradient-to-r from-rose-500 to-amber-500 rounded-xl hover:opacity-95 transition-all disabled:opacity-50 cursor-pointer border-none shadow-[0_0_20px_rgba(244,63,94,0.28)]"
+                className="flex items-center gap-2 px-5 py-3 text-xs font-mono font-black uppercase tracking-wider text-white bg-gradient-to-r from-rose-500 to-amber-500 rounded-2xl hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer border-none shadow-[0_0_20px_rgba(244,63,94,0.28)]"
               >
                 <RefreshCw className={`w-4 h-4 ${isAnimating ? 'animate-spin' : ''}`} />
                 <span>{isAnimating ? 'Retrying...' : 'Try Again'}</span>
@@ -110,7 +113,7 @@ export default function ErrorAlert({error}) {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-slate-300 bg-white/[0.05] border border-white/10 rounded-xl hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+                className="px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-slate-300 bg-white/[0.05] border border-white/10 rounded-2xl hover:bg-white/10 hover:text-white active:scale-[0.98] transition-all cursor-pointer"
               >
                 Dismiss
               </button>

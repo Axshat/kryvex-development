@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../../components/common/NotepadBinding";
 
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -309,8 +310,9 @@ const Tokens = () => {
 
       {/* BUY MODAL */}
       {buyModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex justify-center items-center px-4 z-50 animate-in fade-in duration-200">
-          <div className="bg-app-surface border border-app-border rounded-2xl p-6 w-full max-w-md shadow-2xl">
+        <div className="kx-overlay kx-overlay--asset fixed inset-0 bg-black/80 backdrop-blur-sm flex justify-center items-center px-4 z-50 animate-in fade-in duration-200">
+          <div className="kx-notepad-host bg-app-surface border border-app-border rounded-2xl p-6 w-full max-w-md shadow-2xl">
+<NotepadBinding />
             <div className="flex items-start justify-between mb-5">
               <div>
                 <div className="flex items-center gap-2 mb-1">

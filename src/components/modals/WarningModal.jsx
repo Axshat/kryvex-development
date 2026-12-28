@@ -20,9 +20,19 @@ export default function UsageLimitModal({ totalLimit, usedLimit }) {
   return (
     <div className="font-sans">
       {showModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50">
-          <div className="relative w-full max-w-lg nw-glow-border rounded-2xl bg-[#070b16] border border-white/10 overflow-hidden shadow-2xl">
-            <div className="h-[2px] w-full bg-gradient-to-r from-amber-400 via-cyan-400 to-indigo-500" />
+        <div className="kx-overlay kx-overlay--warning fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50">
+          <div className="relative w-full max-w-lg rounded-3xl p-[1.5px] bg-gradient-to-br from-amber-400/75 via-cyan-400/55 to-indigo-400/75 shadow-[0_0_55px_-10px_rgba(251,191,36,0.35)]">
+            <div className="relative overflow-hidden rounded-[22px] bg-[#0d1526] bg-[linear-gradient(to_bottom,transparent_31px,rgba(251,191,36,0.08)_32px)] bg-[length:100%_32px]">
+              {/* Notepad Spiral Rings */}
+              <div className="relative z-20 flex items-center justify-around px-8 pt-2.5 pb-1.5 bg-slate-950/60 border-b border-amber-300/20">
+                {[...Array(8)].map((_, i) => (
+                  <div key={i} className="flex flex-col items-center">
+                    <span className="w-2.5 h-5 rounded-full bg-gradient-to-b from-amber-200 via-cyan-300 to-slate-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]" />
+                    <span className="w-3.5 h-1.5 -mt-1 rounded-full bg-slate-950 border border-white/20" />
+                  </div>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute -top-16 -right-16 h-44 w-44 rounded-full bg-amber-400/20 blur-3xl animate-pulse" />
 
             {/* Split Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
@@ -126,6 +136,7 @@ export default function UsageLimitModal({ totalLimit, usedLimit }) {
                 <TrendingUp className="w-4 h-4" />
                 <span>Upgrade Now</span>
               </button>
+            </div>
             </div>
           </div>
         </div>

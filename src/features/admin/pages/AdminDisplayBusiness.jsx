@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 // CHANGE: apni slices wale folder ka sahi path likho (jahan store.js aur topupSlice.js hain)
@@ -52,13 +53,14 @@ const AdminDisplayBusiness = ({ onClose, userId, name, onSaved }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      className="kx-overlay kx-overlay--business fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl bg-[#070b16] border border-white/10 shadow-2xl p-6"
+        className="kx-notepad-host w-full max-w-md rounded-3xl bg-[#070b16] border border-white/10 shadow-2xl p-6"
         onClick={(e) => e.stopPropagation()}
       >
+<NotepadBinding />
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4 mb-5">
           <div>

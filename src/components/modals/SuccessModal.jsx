@@ -1,4 +1,4 @@
-import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
+import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import { useDispatch } from "react-redux";
 import { Check, X } from "lucide-react";
 
@@ -13,11 +13,24 @@ export default function SuccessModal({ open, setOpen, message, reset }) {
 
   return (
     <Dialog open={open} onClose={setOpen} className="relative z-50 font-sans">
-      <DialogBackdrop className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300" />
+      <DialogBackdrop transition className="fixed inset-0 bg-slate-950/75 backdrop-blur-lg transition-opacity duration-300 data-[closed]:opacity-0" />
 
       <div className="fixed inset-0 z-10 overflow-y-auto flex items-center justify-center p-4">
-        <DialogPanel className="relative w-full max-w-md nw-glow-border rounded-2xl bg-[#070b16] border border-white/10 overflow-hidden shadow-2xl transition-all">
-          <div className="h-[2px] w-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400" />
+        <DialogPanel
+          transition
+          className="kx-dialog kx-dialog--success relative w-full max-w-md rounded-3xl p-[1.5px] bg-gradient-to-br from-amber-300/70 via-cyan-400/60 to-emerald-400/70 shadow-[0_0_50px_-10px_rgba(34,211,238,0.4)] transition-all duration-300 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 data-[closed]:translate-y-4"
+        >
+          <div className="relative overflow-hidden rounded-[22px] bg-[#0d1526] bg-[linear-gradient(to_bottom,transparent_31px,rgba(56,189,248,0.08)_32px)] bg-[length:100%_32px]">
+            {/* Notepad Spiral Rings */}
+            <div className="relative z-20 flex items-center justify-around px-8 pt-2.5 pb-1.5 bg-slate-950/60 border-b border-amber-300/20">
+              {[...Array(7)].map((_, i) => (
+                <div key={i} className="flex flex-col items-center">
+                  <span className="w-2 h-4 rounded-full bg-gradient-to-b from-amber-200 via-cyan-300 to-slate-400 shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
+                  <span className="w-3 h-1 -mt-0.5 rounded-full bg-slate-950 border border-white/20" />
+                </div>
+              ))}
+            </div>
+            <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl animate-pulse" />
 
           {/* Split Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
@@ -33,11 +46,11 @@ export default function SuccessModal({ open, setOpen, message, reset }) {
                 <Check className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-slate-100 uppercase tracking-tight">
-                  Operation Successful
-                </h3>
+                <DialogTitle as="h3" className="text-base font-extrabold text-slate-100 uppercase tracking-tight">
+                  Operation successful
+                </DialogTitle>
                 <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-300">
-                  Execution Confirmed
+                  Your request has been completed
                 </p>
               </div>
             </div>
@@ -76,6 +89,7 @@ export default function SuccessModal({ open, setOpen, message, reset }) {
               <Check className="w-4 h-4" />
               <span>Continue</span>
             </button>
+          </div>
           </div>
         </DialogPanel>
       </div>

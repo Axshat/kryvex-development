@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../../components/common/NotepadBinding";
 import { useState, useEffect } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { FaHome } from "react-icons/fa";
@@ -31,10 +32,11 @@ export function TradeSuccessModal({
   const defaultMessage = "Congratulations! Your share of the hotel income has been credited!";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="kx-overlay kx-overlay--success fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
       {showConfetti && <Confetti />}
 
-      <div className="nw-glow-border relative w-full max-w-md bg-[#0b101d] border border-white/10 rounded-3xl shadow-2xl overflow-hidden">
+      <div className="kx-notepad-host nw-glow-border relative w-full max-w-md bg-[#0b101d] border border-white/10 rounded-3xl shadow-2xl overflow-hidden">
+<NotepadBinding />
         {/* Close button */}
         <button
           onClick={onClose}

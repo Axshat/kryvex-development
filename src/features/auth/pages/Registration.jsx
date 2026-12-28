@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 // import { useState, useEffect, useRef } from "react";
 // import { Link, useLocation, useNavigate } from "react-router-dom";
 // import { useFormik } from "formik";
@@ -629,7 +630,7 @@
 
 //       {/* Success Modal */}
 //       {registrationSuccess && (
-//         <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
+//         <div className="kx-overlay kx-overlay--success fixed inset-0 flex items-center justify-center z-50 p-4">
 //           <div
 //             className="fixed inset-0 bg-[#040916]/80 backdrop-blur-sm transition-opacity"
 //             onClick={handleSuccessClose}
@@ -1236,13 +1237,14 @@ export default function Registration() {
 
       {/* Success Modal */}
       {registrationSuccess && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
+        <div className="kx-overlay kx-overlay--success fixed inset-0 flex items-center justify-center z-50 p-4">
           <div className="fixed inset-0 bg-[#040916]/80 backdrop-blur-sm transition-opacity" onClick={handleSuccessClose} />
 
           <div
-            className="nw-glow-border relative w-full max-w-lg rounded-3xl overflow-hidden nw-glass"
+            className="kx-notepad-host nw-glow-border relative w-full max-w-lg rounded-3xl overflow-hidden nw-glass"
             style={{ backgroundColor: "var(--nw-bg-card)", color: "var(--nw-text-primary)" }}
           >
+<NotepadBinding />
             <div
               className="h-1.5 w-full"
               style={{

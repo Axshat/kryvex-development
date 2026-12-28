@@ -1,4 +1,4 @@
-import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
+import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import { useDispatch } from "react-redux";
 import { TriangleAlert, X } from "lucide-react";
 
@@ -21,9 +21,19 @@ export default function ErrorModal({ open, setOpen, error, reset }) {
         <div className="flex min-h-full items-center justify-center p-4">
           <DialogPanel
             transition
-            className="relative w-full max-w-md nw-glow-border rounded-2xl bg-[#070b16] border border-white/10 overflow-hidden shadow-2xl transition-all data-[closed]:scale-95 data-[closed]:opacity-0"
+            className="kx-dialog kx-dialog--error relative w-full max-w-md rounded-3xl p-[1.5px] bg-gradient-to-br from-rose-400/75 via-amber-400/50 to-rose-500/75 shadow-[0_0_50px_-10px_rgba(244,63,94,0.45)] transition-all duration-300 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 data-[closed]:translate-y-4"
           >
-            <div className="h-[2px] w-full bg-gradient-to-r from-rose-500 via-amber-400 to-rose-500" />
+            <div className="relative overflow-hidden rounded-[22px] bg-[#0d1526] bg-[linear-gradient(to_bottom,transparent_31px,rgba(244,63,94,0.08)_32px)] bg-[length:100%_32px]">
+              {/* Notepad Spiral Rings */}
+              <div className="relative z-20 flex items-center justify-around px-8 pt-2.5 pb-1.5 bg-slate-950/60 border-b border-rose-400/20">
+                {[...Array(7)].map((_, i) => (
+                  <div key={i} className="flex flex-col items-center">
+                    <span className="w-2 h-4 rounded-full bg-gradient-to-b from-amber-200 via-rose-300 to-slate-400 shadow-[0_0_8px_rgba(244,63,94,0.45)]" />
+                    <span className="w-3 h-1 -mt-0.5 rounded-full bg-slate-950 border border-white/20" />
+                  </div>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-rose-500/20 blur-3xl animate-pulse" />
 
             {/* Split Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
@@ -32,11 +42,11 @@ export default function ErrorModal({ open, setOpen, error, reset }) {
                   <TriangleAlert className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-slate-100 uppercase tracking-tight">
-                    Operation Failed
-                  </h3>
+                  <DialogTitle as="h3" className="text-base font-extrabold text-slate-100 uppercase tracking-tight">
+                    Operation failed
+                  </DialogTitle>
                   <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-300">
-                    Execution Error Alert
+                    Please review the error below
                   </p>
                 </div>
               </div>
@@ -75,6 +85,7 @@ export default function ErrorModal({ open, setOpen, error, reset }) {
                 <TriangleAlert className="w-4 h-4" />
                 <span>Dismiss</span>
               </button>
+            </div>
             </div>
           </DialogPanel>
         </div>

@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 // import { useState } from 'react'
 // import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 // import { CircleAlert, X } from 'lucide-react'
@@ -13,7 +14,7 @@
 //         className="fixed inset-0 bg-black bg-opacity-75 transition-opacity data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in"
 //       />
 
-//       <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
+//       <div className="kx-overlay kx-overlay--error fixed inset-0 z-10 w-screen overflow-y-auto">
 //         <div className="flex lg:min-h-full mt-48 lg:mt-0 items-end justify-center p-4 text-center sm:items-center sm:p-0">
 //           <DialogPanel
 //             transition
@@ -87,12 +88,13 @@ export default function ErrorAlert({error}) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="kx-overlay kx-overlay--error fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/90 backdrop-blur-md animate-in fade-in duration-300"></div>
       
       {/* Modal */}
-      <div className="relative w-full max-w-lg transform transition-all duration-500 animate-in zoom-in-95 slide-in-from-bottom-4">
+      <div className="kx-notepad-host relative w-full max-w-lg transform transition-all duration-500 animate-in zoom-in-95 slide-in-from-bottom-4">
+<NotepadBinding />
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-gray-900 via-black to-gray-800 shadow-2xl border border-red-500/20">
           
           {/* Animated Background Effects */}

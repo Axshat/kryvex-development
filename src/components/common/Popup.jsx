@@ -1,3 +1,4 @@
+import NotepadBinding from "./NotepadBinding";
 import { useSelector, useDispatch } from "react-redux";
 import { getBanner } from "../../redux/notificationSlice";
 import { useEffect, useState } from "react";
@@ -24,7 +25,7 @@ export default function Popup() {
     <>
       {previewImage && (
         <>
-          {/* <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50">
+          {/* <div className="kx-overlay kx-overlay--notice fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50">
             <div className="relative">
               <img
                 src={previewImage}
@@ -39,8 +40,9 @@ export default function Popup() {
               </button>
             </div>
           </div> */}
-          <div className="fixed inset-0 flex items-center justify-center bg-black/75 backdrop-blur-md z-50 p-4">
-            <div className="relative nw-glow-border rounded-3xl p-1.5 nw-glass max-w-2xl">
+          <div className="kx-overlay kx-overlay--notice fixed inset-0 flex items-center justify-center bg-black/75 backdrop-blur-md z-50 p-4">
+            <div className="kx-notepad-host relative nw-glow-border rounded-3xl p-1.5 nw-glass max-w-2xl">
+<NotepadBinding />
               <img
                 src={previewImage}
                 alt="Preview"

@@ -6,7 +6,7 @@ import {
   sendOTP,
   verifyOTP,
 } from "../../../redux/otpSlice";
-import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
+import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Spinner from "../../../components/common/Spinner";
@@ -184,15 +184,30 @@ export default function PrincipleWithdrawal({ openModel, modelClose }) {
 
   return (
     <Dialog open={!!openModel} onClose={modelClose} className="relative z-50">
-      <DialogBackdrop className="fixed inset-0 bg-black/60 backdrop-blur-xs" />
+      <DialogBackdrop transition className="fixed inset-0 bg-slate-950/75 backdrop-blur-lg transition-opacity duration-300 data-[closed]:opacity-0" />
       <div className="fixed inset-0 z-50 w-screen overflow-y-auto hide-scrollbar">
         <div className="flex min-h-full items-center justify-center p-4">
-          <DialogPanel className="relative transform overflow-hidden rounded-3xl nw-glow-border nw-glass text-left transition-all sm:my-8 sm:w-full sm:max-w-lg">
+          <DialogPanel
+            transition
+            className="kx-dialog kx-dialog--withdraw relative transform rounded-3xl p-[1.5px] bg-gradient-to-br from-amber-300/70 via-cyan-400/60 to-emerald-400/70 shadow-[0_0_55px_-10px_rgba(34,211,238,0.4)] text-left transition-all duration-300 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 data-[closed]:translate-y-4 sm:my-8 sm:w-full sm:max-w-lg"
+          >
+            <div className="relative overflow-hidden rounded-[22px] bg-[#0d1526] bg-[linear-gradient(to_bottom,transparent_31px,rgba(56,189,248,0.08)_32px)] bg-[length:100%_32px]">
+              {/* Notepad Spiral Rings */}
+              <div className="relative z-20 flex items-center justify-around px-8 pt-3 pb-2 bg-slate-950/60 border-b border-amber-300/20">
+                {[...Array(8)].map((_, i) => (
+                  <div key={i} className="flex flex-col items-center">
+                    <span className="w-2.5 h-5 rounded-full bg-gradient-to-b from-amber-200 via-cyan-300 to-slate-400 shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
+                    <span className="w-3.5 h-1.5 -mt-1 rounded-full bg-slate-950 border border-white/20" />
+                  </div>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-amber-400/15 blur-3xl animate-pulse" />
+              <div className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl animate-pulse" />
             {/* Header */}
             <div className="relative border-b border-white/10 px-6 py-5 overflow-hidden">
               <div className="pr-10">
-                <h3 className="text-[20px] font-extrabold nw-text-gradient tracking-wider uppercase m-0">Principle Withdrawal</h3>
-                <p className="text-[10px] font-mono text-slate-400 tracking-[3px] mt-1 uppercase">SECURE TRANSACTION</p>
+                <DialogTitle as="h3" className="text-[20px] font-extrabold nw-text-gradient tracking-wider uppercase m-0">Principal withdrawal</DialogTitle>
+                <p className="text-[10px] font-mono text-slate-400 tracking-[3px] mt-1 uppercase">Withdrawal request</p>
 
                 {/* Amount Pill */}
                 <div className="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-400/25 rounded-full px-3.5 py-1.5 mt-3">
@@ -270,7 +285,7 @@ export default function PrincipleWithdrawal({ openModel, modelClose }) {
                     <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                   </svg>
                   <div>
-                    <h4 className="text-[13px] font-bold text-amber-300 m-0">Pending Principle Withdrawal</h4>
+                    <h4 className="text-[13px] font-bold text-amber-300 m-0">Pending Principal withdrawal</h4>
                     <p className="text-xs text-amber-200/80 mt-1 leading-relaxed">
                       You have a pending request. Please wait for it to be processed.
                     </p>
@@ -477,6 +492,7 @@ export default function PrincipleWithdrawal({ openModel, modelClose }) {
                   <p className="text-center text-[10px] tracking-[4px] text-slate-500 mt-6 uppercase">Kryvex · SECURE WITHDRAWAL</p>
                 </form>
               )}
+            </div>
             </div>
           </DialogPanel>
         </div>

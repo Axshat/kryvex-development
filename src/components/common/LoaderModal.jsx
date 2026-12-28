@@ -1,3 +1,4 @@
+import NotepadBinding from "./NotepadBinding";
 import { motion, AnimatePresence } from "framer-motion";
 import { useId } from "react";
 import { createPortal } from "react-dom";
@@ -17,13 +18,14 @@ export default function LoaderModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden select-none bg-[#02050c]/95 backdrop-blur-xl"
+          className="kx-loader fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden select-none bg-[#02050c]/95 backdrop-blur-xl"
         >
           {/* 3D Volumetric Fog & Cloud Illustration Backdrop */}
           <FogCloudBackdrop />
 
           {/* Orbital Logo Core */}
           <div className="relative z-10 flex flex-col items-center">
+            <NotepadBinding />
             <div
               className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52"
               style={{ perspective: "700px" }}

@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 import { Link } from "react-router-dom";
 import AdminPagination from "../../../components/common/AdminPagination";
 import { useState, useEffect, useMemo } from "react";
@@ -491,8 +492,9 @@ export default function WithdrawalRequests() {
 
       {/* Crypto payout modal */}
       {selectedWithdrawal && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="nw-glow-border bg-[#0b101d] rounded-3xl shadow-2xl border border-white/10 w-full max-w-md p-6 relative">
+        <div className="kx-overlay kx-overlay--withdraw fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="kx-notepad-host nw-glow-border bg-[#0b101d] rounded-3xl shadow-2xl border border-white/10 w-full max-w-md p-6 relative">
+<NotepadBinding />
             <button
               onClick={() => setSelectedWithdrawal(null)}
               className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/[0.05] border border-white/10 hover:border-cyan-400/50 flex items-center justify-center text-slate-400 hover:text-slate-100 transition-all cursor-pointer"

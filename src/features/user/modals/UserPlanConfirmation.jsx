@@ -1,13 +1,13 @@
 import {
   Dialog,
   DialogBackdrop,
-  DialogPanel,
+  DialogPanel, DialogTitle,
 } from "@headlessui/react";
 import { addTopup, clearErrors, clearMessage } from "../../../redux/topupSlice";
 import { getMyProfile } from "../../../redux/userSlice";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Coins, Calendar, X, Zap, Sparkles, Wallet, AlertCircle } from "lucide-react";
+import { Coins, Calendar, X, Zap, Wallet, AlertCircle } from "lucide-react";
 
 // user_plans.business column = the user's fund.
 // Searches the state for a "business" key, whether it is top-level
@@ -109,22 +109,29 @@ export default function UserPlanConfirmation({ isclose, plan, user_id }) {
 
   return (
     <Dialog open={open} onClose={isclose} className="relative z-50 font-sans">
-      <DialogBackdrop className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300" />
+      <DialogBackdrop transition className="fixed inset-0 bg-slate-950/75 backdrop-blur-lg transition-opacity duration-300 data-[closed]:opacity-0" />
 
       <div className="fixed inset-0 z-10 overflow-y-auto flex items-center justify-center p-4">
-        <DialogPanel className="relative w-full max-w-md nw-glow-border rounded-2xl bg-[#070b16] border border-white/10 overflow-hidden text-left shadow-2xl transition-all">
-          <div className="h-[2px] w-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-400" />
+        <DialogPanel
+          transition
+          className="plan-confirmation"
+        >
+          <div className="plan-confirmation__spirals" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, index) => (
+              <span className="plan-confirmation__ring" key={index} />
+            ))}
+          </div>
 
-          {/* Split Header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
+          {/* Header */}
+          <div className="plan-confirmation__header">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 shrink-0">
+              <div className="plan-confirmation__icon">
                 <Zap className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-slate-100 uppercase tracking-tight">
+                <DialogTitle as="h3" className="text-base font-extrabold text-slate-100 uppercase tracking-tight">
                   Confirm <span className="nw-text-gradient">Purchase</span>
-                </h3>
+                </DialogTitle>
                 <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-300">
                   PLAN: <strong className="uppercase">{plan?.name}</strong>
                 </p>
@@ -132,6 +139,7 @@ export default function UserPlanConfirmation({ isclose, plan, user_id }) {
             </div>
             <button
               type="button"
+              aria-label="Close purchase confirmation"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -144,9 +152,9 @@ export default function UserPlanConfirmation({ isclose, plan, user_id }) {
           </div>
 
           {/* Body */}
-          <div className="p-5 space-y-4">
+          <div className="plan-confirmation__body">
             {/* Available Fund Balance (user_plans.business) */}
-            <div className="flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-amber-500/10 border border-white/10">
+            <div className="plan-confirmation__balance">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
                   <Wallet className="w-4 h-4 text-cyan-300" />
@@ -173,13 +181,14 @@ export default function UserPlanConfirmation({ isclose, plan, user_id }) {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+              <label htmlFor="plan-purchase-amount" className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
                 Enter Amount ($)
               </label>
               <div className="relative">
                 <Coins className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-cyan-400" />
                 <input
                   type="number"
+                  id="plan-purchase-amount"
                   value={amount}
                   onChange={handleAmountChange}
                   placeholder={`${minAmount}`}
@@ -194,7 +203,7 @@ export default function UserPlanConfirmation({ isclose, plan, user_id }) {
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="plan-confirmation__limits">
               <div className="p-3 rounded-xl bg-black/35 border border-white/10 text-xs font-mono text-slate-200">
                 <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-0.5">
                   Minimum
@@ -219,12 +228,13 @@ export default function UserPlanConfirmation({ isclose, plan, user_id }) {
 
             {plan?.isCompound && (
               <div className="space-y-2">
-                <label className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                <label htmlFor="plan-purchase-duration" className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
                   Select Duration
                 </label>
                 <div className="relative">
                   <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-indigo-400" />
                   <select
+                    id="plan-purchase-duration"
                     value={duration}
                     onChange={handleDurationChange}
                     className="w-full bg-black/45 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-sm font-mono font-bold text-slate-100 outline-none focus:border-cyan-400 transition-all appearance-none cursor-pointer"
@@ -252,11 +262,7 @@ export default function UserPlanConfirmation({ isclose, plan, user_id }) {
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-between gap-3 px-5 py-4 border-t border-white/[0.08] bg-white/[0.02]">
-            <span className="text-[10px] font-mono text-slate-400 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Kryvex Engine</span>
-            </span>
+          <div className="plan-confirmation__footer">
             <div className="flex items-center gap-2.5">
               <button
                 type="button"

@@ -175,214 +175,246 @@ export default function UserTopup() {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent font-sans relative overflow-x-hidden pb-16">
+    <div className="min-h-screen bg-transparent font-sans relative overflow-x-clip pb-16">
+      <style>{`
+        @keyframes topupFadeUp {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .topup-animate-in {
+          animation: topupFadeUp 0.45s ease-out both;
+        }
+      `}</style>
       {message && <SuccessAlert message={message} />}
       {error && <ErrorAlert error={error} />}
       <Loader isLoading={loading} />
 
-      <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-6 space-y-6 relative z-10">
-        {/* ── TOP BENTO SPLIT: TOPUP COMMAND POD + 4 METRICS ── */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
-          {/* Left: Top-Up Hero Pod */}
-          <div className="xl:col-span-5 nw-glow-border rounded-3xl p-6 sm:p-7 nw-glass flex flex-col justify-between gap-5">
-            <div className="space-y-3">
+      <div className="max-w-[1600px] mx-auto px-4 md:px-6 py-6 relative z-10">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          {/* ── LEFT COLUMN: COMMAND CARD + 2x2 STAT TILES ── */}
+          <div className="xl:col-span-4 xl:sticky xl:top-6 space-y-5">
+            <div className="nw-glow-border rounded-3xl p-6 nw-glass relative overflow-hidden topup-animate-in">
               <div
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[10px] font-mono font-bold uppercase tracking-widest"
+                className="absolute top-0 left-0 right-0 h-1"
                 style={{
-                  backgroundColor: "rgba(var(--nw-accent-primary-rgb), 0.1)",
-                  borderColor: "rgba(var(--nw-accent-primary-rgb), 0.3)",
-                  color: "var(--nw-accent-primary)",
+                  background:
+                    "linear-gradient(90deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
                 }}
-              >
-                <Sparkles className="w-3 h-3" />
-                ACCOUNT FUNDING ENGINE
+              />
+              <div className="space-y-3">
+                <div
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[10px] font-mono font-bold uppercase tracking-widest"
+                  style={{
+                    backgroundColor: "rgba(var(--nw-accent-primary-rgb), 0.1)",
+                    borderColor: "rgba(var(--nw-accent-primary-rgb), 0.3)",
+                    color: "var(--nw-accent-primary)",
+                  }}
+                >
+                  <Sparkles className="w-3 h-3" />
+                  Account Top-Up
+                </div>
+
+                <h1
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    color: "var(--nw-text-primary)",
+                  }}
+                >
+                  Top-Up & <span className="nw-text-gradient">Re-Top-Up</span>
+                </h1>
+                <p
+                  className="text-xs sm:text-sm leading-relaxed"
+                  style={{ color: "var(--nw-text-secondary)" }}
+                >
+                  Add funds to your account, upgrade your plan, and track your
+                  top-up status in real time.
+                </p>
               </div>
 
-              <h1
-                className="text-3xl sm:text-4xl font-extrabold tracking-tight"
+              <button
+                type="button"
+                onClick={() => setOpenModel(true)}
+                className="mt-5 w-full py-3.5 px-6 rounded-2xl font-mono font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 style={{
-                  fontFamily: "var(--font-display)",
-                  color: "var(--nw-text-primary)",
+                  background:
+                    "linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
+                  color: "var(--nw-bg-primary)",
+                  boxShadow: "var(--nw-shadow-mint)",
                 }}
               >
-                Retop-Up <span className="nw-text-gradient">Ledger</span>
-              </h1>
-              <p
-                className="text-xs sm:text-sm leading-relaxed"
-                style={{ color: "var(--nw-text-secondary)" }}
-              >
-                Activate new tiers, manage re-top-up allocations, and track
-                real-time funding confirmations.
-              </p>
+                <Plus className="w-4 h-4" />
+                <span>New Top-Up</span>
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setOpenModel(true)}
-              className="w-full py-3.5 px-6 rounded-2xl font-mono font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] cursor-pointer"
-              style={{
-                background:
-                  "linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
-                color: "var(--nw-bg-primary)",
-                boxShadow: "var(--nw-shadow-mint)",
-              }}
-            >
-              <Plus className="w-4 h-4" />
-              <span>Execute Re-Top-Up</span>
-            </button>
-          </div>
-
-          {/* Right: 2x2 Metrics Grid */}
-          <div className="xl:col-span-7 grid grid-cols-2 gap-4">
-            {stats.map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.label}
-                  className="nw-glass-card rounded-2xl p-5 flex flex-col justify-between gap-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="text-[11px] font-mono uppercase tracking-wider"
-                      style={{ color: "var(--nw-text-muted)" }}
-                    >
-                      {s.label}
-                    </span>
-                    <div
-                      className="w-9 h-9 rounded-xl flex items-center justify-center border"
-                      style={{
-                        backgroundColor: "rgba(255,255,255,0.04)",
-                        borderColor: "var(--nw-border)",
-                        color: s.accent,
-                      }}
-                    >
-                      <Icon className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <p
-                    className="text-2xl sm:text-3xl font-black font-mono"
-                    style={{ color: "var(--nw-text-primary)" }}
+            {/* 2x2 Compact Stat Tiles */}
+            <div className="grid grid-cols-2 gap-3.5">
+              {stats.map((s, idx) => {
+                const Icon = s.icon;
+                return (
+                  <div
+                    key={s.label}
+                    className="nw-glass-card rounded-2xl p-4 border border-white/10 border-t-2 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 topup-animate-in"
+                    style={{
+                      borderTopColor: s.accent,
+                      animationDelay: `${(idx + 1) * 60}ms`,
+                    }}
                   >
-                    {s.value}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* ── TOP-UP LEDGER TABLE ── */}
-        <div className="nw-glass-card rounded-3xl overflow-hidden">
-          <div className="p-5 sm:px-7 border-b border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div>
-              <h2
-                className="text-base sm:text-lg font-bold"
-                style={{ color: "var(--nw-text-primary)" }}
-              >
-                Funding History
-              </h2>
-              <p
-                className="text-[11px] font-mono"
-                style={{ color: "var(--nw-text-muted)" }}
-              >
-                Total Records: {filteredTopups.length} • Currency: USD ($)
-              </p>
-            </div>
-
-            <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search by email, type, status..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded-xl py-2.5 pl-10 pr-4 text-sm border outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[680px]">
-              <thead>
-                <tr className="border-b border-white/10">
-                  {["User", "Amount", "Status", "Timestamp"].map((h) => (
-                    <th
-                      key={h}
-                      className="px-6 py-4 text-[11px] font-mono font-bold uppercase tracking-widest"
-                    >
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {filteredTopups.length > 0 ? (
-                  filteredTopups.map((item, idx) => {
-                    const badge = getStatusBadge(item?.status);
-                    // column ka naam alag ho sakta hai (createdAT / createdAt / created_at)
-                    const { date, time } = formatDate(
-                      item?.createdAT ?? item?.createdAt ?? item?.created_at
-                    );
-                    return (
-                      <tr
-                        key={item?.id || idx}
-                        className="hover:bg-white/[0.03] transition-colors"
-                      >
-                        <td className="px-6 py-4">
-                          <span
-                            className="text-sm font-semibold"
-                            style={{ color: "var(--nw-text-primary)" }}
-                          >
-                            {item?.userto_email || getItemLabel(item?.item)}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4">
-                          <span
-                            className="font-mono font-black text-base"
-                            style={{ color: "var(--nw-accent-primary)" }}
-                          >
-                            ${Number(item?.amount || 0).toFixed(2)}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase border ${badge.color}`}
-                          >
-                            {badge.icon}
-                            {item?.status || "Unknown"}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4 text-xs font-mono">
-                          <div style={{ color: "var(--nw-text-primary)" }}>
-                            {date}
-                          </div>
-                          <div style={{ color: "var(--nw-text-muted)" }}>
-                            {time}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })
-                ) : (
-                  <tr>
-                    <td colSpan={4} className="py-14 text-center">
-                      <p
-                        className="text-xs font-mono font-bold uppercase tracking-widest mb-1"
-                        style={{ color: "var(--nw-text-secondary)" }}
-                      >
-                        No Top-up Records Found
-                      </p>
-                      <p
-                        className="text-xs"
+                    <div className="flex items-center justify-between mb-2">
+                      <span
+                        className="text-[10px] font-mono uppercase tracking-wider truncate"
                         style={{ color: "var(--nw-text-muted)" }}
                       >
-                        Your top-up requests and history will appear here.
-                      </p>
-                    </td>
+                        {s.label}
+                      </span>
+                      <Icon
+                        className="w-4 h-4 shrink-0"
+                        style={{ color: s.accent }}
+                      />
+                    </div>
+                    <p
+                      className="text-lg sm:text-xl font-black font-mono truncate"
+                      style={{ color: "var(--nw-text-primary)" }}
+                    >
+                      {s.value}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* ── RIGHT COLUMN: TOP-UP LEDGER TABLE ── */}
+          <div className="xl:col-span-8 nw-glass-card rounded-3xl overflow-hidden topup-animate-in" style={{ animationDelay: "180ms" }}>
+            <div className="p-5 sm:px-7 border-b border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div>
+                <h2
+                  className="text-base sm:text-lg font-bold"
+                  style={{ color: "var(--nw-text-primary)" }}
+                >
+                  Top-Up History
+                </h2>
+                <p
+                  className="text-[11px] font-mono"
+                  style={{ color: "var(--nw-text-muted)" }}
+                >
+                  {filteredTopups.length}{" "}
+                  {filteredTopups.length === 1 ? "record" : "records"} • Amounts
+                  in USD ($)
+                </p>
+              </div>
+
+              <div className="relative w-full sm:w-72">
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Search by email, type, or status..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full rounded-xl py-2.5 pl-10 pr-4 text-sm bg-white/[0.03] border border-white/10 focus:border-white/25 outline-none transition-colors duration-200"
+                />
+              </div>
+            </div>
+
+            <div className="overflow-x-auto custom-scroll">
+              <table className="w-full text-left border-collapse min-w-[540px]">
+                <thead>
+                  <tr className="border-b border-white/10">
+                    {["User", "Amount", "Status", "Timestamp"].map((h) => (
+                      <th
+                        key={h}
+                        className="px-6 py-4 text-[11px] font-mono font-bold uppercase tracking-widest"
+                        style={{ color: "var(--nw-text-muted)" }}
+                      >
+                        {h}
+                      </th>
+                    ))}
                   </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {filteredTopups.length > 0 ? (
+                    filteredTopups.map((item, idx) => {
+                      const badge = getStatusBadge(item?.status);
+                      // column ka naam alag ho sakta hai (createdAT / createdAt / created_at)
+                      const { date, time } = formatDate(
+                        item?.createdAT ?? item?.createdAt ?? item?.created_at
+                      );
+                      return (
+                        <tr
+                          key={item?.id || idx}
+                          className="hover:bg-white/[0.03] transition-colors"
+                        >
+                          <td className="px-6 py-4">
+                            <div className="flex items-center gap-3">
+                              <div
+                                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border shrink-0"
+                                style={{
+                                  backgroundColor: "rgba(var(--nw-accent-primary-rgb), 0.12)",
+                                  borderColor: "rgba(var(--nw-accent-primary-rgb), 0.25)",
+                                  color: "var(--nw-accent-primary)",
+                                }}
+                              >
+                                {(item?.userto_email || getItemLabel(item?.item))
+                                  ?.charAt(0)
+                                  ?.toUpperCase()}
+                              </div>
+                              <span
+                                className="text-sm font-semibold truncate max-w-[220px]"
+                                style={{ color: "var(--nw-text-primary)" }}
+                              >
+                                {item?.userto_email || getItemLabel(item?.item)}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <span
+                              className="font-mono font-black text-base"
+                              style={{ color: "var(--nw-accent-primary)" }}
+                            >
+                              ${Number(item?.amount || 0).toFixed(2)}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4">
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase border ${badge.color}`}
+                            >
+                              {badge.icon}
+                              {item?.status || "Unknown"}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4 text-xs font-mono">
+                            <div style={{ color: "var(--nw-text-primary)" }}>
+                              {date}
+                            </div>
+                            <div style={{ color: "var(--nw-text-muted)" }}>
+                              {time}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  ) : (
+                    <tr>
+                      <td colSpan={4} className="py-14 text-center">
+                        <p
+                          className="text-xs font-mono font-bold uppercase tracking-widest mb-1"
+                          style={{ color: "var(--nw-text-secondary)" }}
+                        >
+                          No Top-Ups Yet
+                        </p>
+                        <p
+                          className="text-xs"
+                          style={{ color: "var(--nw-text-muted)" }}
+                        >
+                          Your top-up requests and transaction history will show up here.
+                        </p>
+                      </td>
+                    </tr>
                 )}
               </tbody>
-            </table>
+              </table>
+            </div>
           </div>
         </div>
       </div>

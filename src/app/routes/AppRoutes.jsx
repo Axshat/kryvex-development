@@ -9,12 +9,15 @@ import { userRoutes } from "./UserRoutes";
 import { errorRoutes } from "./ErrorRoutes";
 
 const Impersonate = React.lazy(() => import("../../features/Impersonate"));
+const GuestRoute = React.lazy(() => import("./guards/GuestRoute"));
 
 export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<ThemeProvider><PubLayout /></ThemeProvider>}>
-        <Route path="/" element={<Home />} />
+        <Route element={<GuestRoute />}>
+          <Route path="/" element={<Home />} />
+        </Route>
       </Route>
       <Route path="/impersonate" element={<Impersonate />} />
       {authRoutes}

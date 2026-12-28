@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useMemo } from "react";
 import AdminPagination from "../../../components/common/AdminPagination";
@@ -491,8 +492,9 @@ export default function Deposits() {
 
       {/* Image Preview Modal */}
       {previewImage && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/80 backdrop-blur-sm z-50 p-4" onClick={handleClosePreview}>
-          <div className="relative max-w-4xl max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
+        <div className="kx-overlay kx-overlay--scan fixed inset-0 flex items-center justify-center bg-black/80 backdrop-blur-sm z-50 p-4" onClick={handleClosePreview}>
+          <div className="kx-notepad-host relative max-w-4xl max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
+<NotepadBinding />
             <img
               src={previewImage}
               alt="Preview"

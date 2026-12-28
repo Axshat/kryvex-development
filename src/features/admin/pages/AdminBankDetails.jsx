@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 import { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
@@ -286,7 +287,7 @@ export default function AdminBankDetails() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-[#060a14]/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+            className="kx-overlay kx-overlay--bank fixed inset-0 bg-[#060a14]/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
             onClick={closeEdit}
           >
             <motion.div
@@ -294,8 +295,9 @@ export default function AdminBankDetails() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[#070b16] border border-white/10 rounded-3xl p-6 relative shadow-2xl font-mono text-xs"
+              className="kx-notepad-host w-full max-w-md bg-[#070b16] border border-white/10 rounded-3xl p-6 relative shadow-2xl font-mono text-xs"
             >
+<NotepadBinding />
               <button
                 onClick={closeEdit}
                 className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 border border-white/10 hover:border-bull-light flex items-center justify-center text-muted hover:text-ink transition-all cursor-pointer"
@@ -390,7 +392,7 @@ export default function AdminBankDetails() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-[#060a14]/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+            className="kx-overlay kx-overlay--bank fixed inset-0 bg-[#060a14]/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
             onClick={() => setDeleteTarget(null)}
           >
             <motion.div
@@ -398,8 +400,9 @@ export default function AdminBankDetails() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm bg-[#070b16] border border-white/10 rounded-3xl p-6 shadow-2xl font-mono text-xs"
+              className="kx-notepad-host w-full max-w-sm bg-[#070b16] border border-white/10 rounded-3xl p-6 shadow-2xl font-mono text-xs"
             >
+<NotepadBinding />
               <h2 className="text-base font-heading font-black uppercase text-ink mb-2">Delete Bank Details?</h2>
               <p className="text-xs text-muted mb-6">
                 Are you sure you want to delete bank details for{" "}

@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../../components/common/NotepadBinding";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -30,7 +31,8 @@ function CompletionDialog({ count, onClose }) {
   if (!count) return null;
 
   return (
-    <dialog ref={dialogRef} className="rewards-dialog" onCancel={(event) => { event.preventDefault(); onClose(); }} aria-labelledby="completion-title">
+    <dialog ref={dialogRef} className="rewards-dialog kx-notepad-host" onCancel={(event) => { event.preventDefault(); onClose(); }} aria-labelledby="completion-title">
+      <NotepadBinding />
       <div className="rewards-dialog-icon"><Trophy size={28} /></div>
       <h2 id="completion-title">Level completed</h2>
       <p>You completed {count} new reward {count === 1 ? "level" : "levels"}. Your daily salary has been updated.</p>

@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../../components/common/NotepadBinding";
 // import { useDispatch, useSelector } from "react-redux";
 // import { useEffect, useState } from "react";
 // import { motion, AnimatePresence } from "framer-motion";
@@ -932,12 +933,13 @@ export default function Profile() {
 
     return (
       <AnimatePresence>
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[100] p-4 font-sans">
+        <div className="kx-overlay kx-overlay--verify fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[100] p-4 font-sans">
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="nw-glow-border rounded-3xl w-full max-w-[400px] nw-glass flex flex-col max-h-[90vh] overflow-hidden relative"
+            className="kx-notepad-host nw-glow-border rounded-3xl w-full max-w-[400px] nw-glass flex flex-col max-h-[90vh] overflow-hidden relative"
           >
+<NotepadBinding />
             <div className="p-7 overflow-y-auto space-y-5">
               <div className="text-center shrink-0">
                 <div

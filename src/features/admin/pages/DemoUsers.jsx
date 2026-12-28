@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 // import React, { useEffect, useState } from "react";
 // import { useDispatch, useSelector } from "react-redux";
 
@@ -2725,7 +2726,7 @@ const DemoUsers = () => {
 
       {editingUser && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="kx-overlay kx-overlay--detail fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setEditingUser(null);
           }}
@@ -2734,8 +2735,9 @@ const DemoUsers = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="edit-demo-user-title"
-            className="nw-glow-border w-full max-w-md rounded-2xl border border-white/10 bg-[#0b101d] shadow-2xl"
+            className="kx-notepad-host nw-glow-border w-full max-w-md rounded-2xl border border-white/10 bg-[#0b101d] shadow-2xl"
           >
+<NotepadBinding />
             {/* MODAL HEADER */}
 
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">

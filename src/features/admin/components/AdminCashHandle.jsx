@@ -1,3 +1,4 @@
+import NotepadBinding from "../../../components/common/NotepadBinding";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Spinner from "../../../components/common/Spinner";
@@ -307,7 +308,8 @@ export default function AdminCashHandle({
 
       <div className="fixed inset-0 z-50 w-screen overflow-y-auto">
         <div className="flex min-h-full items-center justify-center p-4">
-          <DialogPanel className="relative w-full max-w-lg rounded-3xl bg-[#070b16] border border-white/10 shadow-[0_0_50px_rgba(0,240,255,0.15)] overflow-hidden text-ink">
+          <DialogPanel className="kx-notepad-host kx-dialog kx-dialog--topup relative w-full max-w-lg rounded-3xl bg-[#070b16] border border-white/10 shadow-[0_0_50px_rgba(0,240,255,0.15)] overflow-hidden text-ink">
+<NotepadBinding />
 
             {/* Top Cyber Accent Line */}
             <div className="h-[2px] w-full bg-gradient-to-r from-bull-light via-gold to-bull-light opacity-80" />

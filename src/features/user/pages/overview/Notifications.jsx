@@ -97,10 +97,17 @@ export default function Notifications() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent p-4 md:p-6 font-sans relative overflow-x-hidden pb-16">
+    <div className="min-h-screen bg-transparent p-4 md:p-6 font-sans relative overflow-x-clip pb-16">
       <div className="relative z-10 max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* ── Left: Inbox Control Pod ── */}
-        <div className="lg:col-span-4 nw-glow-border rounded-3xl p-6 nw-glass space-y-5">
+        <div className="lg:col-span-4 lg:sticky lg:top-6 nw-glow-border rounded-3xl p-6 nw-glass space-y-5 relative overflow-hidden">
+          <div
+            className="absolute top-0 left-0 right-0 h-1"
+            style={{
+              background:
+                "linear-gradient(90deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
+            }}
+          />
           <div className="flex items-center gap-4">
             <div
               className="w-12 h-12 rounded-2xl flex items-center justify-center border"
@@ -136,7 +143,7 @@ export default function Notifications() {
           </p>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-2xl border border-white/10">
+            <div className="p-3.5 rounded-2xl border border-white/10 bg-white/[0.02] transition-colors hover:border-white/20">
               <p className="text-[10px] font-mono uppercase" style={{ color: "var(--nw-text-muted)" }}>
                 Active Alerts
               </p>
@@ -144,7 +151,7 @@ export default function Notifications() {
                 {visibleNotifications.length}
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl border border-white/10">
+            <div className="p-3.5 rounded-2xl border border-white/10 bg-white/[0.02] transition-colors hover:border-white/20">
               <p className="text-[10px] font-mono uppercase" style={{ color: "var(--nw-text-muted)" }}>
                 Status
               </p>
@@ -188,14 +195,14 @@ export default function Notifications() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: 40 }}
-                    className="nw-glass-card rounded-2xl p-5 relative overflow-hidden"
+                    className="nw-glass-card rounded-2xl p-5 relative overflow-hidden border border-white/10 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20"
                   >
                     <div
                       className="absolute left-0 top-0 bottom-0 w-1"
                       style={{ backgroundColor: style.accent }}
                     />
                     <div className="flex items-start gap-4 pl-2">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-white/10">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-white/10 bg-white/[0.04]">
                         {style.icon}
                       </div>
 
@@ -226,6 +233,7 @@ export default function Notifications() {
 
                       <button
                         onClick={() => removeNotification(notification.id)}
+                        aria-label="Dismiss notification"
                         className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                       >
                         <X className="w-4 h-4" />
