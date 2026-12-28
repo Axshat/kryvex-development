@@ -82,7 +82,7 @@ export default function InvestmentViewer({ view = "cards" }) {
 
   if (investments.length === 0) {
     return (
-      <div className="bg-app-surface border border-app-border rounded-[2.5rem] p-20 text-center shadow-2xl">
+      <div className="bg-slate-950 border border-app-border rounded-[2.5rem] p-20 text-center shadow-2xl">
         <Layers size={50} className="mx-auto text-app-text-muted mb-6 animate-bounce" />
         <h3 className="text-2xl font-black text-app-text mb-2">No Active Plans</h3>
         <p className="text-app-text-muted max-w-sm mx-auto text-sm">Your investment portfolio is currently empty. Explore our plans to start earning today.</p>
@@ -97,7 +97,7 @@ export default function InvestmentViewer({ view = "cards" }) {
           {investments.map((investment) => (
             <div
               key={investment.id}
-              className="group relative bg-app-surface border border-app-border rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:border-app-border-hi hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)]"
+              className="group relative bg-slate-950 border border-app-border rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:border-app-border-hi hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)]"
             >
               {/* Top Decorative Glow */}
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-app-gold/5 blur-[50px] group-hover:bg-app-gold/10 transition-all"></div>
@@ -164,7 +164,7 @@ export default function InvestmentViewer({ view = "cards" }) {
 
       {/* Modern List View */}
       {view === "list" && (
-        <div className="bg-app-surface border border-app-border rounded-[2.5rem] overflow-hidden shadow-2xl backdrop-blur-xl">
+        <div className="bg-slate-950 border border-app-border rounded-[2.5rem] overflow-hidden shadow-2xl backdrop-blur-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>

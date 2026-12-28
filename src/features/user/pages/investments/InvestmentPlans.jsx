@@ -46,7 +46,7 @@ function PlanArtwork() {
 function InvestmentPlanCard({ plan, index, onChoose, loading }) {
   const featured = index === 0;
   return (
-    <article className={`flex min-w-0 flex-col rounded-3xl border p-5 sm:p-6 ${featured ? "border-cyan-400/35" : "border-slate-400/20"}`}>
+    <article className={`flex min-w-0 flex-col rounded-3xl border bg-slate-950 p-5 sm:p-6 ${featured ? "border-cyan-400/35" : "border-slate-400/20"}`}>
       <div className="flex items-center justify-between gap-3">
         <span className="inline-flex size-11 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300"><Wallet size={22} /></span>
         <span className="rounded-full border border-slate-400/20 px-3 py-1 text-xs font-semibold text-slate-400">Tier {String(index + 1).padStart(2, "0")}</span>
@@ -116,18 +116,18 @@ export default function InvestmentPlans() {
     <>
       {message && <SuccessAlert message={message} />}
       {error && <ErrorAlert error={error} />}
-      <main className="@container min-h-screen bg-transparent px-4 pb-12 pt-6 text-slate-100 sm:px-6">
+      <main className="@container min-h-screen bg-none px-4 pb-12 pt-6 text-slate-100 sm:px-6 border border-slate-700 rounded-3xl">
         <div className="mx-auto max-w-[1440px]">
-          <section aria-labelledby="ip-plans-title">
-            <div className="mb-5 flex items-end justify-between gap-3">
+          <section aria-labelledby="ip-plans-title p-4 m-4">
+            <div className="m-5 flex items-end justify-between gap-3">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-cyan-300">Plan directory</span>
+                {/* <span className="text-[11px] font-bold uppercase tracking-widest text-cyan-300">Plan directory</span> */}
                 <h1 id="ip-plans-title" className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Available plans</h1>
               </div>
               <span className="rounded-full border border-slate-400/20 px-3 py-1 text-xs font-semibold text-slate-400">{visiblePlans.length} {visiblePlans.length === 1 ? "plan" : "plans"}</span>
             </div>
             <div className="grid gap-4 @min-[850px]:grid-cols-[minmax(300px,0.9fr)_minmax(0,1.6fr)]">
-              <header className="flex min-w-0 flex-col items-start rounded-3xl border border-slate-400/20 p-6 sm:p-8">
+              <header className="flex min-w-0 flex-col items-start rounded-3xl border border-slate-400/20 bg-slate-950 p-6 sm:p-8">
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 text-xs font-semibold text-cyan-300"><Layers3 size={14} /> Investment plans</span>
                   <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight">Explore investment plans</h2>
@@ -142,7 +142,7 @@ export default function InvestmentPlans() {
                 ))}
               </div>
             ) : (
-              <div className="rounded-3xl border border-slate-400/20 p-10 text-center">
+              <div className="rounded-3xl border border-slate-400/20 bg-slate-950 p-10 text-center">
                 <Layers3 size={24} className="mx-auto mb-3 text-cyan-300" />
                 <h3 className="text-lg font-bold">No plans available</h3>
                 <p className="mt-1 text-sm text-slate-400">Check back shortly for new investment tiers.</p>

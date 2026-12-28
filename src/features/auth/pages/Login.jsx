@@ -24,7 +24,7 @@
 //     <div
 //       ref={wrapRef}
 //       onClick={handleClick}
-//       className={`flex items-center gap-3 border border-white/15 hover:border-[#4fd8ff]/40 focus-within:border-[#4fd8ff]/80 focus-within:ring-2 focus-within:ring-[#2f8bff]/25 rounded-xl px-3.5 py-3 bg-[#040916]/60 transition-all cursor-text ${className}`}
+//       className={`flex items-center gap-3 border border-white/15 hover:border-[#4fd8ff]/40 focus-within:border-[#4fd8ff] rounded-xl px-3.5 py-3 bg-[#040916]/60 transition-colors cursor-text ${className}`}
 //     >
 //       {children}
 //     </div>
@@ -387,7 +387,7 @@ const InputWrap = ({ children, className = "" }) => {
     <div
       ref={wrapRef}
       onClick={handleClick}
-      className={`flex items-center gap-3 border border-white/15 hover:border-[#4fd8ff]/40 focus-within:border-[#4fd8ff]/80 focus-within:ring-2 focus-within:ring-[#2f8bff]/25 rounded-xl px-3.5 py-3 bg-[#040916]/60 transition-all cursor-text ${className}`}
+      className={`flex items-center gap-3 border border-white/15 hover:border-[#4fd8ff]/40 focus-within:border-[#4fd8ff] rounded-xl px-3.5 py-3 bg-[#040916]/60 transition-colors cursor-text ${className}`}
     >
       {children}
     </div>
@@ -615,7 +615,7 @@ export default function Login() {
                       onBlur={formik.handleBlur}
                       type="text"
                       placeholder="KYX123456"
-                      className="flex-1 bg-transparent outline-none text-white placeholder-zinc-500 text-xs sm:text-sm min-w-0"
+                      className="flex-1 bg-transparent outline-none focus:outline-none focus-visible:outline-none text-white placeholder-zinc-500 text-xs sm:text-sm min-w-0"
                     />
                   </InputWrap>
                   {formik.touched.email && formik.errors.email && (
@@ -651,7 +651,7 @@ export default function Login() {
                       onBlur={formik.handleBlur}
                       type={showPass ? "text" : "password"}
                       placeholder="Enter your password"
-                      className="flex-1 bg-transparent outline-none text-white placeholder-zinc-500 text-xs sm:text-sm min-w-0"
+                      className="flex-1 bg-transparent outline-none focus:outline-none focus-visible:outline-none text-white placeholder-zinc-500 text-xs sm:text-sm min-w-0"
                     />
                     <button
                       type="button"

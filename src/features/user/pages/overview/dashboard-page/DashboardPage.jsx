@@ -1,5 +1,5 @@
 import "./DashboardPage.css";
-import { useEffect, useMemo } from "react";
+import { useEffect, useId, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { getMyProfile, selectMyProfile } from "../../../../../redux/userSlice";
@@ -7,13 +7,13 @@ import { getTreeData } from "../../../../../redux/referralSlice";
 import { getAllDepositeByid } from "../../../../../redux/depositSlice";
 import { getAllWithdrawalByid, getUplineTransactions } from "../../../../../redux/withdrawalSlice";
 import ReferralCard from "./components/ReferralCard";
-import { CryptoAdvancedChart } from "../../../../../public/components/TradingViewWidgets";
 import UserTransactions from "./components/UserTransactions";
 import Loader from "../../../../../components/common/Loader";
 import { calculateTotalEarnings, countTotalTeamWithActiveInactive } from "../../../../../utils/dashboardUtils";
 import {
-  ArrowRight, Activity, ArrowDownLeft, ArrowUpRight, ChartCandlestick, ExternalLink, CalendarDays,
+  ArrowRight, Activity, ArrowDownLeft, ArrowUpRight, CalendarDays,
   Crown, Gift, Layers3, Network, RefreshCw, ShieldCheck, TimerReset, TrendingUp, Users, Wallet,
+  Sparkles,
 } from "lucide-react";
 import dashboardBanner from "../../../../../assets/dashboard/kryvex-dashboard.webp";
 import incomeWave from "../../../../../assets/dashboard/income-wave.svg";
@@ -47,6 +47,103 @@ const dark =
 const h2 = "text-base font-semibold tracking-tight text-[#eaf6ff]";
 const overviewIcons = [TrendingUp, ArrowDownLeft, ArrowUpRight, RefreshCw, Network, ShieldCheck, Users];
 const incomeIcons = [Users, Layers3, ArrowUpRight, Activity, Network, TrendingUp, Wallet, Gift];
+
+const features = [
+  { title: "Deposit", description: "Add funds to your account.", action: "Deposit funds", to: "/user/web3-deposit", color: "#55dfff" },
+  { title: "Withdraw", description: "Request a withdrawal of available funds.", action: "Withdraw funds", to: "/user/withdrawal", color: "#a5a0ff" },
+  { title: "Transfer", description: "Send funds to another user.", action: "Transfer funds", to: "/user/transfer-fund", color: "#5ce3c2" },
+  { title: "Referral", description: "Explore your referral network.", action: "View network", to: "/user/referral-tree", color: "#f3b56b" },
+  { title: "Subscription", description: "Explore available plans.", action: "View plans", to: "/user/subscription", color: "#e99bdf" },
+];
+
+function FeatureIllustration({ type }) {
+  const id = useId().replace(/:/g, "");
+  const fill = `url(#${id}-fill)`;
+  const wallet = (
+    <g stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M48 40 96 31 109 39 61 49Z" fill="#24435b" />
+      <path d="M48 40 61 49 61 75 48 66Z" fill="#193046" />
+      <path d="M61 49 109 39 109 65 61 75Z" fill={fill} />
+      <path d="m94 51 18-4v12l-18 4Z" fill="#173047" />
+      <circle cx="102" cy="55" r="2" fill="currentColor" />
+    </g>
+  );
+  const person = (x, y, scale = 1) => (
+    <g transform={`translate(${x} ${y}) scale(${scale})`} stroke="currentColor" strokeWidth="1.5">
+      <circle cy="-5" r="5" fill={fill} />
+      <path d="M-9 10c0-11 18-11 18 0Z" fill={fill} />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 160 88" className="h-full w-full text-[var(--feature-color)]" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="currentColor" stopOpacity=".65" />
+          <stop offset="1" stopColor="#193047" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="80" cy="77" rx="42" ry="5" fill="currentColor" opacity=".12" />
+      {(type === "Deposit" || type === "Withdraw") && <>
+        {wallet}
+        <g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="80" cy="17" r="10" fill={fill} />
+          <path d="M80 11v12m-3-9h5m-5 6h5" />
+          {type === "Deposit"
+            ? <path d="M80 29v13m-5-5 5 5 5-5" fill="none" />
+            : <path d="M100 34V16m-5 5 5-5 5 5" fill="none" />}
+        </g>
+      </>}
+      {type === "Transfer" && <g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="28" y="27" width="31" height="35" rx="7" fill={fill} />
+        <rect x="101" y="27" width="31" height="35" rx="7" fill={fill} />
+        <path d="M36 38h15m-15 6h10m63 7h15m-15 5h10M64 34h31l-5-5m5 5-5 5M96 53H65l5-5m-5 5 5 5" fill="none" />
+      </g>}
+      {type === "Referral" && <>
+        <path d="M80 32v13H43v10m37-10h37v10M80 45v10" stroke="currentColor" strokeWidth="1.5" fill="none" />
+        {person(80, 21, 1.1)}{person(43, 64, .85)}{person(80, 64, .85)}{person(117, 64, .85)}
+      </>}
+      {type === "Subscription" && <g stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+        <rect x="42" y="18" width="72" height="51" rx="8" transform="rotate(-8 78 43)" fill="#193047" opacity=".75" />
+        <rect x="49" y="22" width="72" height="51" rx="8" fill={fill} />
+        <path d="m65 41 6 9 9-13 9 13 6-9-4 16H69Z" fill={fill} />
+        <path d="M99 58h13m-13 5h8" strokeLinecap="round" />
+      </g>}
+    </svg>
+  );
+}
+
+function FeatureShowcase() {
+  return (
+    <section className="rounded-2xl border border-[#294762] bg-[radial-gradient(ellipse_at_top_right,#193b52_0%,transparent_45%),linear-gradient(145deg,#142338,#0b1729)] p-4 shadow-[0_8px_30px_rgba(2,4,10,0.35)] sm:p-5" aria-labelledby="feature-showcase-title">
+      <div className="mb-5 flex items-center gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#4fd8ff]/25 bg-[#14314a] text-[#65ddff]">
+          <Sparkles className="dashboard-icon h-5 w-5" aria-hidden="true" />
+        </span>
+        <div>
+          <h2 id="feature-showcase-title" className="text-lg font-semibold tracking-tight text-[#eaf6ff]">Feature showcase</h2>
+          <p className="mt-0.5 text-xs text-[#9db4d0]">Explore the tools available in your account.</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {features.map((feature) => {
+          const { title, description, action, to, color } = feature;
+          return (
+          <Link key={title} to={to} className="group flex min-w-0 flex-col rounded-xl border border-[#294762] bg-[#0e1d35] p-4 transition duration-200 hover:-translate-y-1 hover:border-[var(--feature-color)] hover:shadow-lg motion-reduce:transform-none" style={{ "--feature-color": color }}>
+            <div className="relative mb-4 h-28 overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--feature-color)_20%,transparent)] bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--feature-color)_18%,transparent),transparent_75%)]" aria-hidden="true">
+              <FeatureIllustration type={title} />
+            </div>
+            <h3 className="text-base font-semibold text-[#eaf6ff]">{title}</h3>
+            <p className="mt-1 flex-1 text-sm text-[#9db4d0]">{description}</p>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color }}>
+              {action} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </span>
+          </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export default function Dashboard() {
   const dispatch = useDispatch();
@@ -150,25 +247,30 @@ export default function Dashboard() {
           <img src={dashboardBanner} alt="" className="dashboard-hero-image absolute right-0 h-full w-full object-cover object-right sm:w-[65%]" />
           <div className="absolute inset-0 dashboard-hero-shade" />
         </div>
-        <div className="flex min-h-64 flex-col items-start justify-center gap-5 p-6 sm:min-h-72 sm:p-8">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#4fd8ff]/30 bg-[#0b2740]/85 px-3 py-1 text-xs font-semibold text-[#80e5ff]">
-              <Crown className="dashboard-icon h-3.5 w-3.5" /> Subscription plan
+        <div className="flex min-h-64 flex-col justify-between gap-6 p-6 sm:min-h-72 sm:p-8 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start gap-5">
+            <div>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#4fd8ff]/30 bg-[#0b2740]/85 px-3 py-1 text-xs font-semibold text-[#80e5ff]">
+                <Crown className="dashboard-icon h-3.5 w-3.5" /> Subscription plan
+              </div>
+              <p className="text-4xl font-semibold tracking-tight text-[#eaf6ff] tabular-nums sm:text-5xl">
+                ${activePlan.toLocaleString("en-US")}
+              </p>
+              <p className="mt-2 text-sm text-[#b0c7df]">
+                Total income <span className="font-semibold text-[#65ddff] tabular-nums">{fmtUsd(totalEarning)}</span>
+              </p>
             </div>
-            <p className="text-4xl font-semibold tracking-tight text-[#eaf6ff] tabular-nums sm:text-5xl">
-              ${activePlan.toLocaleString("en-US")}
-            </p>
-            <p className="mt-2 text-sm text-[#b0c7df]">
-              Total income <span className="font-semibold text-[#65ddff] tabular-nums">{fmtUsd(totalEarning)}</span>
-            </p>
+            <div className="flex flex-wrap gap-2.5">
+              <Link to="/user/subscription" className="dashboard-action inline-flex items-center gap-2 rounded-xl bg-[#4fd8ff] px-5 py-2.5 text-sm font-semibold text-[#02040a] transition-colors hover:bg-[#a6ecff]">
+                View plans <ArrowRight className="dashboard-icon dashboard-icon-forward h-4 w-4" />
+              </Link>
+              <Link to="/user/retopup" className="dashboard-action inline-flex items-center gap-2 rounded-xl border border-[#4fd8ff]/35 bg-[#0e1d3d]/90 px-5 py-2.5 text-sm font-semibold text-[#eaf6ff] transition-colors hover:border-[#4fd8ff]">
+                <RefreshCw className="dashboard-icon dashboard-icon-rotate h-4 w-4" /> Top up plan
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            <Link to="/user/subscription" className="dashboard-action inline-flex items-center gap-2 rounded-xl bg-[#4fd8ff] px-5 py-2.5 text-sm font-semibold text-[#02040a] transition-colors hover:bg-[#a6ecff]">
-              View plans <ArrowRight className="dashboard-icon dashboard-icon-forward h-4 w-4" />
-            </Link>
-            <Link to="/user/retopup" className="dashboard-action inline-flex items-center gap-2 rounded-xl border border-[#4fd8ff]/35 bg-[#0e1d3d]/90 px-5 py-2.5 text-sm font-semibold text-[#eaf6ff] transition-colors hover:border-[#4fd8ff]">
-              <RefreshCw className="dashboard-icon dashboard-icon-rotate h-4 w-4" /> Top up plan
-            </Link>
+          <div className="w-full lg:max-w-md lg:self-end">
+            <ReferralCard user={singleuser} variant="hero" />
           </div>
         </div>
       </section>
@@ -331,31 +433,7 @@ export default function Dashboard() {
         </aside>
       </div>
 
-      <section className={card}>
-        <ReferralCard user={singleuser} />
-      </section>
-
-      <section className="dashboard-market-card rounded-2xl border border-[#294762] p-4 sm:p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#4fd8ff]/25 bg-[#14314a] text-[#65ddff]">
-              <ChartCandlestick className="dashboard-icon h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight text-[#eaf6ff]">Bitcoin market</h2>
-              <p className="mt-0.5 text-xs text-[#9db4d0]">BTC / USDT · Binance</p>
-            </div>
-          </div>
-          <a href="https://www.tradingview.com/chart/?symbol=BINANCE%3ABTCUSDT" target="_blank" rel="noreferrer"
-            className="dashboard-action inline-flex items-center gap-2 rounded-xl border border-[#294762] bg-[#10243b] px-3 py-2 text-xs font-semibold text-[#80e5ff] hover:border-[#4fd8ff]/60">
-            Open in TradingView <ExternalLink className="dashboard-icon dashboard-icon-forward h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
-        <div className="dashboard-market-frame overflow-hidden rounded-xl border border-[#294762]">
-          <CryptoAdvancedChart symbol="BINANCE:BTCUSDT" height={460} showHeader={false} className="dashboard-market-widget" />
-        </div>
-        <p className="mt-3 text-xs text-[#9db4d0]">Chart and market data provided by TradingView.</p>
-      </section>
+      <FeatureShowcase />
 
       <section className={dark}>
         <UserTransactions />

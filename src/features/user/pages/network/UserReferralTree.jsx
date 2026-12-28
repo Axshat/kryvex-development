@@ -294,7 +294,8 @@ export default function UserReferralTree() {
                 sub: "Connected Nodes",
                 icon: Users,
                 hex: "#22d3ee",
-                bars: [35, 60, 48, 78, 65, 88, 95],
+                chartType: "area",
+                points: "0,32 18,22 36,26 54,14 72,18 90,8 108,12 120,4",
               },
               {
                 label: "Network Volume",
@@ -302,7 +303,8 @@ export default function UserReferralTree() {
                 sub: "Active Tree Stake",
                 icon: DollarSign,
                 hex: "#818cf8",
-                bars: [30, 50, 72, 60, 84, 70, 92],
+                chartType: "ring",
+                percent: Math.min(100, Math.max(18, Math.round((rootStats.biz / 10000) * 100) || 68)),
               },
               {
                 label: "Direct Branches",
@@ -310,7 +312,8 @@ export default function UserReferralTree() {
                 sub: "Level 1 Legs",
                 icon: Layers,
                 hex: "#f59e0b",
-                bars: [45, 70, 55, 80, 62, 74, 86],
+                chartType: "segments",
+                segments: [85, 70, 92, 60, 78, 95, 68, 88],
               },
             ].map((s, idx) => (
               <motion.div
@@ -319,54 +322,143 @@ export default function UserReferralTree() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
                 whileHover={{ y: -3 }}
-                className="nw-glass-card rounded-2xl p-5 flex flex-col justify-between gap-3 relative overflow-hidden"
+                className="nw-glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 relative overflow-hidden border border-white/10"
               >
-                <div className="flex items-center justify-between">
-                  <span
-                    className="text-[10px] font-mono uppercase tracking-wider"
-                    style={{ color: "var(--nw-text-muted)" }}
-                  >
-                    {s.label}
-                  </span>
+                <div
+                  className="pointer-events-none -right-6 -top-6 absolute w-24 h-24 rounded-full blur-2xl opacity-15"
+                  style={{ background: s.hex }}
+                />
+
+                <div className="flex items-start justify-between gap-2 relative z-10">
+                  <div>
+                    <span
+                      className="text-[10px] font-mono uppercase tracking-widest block"
+                      style={{ color: "var(--nw-text-muted)" }}
+                    >
+                      {s.label}
+                    </span>
+                    <p
+                      className="text-2xl sm:text-3xl font-black font-mono leading-none mt-2"
+                      style={{ color: "var(--nw-text-primary)" }}
+                    >
+                      {s.value}
+                    </p>
+                  </div>
                   <div
-                    className="w-8 h-8 rounded-xl flex items-center justify-center border border-white/10 bg-white/[0.04]"
+                    className="w-9 h-9 rounded-xl flex items-center justify-center border border-white/10 bg-white/[0.04] shrink-0"
                     style={{ color: s.hex }}
                   >
-                    <s.icon size={16} />
+                    <s.icon size={17} />
                   </div>
                 </div>
 
-                <div className="flex items-end gap-1.5 h-9 my-1">
-                  {s.bars.map((h, bIdx) => (
-                    <motion.div
-                      key={bIdx}
-                      animate={{
-                        height: [`${Math.max(20, h - 18)}%`, `${h}%`, `${Math.max(24, h - 10)}%`],
-                      }}
-                      transition={{
-                        duration: 2.2 + bIdx * 0.2,
-                        repeat: Infinity,
-                        repeatType: "reverse",
-                        ease: "easeInOut",
-                      }}
-                      className="flex-1 rounded-full opacity-75"
-                      style={{
-                        background: `linear-gradient(180deg, ${s.hex}, rgba(255,255,255,0.05))`,
-                      }}
-                    />
-                  ))}
+                {/* Distinct Chart Visual per KPI */}
+                <div className="relative z-10 pt-1">
+                  {s.chartType === "area" && (
+                    <svg viewBox="0 0 120 36" className="w-full h-10 overflow-visible">
+                      <defs>
+                        <linearGradient id={`tree-area-${idx}`} x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor={s.hex} stopOpacity="0.35" />
+                          <stop offset="100%" stopColor={s.hex} stopOpacity="0.0" />
+                        </linearGradient>
+                      </defs>
+                      <polygon
+                        points={`0,36 ${s.points} 120,36`}
+                        fill={`url(#tree-area-${idx})`}
+                      />
+                      <motion.polyline
+                        fill="none"
+                        stroke={s.hex}
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        points={s.points}
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 1.2, ease: "easeOut" }}
+                      />
+                      <circle cx="120" cy="4" r="3" fill={s.hex} />
+                    </svg>
+                  )}
+
+                  {s.chartType === "ring" && (
+                    <div className="flex items-center gap-3 h-10">
+                      <svg viewBox="0 0 40 40" className="w-10 h-10 -rotate-90 shrink-0">
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="15"
+                          fill="none"
+                          stroke="rgba(255,255,255,0.08)"
+                          strokeWidth="4"
+                        />
+                        <motion.circle
+                          cx="20"
+                          cy="20"
+                          r="15"
+                          fill="none"
+                          stroke={s.hex}
+                          strokeWidth="4"
+                          strokeLinecap="round"
+                          strokeDasharray={94.25}
+                          initial={{ strokeDashoffset: 94.25 }}
+                          animate={{ strokeDashoffset: 94.25 * (1 - s.percent / 100) }}
+                          transition={{ duration: 1.1, ease: "easeOut" }}
+                        />
+                      </svg>
+                      <div className="flex-1 space-y-1.5">
+                        <div className="flex justify-between text-[10px] font-mono text-slate-400">
+                          <span>Velocity</span>
+                          <span style={{ color: s.hex }}>{s.percent}%</span>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${s.percent}%` }}
+                            transition={{ duration: 1, ease: "easeOut" }}
+                            className="h-full rounded-full"
+                            style={{ background: s.hex }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {s.chartType === "segments" && (
+                    <div className="h-10 flex flex-col justify-end gap-1.5">
+                      <div className="grid grid-cols-8 gap-1 items-center h-3">
+                        {s.segments.map((val, segIdx) => (
+                          <motion.div
+                            key={segIdx}
+                            initial={{ opacity: 0.2, scaleX: 0.6 }}
+                            animate={{ opacity: [0.35, 1, 0.5], scaleX: 1 }}
+                            transition={{
+                              duration: 1.6,
+                              delay: segIdx * 0.1,
+                              repeat: Infinity,
+                              repeatType: "reverse",
+                            }}
+                            className="h-2.5 rounded-sm"
+                            style={{
+                              background: s.hex,
+                              opacity: val / 100,
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <div className="h-[2px] w-full rounded-full bg-white/10" />
+                    </div>
+                  )}
                 </div>
 
-                <div>
-                  <p
-                    className="text-2xl sm:text-3xl font-black font-mono leading-none"
-                    style={{ color: "var(--nw-text-primary)" }}
-                  >
-                    {s.value}
-                  </p>
-                  <p className="text-[10px] font-mono mt-1.5" style={{ color: s.hex }}>
+                <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] relative z-10">
+                  <p className="text-[10px] font-mono" style={{ color: s.hex }}>
                     {s.sub}
                   </p>
+                  <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ background: s.hex }}
+                  />
                 </div>
               </motion.div>
             ))}
