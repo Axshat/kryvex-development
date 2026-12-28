@@ -1,13 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Package,
-  Users,
-  ArrowUpRight,
-  ShieldCheck,
-  Wallet,
-  Sparkles,
-} from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowUpRight, BarChart3, Layers3, ShieldCheck, Users, Wallet } from "lucide-react";
 import Loader from "../../../../components/common/Loader";
 import UserPlanConfirmation from "../../modals/UserPlanConfirmation";
 import SuccessAlert from "../../../../components/common/SuccessAlert";
@@ -17,59 +9,65 @@ import { getMyProfile } from "../../../../redux/userSlice";
 import { clearErrors, clearMessage } from "../../../../redux/depositSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { selectUser } from "../../../../redux/authSlice";
+import "./InvestmentPlans.css";
 
-function YieldDial({ value = 0, size = 104 }) {
-  const stroke = 7;
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  const pct = Math.min(Math.max(value, 0) / 10, 1);
-  const offset = c - pct * c;
-
+function PlanArtwork() {
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke="rgba(255,255,255,0.1)"
-          strokeWidth={stroke}
-          fill="none"
-        />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke="url(#nwDialGrad)"
-          strokeWidth={stroke}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-        />
-        <defs>
-          <linearGradient id="nwDialGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="var(--nw-accent-primary)" />
-            <stop offset="55%" stopColor="var(--nw-accent-secondary)" />
-            <stop offset="100%" stopColor="var(--nw-accent-tertiary)" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span
-          className="text-xl font-mono font-black leading-none"
-          style={{ color: "var(--nw-text-primary)" }}
-        >
-          {value}%
-        </span>
-        <span
-          className="text-[9px] font-mono font-bold uppercase tracking-widest mt-1"
-          style={{ color: "var(--nw-accent-primary)" }}
-        >
-          Daily
-        </span>
+    <svg className="ip-artwork" viewBox="0 0 340 230" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ip-art-line" x1="30" y1="210" x2="300" y2="20" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#2874c6" stopOpacity=".15" />
+          <stop offset=".55" stopColor="#51c9ff" stopOpacity=".8" />
+          <stop offset="1" stopColor="#a2eaff" stopOpacity=".9" />
+        </linearGradient>
+        <linearGradient id="ip-art-fill" x1="170" y1="35" x2="170" y2="195" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#3cbeff" stopOpacity=".24" />
+          <stop offset="1" stopColor="#2471c7" stopOpacity=".02" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#ip-art-line)" strokeWidth="1">
+        <ellipse cx="174" cy="120" rx="144" ry="53" transform="rotate(-20 174 120)" opacity=".55" />
+        <ellipse cx="174" cy="120" rx="112" ry="41" transform="rotate(-20 174 120)" opacity=".5" />
+        <path d="M75 143 171 92 269 124 174 178Z" fill="url(#ip-art-fill)" />
+        <path d="M75 128 171 77 269 109 174 163Z" fill="url(#ip-art-fill)" />
+        <path d="M75 113 171 62 269 94 174 148Z" fill="url(#ip-art-fill)" />
+        <path d="M75 98 171 47 269 79 174 133Z" fill="url(#ip-art-fill)" />
+        <path d="m105 99 67-35 67 22-66 36Z" opacity=".7" />
+        <path d="m126 98 46-24 45 15-45 25Z" opacity=".5" />
+      </g>
+      <g fill="#8ce5ff">
+        <circle cx="42" cy="148" r="2.5" />
+        <circle cx="292" cy="85" r="2.5" />
+        <circle cx="222" cy="39" r="2" />
+      </g>
+    </svg>
+  );
+}
+
+function InvestmentPlanCard({ plan, index, onChoose, loading }) {
+  const featured = index === 0;
+  return (
+    <article className={`ip-card${featured ? " ip-card-featured" : ""}`}>
+      <div className="ip-card-top">
+        <span className="ip-card-icon"><Wallet size={22} /></span>
+        <span className="ip-tier">Tier {String(index + 1).padStart(2, "0")}</span>
       </div>
-    </div>
+      <div className="ip-card-heading">
+        <h3>{plan.name || "Plan"}</h3>
+        <p>{plan.description || "Fixed daily yield, credited automatically to your balance."}</p>
+      </div>
+      <div className="ip-return">
+        <span className="ip-label"><BarChart3 size={14} /> Daily return</span>
+        <div className="ip-return-value">{plan.ROI_day || 0}<span>%</span></div>
+      </div>
+      <dl className="ip-details">
+        <div><dt><Wallet size={15} /> Capital</dt><dd>${plan.monthly_price || 0}</dd></div>
+        <div><dt><Users size={15} /> Sponsor bonus</dt><dd>{plan.Sponser_bonus || 0}%</dd></div>
+      </dl>
+      <button type="button" className="ip-choose" onClick={() => onChoose(plan)} disabled={loading}>
+        {loading ? <span className="ip-spinner" aria-label="Loading" /> : <>Choose plan <ArrowUpRight size={17} /></>}
+      </button>
+    </article>
   );
 }
 
@@ -80,9 +78,7 @@ export default function InvestmentPlans() {
     (state) => state.alltopup
   );
   const auth = useSelector(selectUser);
-
   const visiblePlans = plans || [];
-
   const [planConfirm, setPlanConfirm] = useState(false);
   const [plan, setPlan] = useState(null);
 
@@ -109,6 +105,7 @@ export default function InvestmentPlans() {
     setPlan(p);
     setPlanConfirm(true);
   }
+
   function isclose() {
     setPlan(null);
     setPlanConfirm(false);
@@ -120,201 +117,43 @@ export default function InvestmentPlans() {
     <>
       {message && <SuccessAlert message={message} />}
       {error && <ErrorAlert error={error} />}
-
-      <div className="min-h-screen bg-transparent p-4 md:p-6 relative overflow-x-hidden font-sans pb-16">
-        <div className="max-w-[1600px] mx-auto space-y-6 relative z-10">
-          {/* ── Top Subscription Hero Banner ── */}
-          <div className="nw-glow-border rounded-3xl p-6 sm:p-8 nw-glass flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[10px] font-mono font-bold uppercase tracking-widest"
-                style={{
-                  backgroundColor: "rgba(var(--nw-accent-primary-rgb), 0.1)",
-                  borderColor: "rgba(var(--nw-accent-primary-rgb), 0.3)",
-                  color: "var(--nw-accent-primary)",
-                }}
-              >
-                <Sparkles className="w-3 h-3" />
-                SUBSCRIPTION TIERS
+      <main className="investment-page">
+        <div className="ip-container">
+          <header className="ip-hero">
+            <div className="ip-hero-copy">
+              <span className="ip-eyebrow"><Layers3 size={14} /> Investment plans</span>
+              <h1>Explore investment plans</h1>
+              <p>Compare daily returns, capital requirements and sponsor bonuses to find a plan that fits your goals.</p>
+            </div>
+            <PlanArtwork />
+          </header>
+          <section aria-labelledby="ip-plans-title" className="ip-section">
+            <div className="ip-section-heading">
+              <div>
+                <span className="ip-section-kicker">Plan directory</span>
+                <h2 id="ip-plans-title">Available plans</h2>
               </div>
-              <h1
-                className="text-3xl sm:text-4xl font-extrabold tracking-tight"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  color: "var(--nw-text-primary)",
-                }}
-              >
-                Pick Your <span className="nw-text-gradient">Daily ROI Rate</span>
-              </h1>
-              <p
-                className="text-xs sm:text-sm leading-relaxed"
-                style={{ color: "var(--nw-text-secondary)" }}
-              >
-                Each dial below shows the fixed daily return for that tier.
-                Activate a plan and it starts crediting your balance
-                automatically.
-              </p>
+              <span className="ip-count">{visiblePlans.length} {visiblePlans.length === 1 ? "plan" : "plans"}</span>
             </div>
-
-            <div
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border text-xs font-mono font-bold self-start md:self-auto"
-              style={{
-                backgroundColor: "rgba(5,7,14,0.65)",
-                borderColor: "var(--nw-border-strong)",
-                color: "var(--nw-accent-primary)",
-              }}
-            >
-              <ShieldCheck className="w-4 h-4" />
-              <span>256-Bit Encrypted • Instant Settlement</span>
-            </div>
-          </div>
-
-          {/* ── Full-Width Horizontal Plan Showcase Stack ── */}
-          {visiblePlans && visiblePlans.length > 0 ? (
-            <div className="flex flex-col gap-5">
-              {visiblePlans.map((p, index) => {
-                const monthlyPrice = p.monthly_price || 0;
-                const isFeatured = index === 0;
-
-                return (
-                  <motion.div
-                    key={p.id || index}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.08 }}
-                    className={`rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 ${
-                      isFeatured ? "nw-glow-border nw-glass" : "nw-glass-card"
-                    }`}
-                  >
-                    {/* Left: Icon + Full Name & Description */}
-                    <div className="flex items-start sm:items-center gap-4 lg:w-5/12 min-w-0">
-                      <div
-                        className="w-13 h-13 rounded-2xl flex items-center justify-center border shrink-0"
-                        style={{
-                          backgroundColor:
-                            "rgba(var(--nw-accent-primary-rgb), 0.12)",
-                          borderColor:
-                            "rgba(var(--nw-accent-primary-rgb), 0.35)",
-                          color: "var(--nw-accent-primary)",
-                        }}
-                      >
-                        <Wallet className="w-6 h-6" />
-                      </div>
-                      <div className="min-w-0">
-                        <h3
-                          className="text-xl font-extrabold"
-                          style={{ color: "var(--nw-text-primary)" }}
-                        >
-                          {p.name || "Plan"}
-                        </h3>
-                        <p
-                          className="text-xs sm:text-sm mt-1 leading-relaxed"
-                          style={{ color: "var(--nw-text-secondary)" }}
-                        >
-                          {p.description ||
-                            "Fixed daily yield, credited automatically to your balance."}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Center: Dial + Capital + Sponsor */}
-                    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-6 p-4 rounded-2xl border border-white/10 lg:w-5/12">
-                      <YieldDial value={p.ROI_day || 0} size={88} />
-
-                      <div className="flex items-center gap-6">
-                        <div>
-                          <span
-                            className="block text-[10px] font-mono uppercase tracking-widest"
-                            style={{ color: "var(--nw-text-muted)" }}
-                          >
-                            Capital
-                          </span>
-                          <span className="text-2xl sm:text-3xl font-mono font-black nw-text-gradient">
-                            ${monthlyPrice}
-                          </span>
-                        </div>
-
-                        <div
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono"
-                          style={{
-                            backgroundColor:
-                              "rgba(var(--nw-accent-secondary-rgb), 0.12)",
-                            borderColor:
-                              "rgba(var(--nw-accent-secondary-rgb), 0.3)",
-                            color: "var(--nw-accent-secondary)",
-                          }}
-                        >
-                          <Users className="w-3.5 h-3.5" />
-                          <span className="font-bold">
-                            {p.Sponser_bonus || 0}% Sponsor
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right: Action Button */}
-                    <div className="lg:w-2/12 flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => handleBuyPlan(p)}
-                        disabled={topUpLoading}
-                        className="w-full py-3.5 px-5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] disabled:opacity-40 cursor-pointer"
-                        style={{
-                          background:
-                            "linear-gradient(100deg, var(--nw-accent-primary), var(--nw-accent-secondary))",
-                          color: "var(--nw-bg-primary)",
-                          boxShadow: "var(--nw-shadow-mint)",
-                        }}
-                      >
-                        {topUpLoading ? (
-                          <span className="w-4 h-4 rounded-full border-2 border-black border-t-transparent animate-spin" />
-                        ) : (
-                          <>
-                            <span>Choose Plan</span>
-                            <ArrowUpRight size={15} />
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="nw-glass-card rounded-3xl text-center py-16 px-4">
-              <div
-                className="inline-flex items-center justify-center w-14 h-14 mb-4 rounded-2xl border"
-                style={{
-                  backgroundColor: "rgba(var(--nw-accent-primary-rgb), 0.1)",
-                  borderColor: "rgba(var(--nw-accent-primary-rgb), 0.3)",
-                  color: "var(--nw-accent-primary)",
-                }}
-              >
-                <Package className="w-6 h-6" />
+            {visiblePlans.length > 0 ? (
+              <div className="ip-grid">
+                {visiblePlans.map((p, index) => (
+                  <InvestmentPlanCard key={p.id || index} plan={p} index={index} onChoose={handleBuyPlan} loading={topUpLoading} />
+                ))}
               </div>
-              <h3
-                className="text-lg font-bold mb-1"
-                style={{ color: "var(--nw-text-primary)" }}
-              >
-                No plans available
-              </h3>
-              <p
-                className="text-xs max-w-sm mx-auto"
-                style={{ color: "var(--nw-text-secondary)" }}
-              >
-                Check back shortly for new investment tiers.
-              </p>
-            </div>
-          )}
+            ) : (
+              <div className="ip-empty">
+                <span className="ip-card-icon"><Layers3 size={22} /></span>
+                <h3>No plans available</h3>
+                <p>Check back shortly for new investment tiers.</p>
+              </div>
+            )}
+          </section>
+          <div className="ip-note"><ShieldCheck size={16} /> Review your plan details before confirming.</div>
         </div>
-      </div>
-
+      </main>
       {planConfirm && (
-        <UserPlanConfirmation
-          isclose={isclose}
-          plan={plan}
-          user_id={auth?.id}
-        />
+        <UserPlanConfirmation isclose={isclose} plan={plan} user_id={auth?.id} />
       )}
     </>
   );

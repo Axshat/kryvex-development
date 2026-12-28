@@ -5,7 +5,7 @@ export default function ReferralCard({ user }) {
   const [copyStatus, setCopyStatus] = useState("idle");
   const resetTimer = useRef(null);
   const linkInput = useRef(null);
-  const registerUrl = `https://Kryvex.live/registration?refferral=${user?.refferal_code || ""}`;
+  const registerUrl = `https://kryvex.info/registration?refferral=${user?.refferal_code || ""}`;
 
   useEffect(() => () => clearTimeout(resetTimer.current), []);
 
